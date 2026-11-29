@@ -24,6 +24,14 @@ Fixes found by converting 13 public Korean government decks.
 
 ### Fixed
 
+- **Rotated shapes and groups are placed where they are drawn**: bounding boxes
+  ignored `rot`, so a quarter-turned card or group sat somewhere else for
+  reading order (and in the JSON `bbox`). Boxes now cover the rotated outline.
+- **Cards drawn as a group of frames hold their content**: when frames are
+  grouped together but the text inside them is not in that group, the group no
+  longer hides the frames; each frame is read as a whole (a two-card ISP slide
+  read row by row across both cards now reads card by card).
+
 - **Number badges join their titles**: a section number drawn as its own box
   ("1", "01", "1.", "Ⅱ") beside the title used to become the heading (`# 1`)
   and leave the title as plain text; they are now one heading
