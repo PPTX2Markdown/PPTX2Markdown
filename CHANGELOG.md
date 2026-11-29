@@ -4,6 +4,26 @@
 
 All notable changes to the `pptx2markdown` package on PyPI.
 
+## Unreleased
+
+Fixes found by converting 13 public Korean government decks.
+
+### Changed
+
+- **One image question per picture**: a picture the deck repeats is asked about
+  once, targeted as `asset[ID]` (a new recipe selector), so one answer covers
+  every occurrence. Pictures on three or more slides or under 2 KB are
+  suggested as `decorative` with low impact (reasons `repeated-on-slides`,
+  `tiny-image`). On the Korean decks image questions fell from 782 to 510,
+  most of them now distinct pictures.
+
+### Fixed
+
+- **File paths are not image descriptions**: PowerPoint may store the file a
+  picture was inserted from (`C:\Users\<account>\Desktop\logo.png`) as its
+  description; such values, and bare file names, now fall back to the shape name
+  and the picture is offered for description instead of leaking the path.
+
 ## 0.2.0 — 2026-11-27
 
 A new engine replaces the 0.1 converter. It was developed next to it and checked

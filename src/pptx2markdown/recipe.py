@@ -14,6 +14,7 @@ Selectors
 ``table``                 every table (any block kind, or ``*`` for every block)
 ``table[0]``              the first table on each slide (``[-1]`` is the last)
 ``slide[3]/table[0]``     the first table on slide 3
+``asset[asset-…]``        every image showing that picture, on any slide
 """
 
 from __future__ import annotations
@@ -56,10 +57,12 @@ SELECTOR_HELP = (
     "Block id like 's3.b2'; or '[slide[RANGE]/]KIND[[INDEX]]' where RANGE is N, N-M, N-, * "
     "or hidden, KIND is a block kind or *, and INDEX counts that kind on each slide from 0 "
     "(-1 is the last); or 'slide[RANGE]' alone for whole slides. 'section[NAME]' in place "
-    "of 'slide[RANGE]' picks the slides of a PowerPoint section (case-insensitive)."
+    "of 'slide[RANGE]' picks the slides of a PowerPoint section (case-insensitive). "
+    "'asset[ID]' picks every image block showing that asset."
 )
 
 _ID = re.compile(BLOCK_ID_PATTERN)
+_ASSET = re.compile(r"^asset\[(?P<id>asset-[0-9a-f]{16}(?:-[0-9a-f]{8})?)\]$")
 _SLIDE = re.compile(r"^slide\[(?P<range>[^\]]+)\]$")
 _SECTION = re.compile(r"^section\[(?P<name>[^\]]+)\]$")
 _BLOCK = re.compile(r"^(?P<kind>[a-z]+|\*)(?:\[(?P<index>-?\d+)\])?$")
@@ -79,12 +82,15 @@ class Selector:
     index: int | None = None
     slides_only: bool = False
     section: str | None = None
+    asset_id: str | None = None
 
     @classmethod
     def parse(cls, text: str) -> "Selector":
         value = text.strip()
         if _ID.match(value):
             return cls(block_id=value)
+        if (asset := _ASSET.match(value)) is not None:
+            return cls(asset_id=asset.group("id"), kind="image")
         slide_part, _, block_part = value.partition("/")
         section_match = _SECTION.match(slide_part)
         if section_match is not None:
@@ -156,6 +162,12 @@ class Selector:
             return []
         if self.block_id is not None:
             return [block for block in slide.blocks if block.id == self.block_id]
+        if self.asset_id is not None:
+            return [
+                block
+                for block in slide.blocks
+                if isinstance(block, ImageBlock) and block.asset_id == self.asset_id
+            ]
         candidates = [
             block for block in slide.blocks if self.kind is None or block.kind == self.kind
         ]

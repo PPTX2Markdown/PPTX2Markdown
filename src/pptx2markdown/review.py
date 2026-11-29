@@ -299,31 +299,79 @@ def _heading_item(block: HeadingBlock, page: int) -> ReviewItem:
     )
 
 
-def _image_item(block: ImageBlock, page: int) -> ReviewItem | None:
+def _needs_description(block: ContentBlock) -> bool:
+    if not isinstance(block, ImageBlock) or block.description or block.id is None:
+        return False
     alt = block.alt_text.strip()
-    if block.description or block.id is None or (alt and not _DEFAULT_PICTURE_NAME.match(alt)):
-        return None
+    return not alt or bool(_DEFAULT_PICTURE_NAME.match(alt))
+
+
+# A picture this small, or one repeated on this many slides, is most likely
+# decoration (a bullet, a corner ornament, a logo), so dropping it is suggested.
+_TINY_IMAGE_BYTES = 2048
+_REPEATED_ON_SLIDES = 3
+
+
+def _image_item(occurrences: list[tuple[int, ImageBlock]], size: int | None) -> ReviewItem:
+    """One question per picture, however often the deck shows it.
+
+    A picture shown once is targeted by its block id; one shown several times by
+    ``asset[ID]``, so the answer applies to every occurrence.
+    """
+
+    page, first = occurrences[0]
+    assert first.id is not None
+    alt = first.alt_text.strip()
+    target = first.id if len(occurrences) == 1 else f"asset[{first.asset_id}]"
+    pages = sorted({page for page, _ in occurrences})
+    reasons = ["default-picture-name" if alt else "no-alt-text"]
+    if len(pages) >= _REPEATED_ON_SLIDES:
+        reasons.append("repeated-on-slides")
+    if size is not None and size < _TINY_IMAGE_BYTES:
+        reasons.append("tiny-image")
+    decorative = len(reasons) > 1
+    shown = (
+        ""
+        if len(occurrences) == 1
+        else f" It appears {len(occurrences)} times on {len(pages)} slide(s)."
+    )
     return _item(
         "image-description",
-        block.id,
+        target,
         page,
-        question="This image has no description. What does it show?",
-        reasons=("default-picture-name" if alt else "no-alt-text",),
+        question=f"This image has no description. What does it show?{shown}",
+        reasons=tuple(reasons),
         look="image",
-        impact="high",
+        impact="low" if decorative else "high",
         options=(
             Option(id=KEEP, label="Leave it undescribed"),
             Option(
                 id="decorative",
                 label="Decorative; drop it",
-                rule=Rule(target=block.id, exclude=True, reason="decorative image"),
+                rule=Rule(target=target, exclude=True, reason="decorative image"),
             ),
         ),
-        suggested=KEEP,
+        suggested="decorative" if decorative else KEEP,
         free_text="description",
-        asset_id=block.asset_id,
-        evidence={"alt_text": alt},
+        asset_id=first.asset_id,
+        evidence={
+            "alt_text": alt,
+            "blocks": [block.id for _, block in occurrences],
+            "pages": pages,
+            **({"size": size} if size is not None else {}),
+        },
     )
+
+
+def image_targets(items: Sequence[ReviewItem]) -> dict[str, str]:
+    """Each image block an image-description item covers, mapped to the item's target."""
+
+    return {
+        block_id: item.target
+        for item in items
+        if item.topic == "image-description"
+        for block_id in item.evidence.get("blocks", [item.target])
+    }
 
 
 def _subheading_item(blocks: tuple[ContentBlock, ...], index: int, page: int) -> ReviewItem | None:
@@ -371,6 +419,13 @@ def _subheading_item(blocks: tuple[ContentBlock, ...], index: int, page: int) ->
 def review(document: PresentationDocument) -> tuple[ReviewItem, ...]:
     """Questions about the conversion, in reading order."""
 
+    sizes = {asset.id: asset.size for asset in document.assets}
+    pictures: dict[str, list[tuple[int, ImageBlock]]] = {}
+    for slide in document.slides:
+        for block in slide.blocks:
+            if _needs_description(block):
+                assert isinstance(block, ImageBlock)
+                pictures.setdefault(block.asset_id, []).append((slide.page, block))
     items: list[ReviewItem] = []
     for slide in document.slides:
         if (order_item := _reading_order_item(slide)) is not None:
@@ -385,7 +440,9 @@ def review(document: PresentationDocument) -> tuple[ReviewItem, ...]:
             elif isinstance(block, TableBlock):
                 items.extend(_table_items(block, slide.page))
             elif isinstance(block, ImageBlock):
-                item = _image_item(block, slide.page)
+                occurrences = pictures.get(block.asset_id, [])
+                if occurrences and occurrences[0][1] is block:
+                    item = _image_item(occurrences, sizes.get(block.asset_id))
             elif isinstance(block, TextBlock):
                 item = _subheading_item(blocks, index, slide.page)
             if item is not None:
