@@ -78,9 +78,13 @@ def shape_text(shape: ET.Element) -> str:
     )
 
 
+# What may surround a slide number field: "‹#› / 67", "- ‹#› -", "Page ‹#› of 30".
+_PAGE_DECORATION = re.compile(r"^(?:page|of|p\.|pg\.?|쪽|페이지|[\s/|\-–—.·()\[\]]|\d)*$", re.I)
+
+
 def is_slide_number_only(shape: ET.Element) -> bool:
     has_field = any(_is_slide_number_field(field) for field in shape.findall(".//a:fld", NS))
-    return has_field and not shape_text(shape)
+    return has_field and bool(_PAGE_DECORATION.match(shape_text(shape)))
 
 
 def _is_prompt_text(text: str) -> bool:

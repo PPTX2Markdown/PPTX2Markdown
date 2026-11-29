@@ -19,6 +19,15 @@ Fixes found by converting 13 public Korean government decks.
 
 ### Fixed
 
+- **Number badges join their titles**: a section number drawn as its own box
+  ("1", "01", "1.", "Ⅱ") beside the title used to become the heading (`# 1`)
+  and leave the title as plain text; they are now one heading
+  (`# 1 Keep children safe`). A figure in large type with a unit ("4.3명",
+  "62.9조") is no longer a heading.
+- **Page numbers typed by hand are dropped**: a text box in the bottom band of
+  the slide holding that slide's number ("07", "- 7 -", "7 / 34"), and the text
+  around a slide-number field ("‹#›/67"), are treated as footers. Audit skips
+  them too.
 - **File paths are not image descriptions**: PowerPoint may store the file a
   picture was inserted from (`C:\Users\<account>\Desktop\logo.png`) as its
   description; such values, and bare file names, now fall back to the shape name

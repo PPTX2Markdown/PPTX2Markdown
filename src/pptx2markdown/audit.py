@@ -21,10 +21,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from .inheritance import FOOTER_TYPES, placeholder_element
+from .inheritance import FOOTER_TYPES, placeholder_element, shape_text
 from .model import PresentationDocument, SlideDocument
 from .ooxml import OOXMLPackage, PackageLimits
-from .shapes import NS, flatten_shapes, local_name
+from .shapes import NS, flatten_shapes, is_typed_page_number, local_name
 
 # Document fields that carry slide content; ids, kinds and geometry do not.
 _TEXT_FIELDS = frozenset({"text", "latex", "alt_text", "description", "markdown", "label"})
@@ -168,7 +168,12 @@ def audit(source: str | Path | bytes, document: PresentationDocument) -> AuditRe
                 continue
             audited += 1
             output = slide_text(slide)
+            slide_size = package.slide_size()
             for shape in flatten_shapes(tree):
+                if is_typed_page_number(
+                    shape_text(shape.element), shape.bbox, entry.page, slide_size
+                ):
+                    continue
                 for chunk in _shape_chunks(shape.element):
                     normalized = normalize(chunk)
                     if len(normalized) < MIN_CHUNK:
