@@ -77,7 +77,7 @@ in one batch, render only the pages of `slide` items, fetch only the pictures of
 
 | Topic | Target | Reasons | Look | Impact | Options |
 | --- | --- | --- | --- | --- | --- |
-| `reading-order` | `slide[N]` | `two-way-cut`, `no-cut`, `overlapping-boxes`, `fragile-gap`, `container-across-content` | slide | high | `keep`, `rows-first`, `columns-allowing-overlap`, `as-stored-in-the-file` (those that differ) |
+| `reading-order` | `slide[N]` | `two-way-cut`, `no-cut`, `overlapping-boxes`, `fragile-gap`, `container-across-content` | slide | high; low when only the stored order or picture positions differ | `keep`, `rows-first`, `columns-allowing-overlap`, `as-stored-in-the-file` (those that differ) |
 | `table-header-rows` | block | `grouped-header`, `numeric-first-row` | text | high | `keep`, `two-rows` / `no-header` |
 | `image-description` | block, or `asset[ID]` when the picture appears more than once | `no-alt-text`, `default-picture-name`, `repeated-on-slides`, `tiny-image` | image | high; low when decoration is suggested | `keep`, `decorative`; free text → `description` |
 | `table-caption` | block | `merged-first-row` | text | low | `keep`, `header` |
