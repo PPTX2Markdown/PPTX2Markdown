@@ -335,7 +335,7 @@
       "repository_path": "tests/fixtures/golden/synthetic_text_objects.pptx",
       "source_url": null,
       "sha256": "1a50a0e87af9fcfddd4c1c092b9ffd3fcf5751130f16b1976ef327724a69006b",
-      "json_sha256": "6b84b59543e7fb79e8ec1a0539209140c0705134f2f3da5c6949ddc5444872ce",
+      "json_sha256": "85367ca659621a7996beb1aca455d6e4972355ca7386a8ebc75ce45bb2056d33",
       "markdown_sha256": "5acce032d6049db63fbc472c6cd2c86b30003fac6635bb9e72ae16ae54db3683",
       "coverage": [
         "rich text",
