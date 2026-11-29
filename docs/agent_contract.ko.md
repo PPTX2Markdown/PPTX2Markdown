@@ -75,7 +75,7 @@ pptx2markdown은 확신이 없는 곳을 스스로 알려 주는 결정적 PPTX 
 
 | 주제 | 대상 | 사유 | look | impact | 옵션 |
 | --- | --- | --- | --- | --- | --- |
-| `reading-order` | `slide[N]` | `two-way-cut`, `no-cut`, `overlapping-boxes`, `fragile-gap`, `container-across-content` | slide | high | `keep`, `rows-first`, `columns-allowing-overlap`, `as-stored-in-the-file` (다른 순서만) |
+| `reading-order` | `slide[N]` | `two-way-cut`, `no-cut`, `overlapping-boxes`, `fragile-gap`, `container-across-content` | slide | high, 파일 저장 순서나 그림 위치만 다르면 low | `keep`, `rows-first`, `columns-allowing-overlap`, `as-stored-in-the-file` (다른 순서만) |
 | `table-header-rows` | 블록 | `grouped-header`, `numeric-first-row` | text | high | `keep`, `two-rows` / `no-header` |
 | `image-description` | 블록, 같은 그림이 여러 번 나오면 `asset[ID]` | `no-alt-text`, `default-picture-name`, `repeated-on-slides`, `tiny-image` | image | high, 장식으로 제안하면 low | `keep`, `decorative`; 자유 텍스트 → `description` |
 | `table-caption` | 블록 | `merged-first-row` | text | low | `keep`, `header` |

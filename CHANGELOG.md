@@ -17,6 +17,11 @@ Fixes found by converting 13 public Korean government decks.
   `tiny-image`). On the Korean decks image questions fell from 782 to 510,
   most of them now distinct pictures.
 
+- **Fewer urgent reading-order questions**: a slide whose only other candidate
+  is the order shapes are stored in, or whose candidates only move pictures, is
+  still listed but with low impact. On the Korean decks 141 flagged slides
+  became 44 high and 97 low.
+
 ### Fixed
 
 - **Number badges join their titles**: a section number drawn as its own box

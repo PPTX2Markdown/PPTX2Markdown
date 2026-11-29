@@ -37,6 +37,7 @@ from .recipe import Recipe, Rule
 # Bumped when a field changes meaning or goes away; new fields keep the version.
 REVIEW_SCHEMA_VERSION = 1
 KEEP = "keep"
+_STORED = "as-stored-in-the-file"
 
 Topic = Literal[
     "reading-order", "heading", "subheading", "table-caption", "table-header-rows",
@@ -255,6 +256,16 @@ def _reading_order_item(slide: SlideDocument) -> ReviewItem | None:
                 ),
             )
         )
+    # The order shapes are stored in is a weak candidate (it is the order they were
+    # drawn, often unrelated to reading), and orders that only move pictures do not
+    # change the text. A slide with nothing stronger is still asked, at low impact.
+    pictures = {block.id for block in slide.blocks if isinstance(block, ImageBlock)}
+    words = [block_id for block_id in orders[KEEP] if block_id not in pictures]
+    strong = any(
+        [block_id for block_id in ids if block_id not in pictures] != words
+        for option_id, ids in orders.items()
+        if option_id not in {KEEP, _STORED}
+    )
     return _item(
         "reading-order",
         target,
@@ -263,7 +274,7 @@ def _reading_order_item(slide: SlideDocument) -> ReviewItem | None:
         f"({', '.join(review_.reasons)}). Which order is right?",
         reasons=tuple(_ORDER_REASONS.get(reason, _slug(reason)) for reason in review_.reasons),
         look="slide",
-        impact="high",
+        impact="high" if strong else "low",
         options=tuple(options),
         suggested=KEEP,
         evidence={
