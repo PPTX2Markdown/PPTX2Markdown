@@ -14,6 +14,28 @@ from .pptx_factory import SLIDE, build_test_pptx
 UNDESCRIBED = SLIDE.replace('name="Picture 1" descr="Sales chart"', 'name="Picture 1"')
 
 
+class FilePathDescriptionTests(unittest.TestCase):
+    def test_a_file_path_is_no_description(self) -> None:
+        for descr in (
+            r"C:\Users\someone\Desktop\logo.png",
+            r"\\server\share\chart.jpg",
+            "/Users/someone/Pictures/photo.jpeg",
+            "HUS_FUL.png",
+        ):
+            with self.subTest(descr=descr), tempfile.TemporaryDirectory() as directory:
+                slide = SLIDE.replace('descr="Sales chart"', f'descr="{descr}"')
+                source = build_test_pptx(Path(directory) / "deck.pptx", slide)
+                with pptx2markdown.parse(source) as presentation:
+                    (image,) = [
+                        b
+                        for b in presentation.document.slides[0].blocks
+                        if isinstance(b, ImageBlock)
+                    ]
+                    items = presentation.review()
+                self.assertEqual(image.alt_text, "Picture 1")
+                self.assertIn("image-description", {item.topic for item in items})
+
+
 class DescribeImagesWithTests(unittest.TestCase):
     def setUp(self) -> None:
         self.directory = tempfile.TemporaryDirectory()

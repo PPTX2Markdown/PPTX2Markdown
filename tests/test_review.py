@@ -54,7 +54,7 @@ def _document() -> PresentationDocument:
                 kind="image",
                 original_name="a.png",
                 media_type="image/png",
-                size=1,
+                size=50_000,
                 sha256="1" * 64,
                 source_part="ppt/media/a.png",
             ),
@@ -77,6 +77,69 @@ def _document() -> PresentationDocument:
             ),
         ),
     )
+
+
+def _repeated_picture_document(size: int) -> PresentationDocument:
+    return PresentationDocument(
+        source=SourceDocument(name="deck.pptx", sha256="0" * 64),
+        assets=(
+            AssetDescriptor(
+                id=ASSET,
+                kind="image",
+                original_name="a.png",
+                media_type="image/png",
+                size=size,
+                sha256="1" * 64,
+                source_part="ppt/media/a.png",
+            ),
+        ),
+        slides=tuple(
+            SlideDocument(
+                page=page,
+                blocks=(
+                    TextBlock(id=f"s{page}.b1", text=f"Slide {page}"),
+                    ImageBlock(id=f"s{page}.b2", asset_id=ASSET, alt_text="그림 162"),
+                    ImageBlock(id=f"s{page}.b3", asset_id=ASSET, alt_text="그림 165"),
+                ),
+            )
+            for page in (1, 2, 3)
+        ),
+    )
+
+
+class RepeatedPictureTests(unittest.TestCase):
+    def test_a_repeated_picture_is_asked_once_and_suggested_decorative(self) -> None:
+        items = [item for item in review(_repeated_picture_document(1373))]
+        self.assertEqual(len(items), 1)
+        item = items[0]
+        self.assertEqual(item.id, f"image-description@asset[{ASSET}]")
+        self.assertEqual(
+            item.reasons, ("default-picture-name", "repeated-on-slides", "tiny-image")
+        )
+        self.assertEqual((item.page, item.impact, item.suggested), (1, "low", "decorative"))
+        self.assertEqual(item.evidence["pages"], [1, 2, 3])
+        self.assertEqual(len(item.evidence["blocks"]), 6)
+
+    def test_the_answer_applies_to_every_occurrence(self) -> None:
+        document = _repeated_picture_document(50_000)
+        items = review(document)
+        self.assertEqual(items[0].reasons, ("default-picture-name", "repeated-on-slides"))
+        described = apply_recipe(
+            document, recipe_from_answers(items, {items[0].id: "Binder ring"})
+        )
+        images = [b for s in described.slides for b in s.blocks if isinstance(b, ImageBlock)]
+        self.assertEqual({image.description for image in images}, {"Binder ring"})
+        dropped = apply_recipe(document, recipe_from_answers(items, {}, unanswered="suggested"))
+        self.assertFalse(
+            [b for s in dropped.slides for b in s.blocks if isinstance(b, ImageBlock)]
+        )
+
+    def test_a_picture_shown_twice_on_one_slide_is_still_one_question(self) -> None:
+        document = _repeated_picture_document(50_000)
+        document = document.model_copy(update={"slides": document.slides[:1]})
+        (item,) = review(document)
+        self.assertEqual(item.target, f"asset[{ASSET}]")
+        self.assertEqual((item.impact, item.suggested), ("high", "keep"))
 
 
 class ReviewTests(unittest.TestCase):

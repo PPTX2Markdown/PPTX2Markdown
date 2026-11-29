@@ -77,10 +77,16 @@ pptx2markdown은 확신이 없는 곳을 스스로 알려 주는 결정적 PPTX 
 | --- | --- | --- | --- | --- | --- |
 | `reading-order` | `slide[N]` | `two-way-cut`, `no-cut`, `overlapping-boxes`, `fragile-gap`, `container-across-content` | slide | high | `keep`, `rows-first`, `columns-allowing-overlap`, `as-stored-in-the-file` (다른 순서만) |
 | `table-header-rows` | 블록 | `grouped-header`, `numeric-first-row` | text | high | `keep`, `two-rows` / `no-header` |
-| `image-description` | 블록 | `no-alt-text`, `default-picture-name` | image | high | `keep`, `decorative`; 자유 텍스트 → `description` |
+| `image-description` | 블록, 같은 그림이 여러 번 나오면 `asset[ID]` | `no-alt-text`, `default-picture-name`, `repeated-on-slides`, `tiny-image` | image | high, 장식으로 제안하면 low | `keep`, `decorative`; 자유 텍스트 → `description` |
 | `table-caption` | 블록 | `merged-first-row` | text | low | `keep`, `header` |
 | `heading` | 블록 | `font-size-only` | text | low | `keep`, `text` |
 | `subheading` | 블록 | `bold-line-introduces-block` | text | low | `keep`, `heading` |
+
+덱에서 반복되는 그림은 한 번만 묻습니다. evidence의 `blocks`와 `pages`에 모든
+위치가 있고, 답은 그 전부에 적용됩니다. 3장 이상의 슬라이드에 나오는 그림
+(`repeated-on-slides`)이나 2KB 미만인 그림(`tiny-image`)은 `decorative`를
+제안합니다. 파일 경로나 파일 이름뿐인 설명(PowerPoint가 그림의 원본 파일을
+저장하는 경우)은 설명이 없는 것으로 봅니다.
 
 읽기 순서 evidence에는 옵션 id별로 그 순서대로 놓인 각 블록의 첫 단어들이 들어
 있습니다.

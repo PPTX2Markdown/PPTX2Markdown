@@ -21,7 +21,7 @@ from .model import ImageBlock
 from .presentation import ParsedPresentation
 from .recipe import Recipe, explain_recipe, recipe_json_schema
 from .render import annotated_markdown
-from .review import recipe_from_answers, review, review_report
+from .review import image_targets, recipe_from_answers, review, review_report
 from .snapshot import slide_png
 
 INSTRUCTIONS = """\
@@ -205,11 +205,12 @@ _MAX_IMAGE_BYTES = 5 * 1024 * 1024
 def presentation_images(
     path: str, block_ids: list[str] | None = None, max_images: int = 8
 ) -> list[Any]:
-    """The pictures that need a description, each after a line with its block id.
+    """The pictures that need a description, each after a line with its rule target.
 
     Look at each picture and its slide, then describe it with a recipe rule such as
     {"target": "s3.b2", "description": "Bar chart: revenue doubled in 2024"}, or
-    {"target": "s3.b2", "exclude": true} for decoration, and pass the recipe to
+    {"target": "s3.b2", "exclude": true} for decoration (a picture the deck repeats has
+    an "asset[...]" target covering every occurrence), and pass the recipe to
     convert_presentation or presentation_chunks.
 
     Args:
@@ -222,25 +223,30 @@ def presentation_images(
 
     with _open(path, None, include_assets=True) as presentation:
         document = presentation.document
-        wanted = (
-            set(block_ids)
+        targets = (
+            {block_id: block_id for block_id in block_ids}
             if block_ids is not None
-            else {item.target for item in review(document) if item.topic == "image-description"}
+            else image_targets(review(document))
         )
         content: list[Any] = []
         skipped: list[str] = []
+        done: set[str] = set()
         for slide in document.slides:
             for block in slide.blocks:
-                if not isinstance(block, ImageBlock) or block.id not in wanted:
+                if not isinstance(block, ImageBlock) or block.id not in targets:
                     continue
+                target = targets[block.id]
+                if target in done:
+                    continue
+                done.add(target)
                 asset = presentation.assets.descriptor(block.asset_id)
                 if asset.media_type not in _VIEWABLE or asset.size > _MAX_IMAGE_BYTES:
-                    skipped.append(f"{block.id} ({asset.media_type}, {asset.size} bytes)")
+                    skipped.append(f"{target} ({asset.media_type}, {asset.size} bytes)")
                     continue
                 if len(content) // 2 >= max_images:
-                    skipped.append(f"{block.id} (over max_images)")
+                    skipped.append(f"{target} (over max_images)")
                     continue
-                content.append(f"{block.id} on slide {slide.page}: alt text {block.alt_text!r}")
+                content.append(f"{target} on slide {slide.page}: alt text {block.alt_text!r}")
                 content.append(
                     Image(
                         data=presentation.assets.read_bytes(block.asset_id),

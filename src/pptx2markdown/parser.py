@@ -164,11 +164,27 @@ def _image_markdown(alt_text: str, asset_id: str) -> str:
     return f"![{alt}](asset://{asset_id})"
 
 
-def _picture_alt_text(element: ET.Element) -> str:
+# PowerPoint may store the file a picture was inserted from as its description:
+# "C:\\Users\\<account>\\Desktop\\logo.png". That is no description, and it leaks
+# the author's account and folders, so such values fall back to the shape name.
+_FILE_PATH = re.compile(r"^(?:[A-Za-z]:[\\/]|\\\\|file:|/(?:Users|home|Volumes|private|tmp|var)/)")
+_FILE_NAME = re.compile(r"\.(?:png|jpe?g|gif|bmp|tiff?|emf|wmf|svg|webp|ico|heic)$", re.IGNORECASE)
+
+
+def _is_file_reference(text: str) -> bool:
+    value = text.strip()
+    return bool(_FILE_PATH.match(value) or _FILE_NAME.search(value))
+
+
+def _picture_alt_text(element: ET.Element, default: str = "image") -> str:
     properties = element.find(".//p:cNvPr", NS)
     if properties is None:
-        return "image"
-    return properties.attrib.get("descr") or properties.attrib.get("name") or "image"
+        return default
+    for key in ("descr", "name"):
+        value = properties.attrib.get(key, "")
+        if value and not _is_file_reference(value):
+            return value
+    return default
 
 
 class _PresentationParser:
@@ -653,12 +669,7 @@ class _PresentationParser:
                 shape_id=shape.shape_id,
             )
             if descriptor is not None:
-                properties = shape.element.find(".//p:cNvPr", NS)
-                alt_text = (
-                    properties.attrib.get("descr") or properties.attrib.get("name") or "image"
-                    if properties is not None
-                    else "image"
-                )
+                alt_text = _picture_alt_text(shape.element)
                 blocks.append(
                     ImageBlock(
                         asset_id=descriptor.id,
@@ -922,14 +933,7 @@ class _PresentationParser:
                     shape_id=shape.shape_id,
                 )
                 if preview_descriptor is not None:
-                    properties = shape.element.find(".//p:cNvPr", NS)
-                    alt_text = (
-                        properties.attrib.get("descr")
-                        or properties.attrib.get("name")
-                        or "3D model preview"
-                        if properties is not None
-                        else "3D model preview"
-                    )
+                    alt_text = _picture_alt_text(shape.element, "3D model preview")
                     model_blocks.append(
                         ImageBlock(
                             asset_id=preview_descriptor.id,

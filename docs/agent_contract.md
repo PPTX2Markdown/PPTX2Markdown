@@ -79,10 +79,16 @@ in one batch, render only the pages of `slide` items, fetch only the pictures of
 | --- | --- | --- | --- | --- | --- |
 | `reading-order` | `slide[N]` | `two-way-cut`, `no-cut`, `overlapping-boxes`, `fragile-gap`, `container-across-content` | slide | high | `keep`, `rows-first`, `columns-allowing-overlap`, `as-stored-in-the-file` (those that differ) |
 | `table-header-rows` | block | `grouped-header`, `numeric-first-row` | text | high | `keep`, `two-rows` / `no-header` |
-| `image-description` | block | `no-alt-text`, `default-picture-name` | image | high | `keep`, `decorative`; free text → `description` |
+| `image-description` | block, or `asset[ID]` when the picture appears more than once | `no-alt-text`, `default-picture-name`, `repeated-on-slides`, `tiny-image` | image | high; low when decoration is suggested | `keep`, `decorative`; free text → `description` |
 | `table-caption` | block | `merged-first-row` | text | low | `keep`, `header` |
 | `heading` | block | `font-size-only` | text | low | `keep`, `text` |
 | `subheading` | block | `bold-line-introduces-block` | text | low | `keep`, `heading` |
+
+A picture the deck repeats is asked once: its evidence lists every `blocks` id
+and `pages`, and the answer applies to all of them. A picture on three or more
+slides (`repeated-on-slides`) or under 2 KB (`tiny-image`) is suggested as
+`decorative`. A description that is only a file path or file name (PowerPoint
+sometimes stores the file a picture came from) counts as none.
 
 Reading-order evidence lists, per option id, the first words of each block in
 that order.
