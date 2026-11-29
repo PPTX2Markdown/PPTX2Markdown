@@ -78,6 +78,7 @@ from .shapes import (
     heading_signals,
     is_decorative,
     is_footer,
+    is_typed_page_number,
     local_name,
     table_overlays,
     with_template_style,
@@ -187,6 +188,86 @@ def _picture_alt_text(element: ET.Element, default: str = "image") -> str:
     return default
 
 
+# A number badge ("1", "01", "1.", "Ⅱ") drawn as its own box beside a title is
+# part of that title, and a figure with a unit ("4.3명", "62.9조") is large text,
+# not a heading, whatever its font size.
+_NUMBER_BADGE = re.compile(r"^(?:\d{1,2}|[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]{1,3}|[IVX]{1,4})\.?$")
+_FIGURE = re.compile(r"^[+-]?\d[\d.,]*\s*[^\s\d.,]{1,3}$")
+_WHOLE_BOLD = re.compile(r"^\*\*(?P<text>[^*]+)\*\*$")
+_INCH = 914_400
+
+
+def _beside(badge: BoundingBox, title: BoundingBox) -> bool:
+    """Whether ``title`` sits on the badge's line, starting inside it or just to its right."""
+
+    overlap = min(badge.y + badge.height, title.y + title.height) - max(badge.y, title.y)
+    gap = title.x - (badge.x + badge.width)
+    return (
+        overlap >= 0.5 * min(badge.height, title.height)
+        and title.x > badge.x
+        and gap <= max(3 * badge.width, _INCH)
+    )
+
+
+def _merge_number_badges(
+    blocks: list[ContentBlock],
+) -> tuple[list[ContentBlock], list[int]]:
+    """Blocks with badge headings joined to their titles, and where each old block went."""
+
+    merged: list[ContentBlock] = []
+    moved: list[int] = []
+    skip: dict[int, int] = {}
+    for index, block in enumerate(blocks):
+        if index in skip:
+            moved.append(skip[index])
+            continue
+        if (
+            isinstance(block, HeadingBlock)
+            and block.source not in {"placeholder", "position"}
+            and _FIGURE.match(block.text.strip())
+        ):
+            block = TextBlock(
+                text=block.text, shape_id=block.shape_id, bbox=block.bbox,
+                source_part=block.source_part,
+            )  # fmt: skip
+        elif (
+            isinstance(block, HeadingBlock)
+            and block.bbox is not None
+            and _NUMBER_BADGE.match(block.text.strip())
+        ):
+            for later in range(index + 1, len(blocks)):
+                title = blocks[later]
+                if isinstance(title, ImageBlock):
+                    continue
+                if (
+                    isinstance(title, (TextBlock, HeadingBlock))
+                    and title.bbox is not None
+                    and "\n" not in title.text.strip()
+                    and _beside(block.bbox, title.bbox)
+                ):
+                    words = title.text.strip()
+                    if (bold := _WHOLE_BOLD.match(words)) is not None:
+                        words = bold.group("text").strip()
+                    block = block.model_copy(
+                        update={
+                            "text": f"{block.text.strip()} {words}",
+                            "bbox": _union(block.bbox, title.bbox),
+                        }
+                    )
+                    skip[later] = len(merged)
+                break
+        moved.append(len(merged))
+        merged.append(block)
+    return merged, moved
+
+
+def _union(first: BoundingBox, second: BoundingBox) -> BoundingBox:
+    left, top = min(first.x, second.x), min(first.y, second.y)
+    right = max(first.x + first.width, second.x + second.width)
+    bottom = max(first.y + first.height, second.y + second.height)
+    return BoundingBox(x=left, y=top, width=right - left, height=bottom - top)
+
+
 class _PresentationParser:
     def __init__(
         self, source: Path | bytes, options: ParseOptions, *, name: str | None = None
@@ -286,7 +367,14 @@ class _PresentationParser:
             )
             for offset, inherited in enumerate(template.inherited_pictures())
         )
-        styled = [with_template_style(shape, template) for shape in shapes]
+        slide_size = package.slide_size()
+        styled = [
+            with_template_style(shape, template)
+            for shape in shapes
+            if not is_typed_page_number(
+                shape_text(shape.element), shape.bbox, entry.page, slide_size
+            )
+        ]
         layout = [
             LayoutNode(
                 shape,
@@ -356,6 +444,7 @@ class _PresentationParser:
                     )
                 )
             shape_blocks[id(shape.element)] = range(first, len(blocks))
+        blocks, moved = _merge_number_badges(blocks)
         heading_indexes = [i for i, block in enumerate(blocks) if isinstance(block, HeadingBlock)]
         if len(heading_indexes) == 1:
             # A slide's only heading is its title.
@@ -366,9 +455,11 @@ class _PresentationParser:
         alternatives: list[OrderAlternative] = []
         for label, shapes_in_order in candidates:
             order = tuple(
-                ids[index]
-                for shape in shapes_in_order
-                for index in shape_blocks.get(id(shape.element), ())
+                dict.fromkeys(
+                    ids[moved[index]]
+                    for shape in shapes_in_order
+                    for index in shape_blocks.get(id(shape.element), ())
+                )
             )
             known = [tuple(ids), *(alternative.block_ids for alternative in alternatives)]
             if len(order) == len(ids) and order not in known:
