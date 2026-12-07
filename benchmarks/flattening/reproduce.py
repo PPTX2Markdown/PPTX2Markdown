@@ -18,8 +18,13 @@ def reproduce(table_id: str, rows, header_rows: int, caption_rows: int) -> Table
     rng = random.Random(table_id)
     width = max(len(row) for row in rows)
     spec = TableSpec(
-        f"R-{table_id}", "reproduction", "실제 표 구조의 합성 재현",
-        rows=len(rows), cols=width, header_rows=header_rows, caption_rows=caption_rows,
+        f"R-{table_id}",
+        "reproduction",
+        "실제 표 구조의 합성 재현",
+        rows=len(rows),
+        cols=width,
+        header_rows=header_rows,
+        caption_rows=caption_rows,
     )
     spans = {(r, c): (rs, cs) for r, c, rs, cs in merges(rows)}
     for r, row in enumerate(rows):
@@ -27,8 +32,12 @@ def reproduce(table_id: str, rows, header_rows: int, caption_rows: int) -> Table
             if cell.merged_from is not None:
                 continue
             tokens = count(cell_markdown(cell.text), PRIMARY)
-            text = "" if not cell.text.strip() else (
-                f"{rng.uniform(0, 99):.0f}" if tokens <= 1 else phrase(tokens, rng, _CONDITION)
+            text = (
+                ""
+                if not cell.text.strip()
+                else (
+                    f"{rng.uniform(0, 99):.0f}" if tokens <= 1 else phrase(tokens, rng, _CONDITION)
+                )
             )
             if (r, c) in spans:
                 spec.merge(r, c, *spans[(r, c)], text)

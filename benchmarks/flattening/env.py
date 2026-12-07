@@ -101,12 +101,21 @@ def environment() -> dict:
     """Everything needed to say which code and tokenizers produced a result."""
 
     tokenizers = {
-        "o200k_base": {"library": "tiktoken", "version": _version("tiktoken"),
-                       "vocab_sha256": TIKTOKEN_SHA256["o200k_base"]},
-        "cl100k_base": {"library": "tiktoken", "version": _version("tiktoken"),
-                        "vocab_sha256": TIKTOKEN_SHA256["cl100k_base"]},
-        "tekken": {"library": "mistral-common", "version": _version("mistral-common"),
-                   "vocab": "tekken_240911.json"},
+        "o200k_base": {
+            "library": "tiktoken",
+            "version": _version("tiktoken"),
+            "vocab_sha256": TIKTOKEN_SHA256["o200k_base"],
+        },
+        "cl100k_base": {
+            "library": "tiktoken",
+            "version": _version("tiktoken"),
+            "vocab_sha256": TIKTOKEN_SHA256["cl100k_base"],
+        },
+        "tekken": {
+            "library": "mistral-common",
+            "version": _version("mistral-common"),
+            "vocab": "tekken_240911.json",
+        },
     }
     return {
         "git_commit": _git("rev-parse", "HEAD"),
@@ -116,7 +125,14 @@ def environment() -> dict:
         "platform": platform.platform(),
         "packages": {
             name: _version(name)
-            for name in ("pydantic", "python-pptx", "lxml", "matplotlib", "tiktoken", "mistral-common")
+            for name in (
+                "pydantic",
+                "python-pptx",
+                "lxml",
+                "matplotlib",
+                "tiktoken",
+                "mistral-common",
+            )
         },
         "tokenizers": tokenizers,
         "primary_tokenizer": PRIMARY,

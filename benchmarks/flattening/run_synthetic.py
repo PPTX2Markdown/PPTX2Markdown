@@ -93,7 +93,11 @@ def main() -> None:
             "seeds": list(synth.SEEDS),
         },
     )
-    bad = [c["table"] for c in checks if not (c["parsed_equals_ground_truth"] and c["recipe_path_matches_renderer"])]
+    bad = [
+        c["table"]
+        for c in checks
+        if not (c["parsed_equals_ground_truth"] and c["recipe_path_matches_renderer"])
+    ]
     print(f"{len(specs)} tables, {len(rows)} rows; parser/recipe mismatches: {bad or 'none'}")
 
 

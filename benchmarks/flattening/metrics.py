@@ -41,9 +41,11 @@ import re
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 
-from flatten import UP, LEFT, Rows, layout, origin_of, split_markdown_row
+from flatten import LEFT, UP, Rows, layout, origin_of, split_markdown_row
 
-_CONTEXT = re.compile(r"^-? ?\[(C\d+)\] (?:rows?|r)\s?(\d+)(?:–(\d+))?,? (?:cols? |c)(\d+)(?:–(\d+))?.*?: (.*)$")
+_CONTEXT = re.compile(
+    r"^-? ?\[(C\d+)\] (?:rows?|r)\s?(\d+)(?:–(\d+))?,? (?:cols? |c)(\d+)(?:–(\d+))?.*?: (.*)$"
+)
 
 
 def norm(text: str) -> str:
@@ -242,8 +244,14 @@ class Score:
 
 
 METRICS = (
-    "text_preserved", "header_path", "merge_origin", "empty_distinct",
-    "row_literal", "row_local", "table_value", "indirect",
+    "text_preserved",
+    "header_path",
+    "merge_origin",
+    "empty_distinct",
+    "row_literal",
+    "row_local",
+    "table_value",
+    "indirect",
 )
 
 
@@ -265,8 +273,9 @@ def evaluate(rows: Rows, output: str, policy: str, header_rows: int, caption_row
 
     body = range(lay.body_start, len(rows))
     if len(decoded.literal) != len(body):
-        raise ValueError(f"{policy}: decoded {len(decoded.literal)} body rows, expected {len(body)}")
-    guess_fill, guess_blank = Score(), Score()
+        raise ValueError(
+            f"{policy}: decoded {len(decoded.literal)} body rows, expected {len(body)}"
+        )
     real_covered: set[tuple[int, int]] = set()
     fill_guess: set[tuple[int, int]] = set()
     blank_guess: set[tuple[int, int]] = set()
@@ -282,14 +291,17 @@ def evaluate(rows: Rows, output: str, policy: str, header_rows: int, caption_row
             if covered:
                 real_covered.add((i, c))
                 expect = (start[0] - lay.body_start, start[1])
-                scores["merge_origin"].add(decoded.origin[i][c] == expect and start[0] >= lay.body_start)
+                scores["merge_origin"].add(
+                    decoded.origin[i][c] == expect and start[0] >= lay.body_start
+                )
             really_empty = not covered and truth == ""
             if covered or really_empty:
                 scores["empty_distinct"].add(decoded.empty[i][c] == really_empty)
             if truth:
                 scores["row_literal"].add(norm(literal) == truth)
                 scores["row_local"].add(
-                    norm(literal) == truth or (decoded.via[i][c] == "ref" and norm(got_value or "") == truth)
+                    norm(literal) == truth
+                    or (decoded.via[i][c] == "ref" and norm(got_value or "") == truth)
                 )
                 scores["table_value"].add(norm(got_value or "") == truth)
                 scores["indirect"].add(decoded.via[i][c] != "")

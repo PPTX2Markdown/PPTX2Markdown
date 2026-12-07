@@ -247,7 +247,10 @@ def html_table(rows: Rows, header_rows: int, caption_rows: int) -> str:
                 captions.append(value)
     if captions:
         parts.append("<caption>" + text(" ".join(captions)) + "</caption>")
-    sections = [("thead", "th", lay.caption, lay.body_start), ("tbody", "td", lay.body_start, len(rows))]
+    sections = [
+        ("thead", "th", lay.caption, lay.body_start),
+        ("tbody", "td", lay.body_start, len(rows)),
+    ]
     for tag, cell_tag, start, end in sections:
         if start >= end:
             continue
@@ -257,12 +260,16 @@ def html_table(rows: Rows, header_rows: int, caption_rows: int) -> str:
             for c, cell in enumerate(rows[r]):
                 if cell.merged_from is not None:
                     origin = rows[cell.merged_from[0]][cell.merged_from[1]]
-                    crosses = r == start and cell.merged_from[0] < start and c == cell.merged_from[1]
+                    crosses = (
+                        r == start and cell.merged_from[0] < start and c == cell.merged_from[1]
+                    )
                     if not crosses:
                         continue
                     # A span may not cross from thead into tbody: the part below the
                     # header restarts here as its own cell with the same text.
-                    cell = origin.model_copy(update={"row_span": origin.row_span - (start - cell.merged_from[0])})
+                    cell = origin.model_copy(
+                        update={"row_span": origin.row_span - (start - cell.merged_from[0])}
+                    )
                 attrs = ""
                 row_span = min(cell.row_span, end - r)
                 if row_span > 1:

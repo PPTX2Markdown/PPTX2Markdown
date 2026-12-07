@@ -22,7 +22,6 @@ from common import flat_row, measure, parse_tables, write_csv, write_json
 from env import HERE, TOKENIZERS, count, environment
 from flatten import POLICIES, cell_markdown, layout, merges, render
 
-
 # Decks written to exercise converters (merged-cell test sheets, LibreOffice and
 # stress test files) are kept apart so they do not pass for real documents.
 FIXTURE_HINTS = ("tables_merged", "libre_office", "stress")
@@ -96,7 +95,9 @@ def without_merge(rows, target):
     for r in range(r0, r0 + rs):
         for c in range(c0, c0 + cs):
             if c < len(grid[r]):
-                grid[r][c] = TableCell(text=rows[r0][c0].text) if (r, c) == (r0, c0) else TableCell()
+                grid[r][c] = (
+                    TableCell(text=rows[r0][c0].text) if (r, c) == (r0, c0) else TableCell()
+                )
     return tuple(tuple(row) for row in grid)
 
 
@@ -127,24 +128,39 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=HERE / "results")
     parser.add_argument("--private", type=Path, default=HERE / "private")
     parser.add_argument(
-        "--header", choices=("parser", "extend"), default="parser",
+        "--header",
+        choices=("parser", "extend"),
+        default="parser",
         help="parser: the parser's header_rows (decide=keep). extend (sensitivity only): grow the "
         "header to cover header merges that reach into the body; written to corpus_header_extended",
     )
-    parser.add_argument("--name", default="corpus", help="results subfolder (and private subfolder)")
-    parser.add_argument("--group", default=None, help="put every deck in this group instead of guessing")
+    parser.add_argument(
+        "--name", default="corpus", help="results subfolder (and private subfolder)"
+    )
+    parser.add_argument(
+        "--group", default=None, help="put every deck in this group instead of guessing"
+    )
     args = parser.parse_args()
     if args.name != "corpus":
         args.private = args.private / args.name
     paths = sorted(
-        p for p in args.decks.rglob("*") if p.suffix.lower() in (".pptx", ".ppt") and not p.name.startswith("~$")
+        p
+        for p in args.decks.rglob("*")
+        if p.suffix.lower() in (".pptx", ".ppt") and not p.name.startswith("~$")
     )
     doc_map, cells, tables, policy_rows, failures, private_tables = [], [], [], [], [], []
     for index, path in enumerate(paths, 1):
         doc = f"D{index:02d}"
         group = args.group or deck_group(path)
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        doc_map.append({"doc": doc, "group": group, "file": str(path.relative_to(args.decks)), "sha256": digest})
+        doc_map.append(
+            {
+                "doc": doc,
+                "group": group,
+                "file": str(path.relative_to(args.decks)),
+                "sha256": digest,
+            }
+        )
         extra = {"ppt_converter": "libreoffice"} if path.suffix.lower() == ".ppt" else {}
         try:
             document, found, recipe = parse_tables(path, **extra)
@@ -161,9 +177,15 @@ def main() -> None:
             merged = merges(rows)
             results = measure(rows, block.header_rows, block.caption_rows)
             base = {
-                "table": table_id, "doc": doc, "group": group, "slide": page,
-                "n_rows": len(rows), "n_cols": lay.width, "header_rows": block.header_rows,
-                "caption_rows": block.caption_rows, "n_merges": len(merged),
+                "table": table_id,
+                "doc": doc,
+                "group": group,
+                "slide": page,
+                "n_rows": len(rows),
+                "n_cols": lay.width,
+                "header_rows": block.header_rows,
+                "caption_rows": block.caption_rows,
+                "n_merges": len(merged),
             }
             fill_t = results["fill"]["tokens"]
             blank_t = results["blank"]["tokens"]
@@ -172,7 +194,9 @@ def main() -> None:
                 table_row[f"fill_{name}"] = fill_t[name]
                 table_row[f"blank_{name}"] = blank_t[name]
                 table_row[f"fill_increase_{name}"] = (
-                    round((fill_t[name] - blank_t[name]) / blank_t[name], 6) if blank_t[name] else None
+                    round((fill_t[name] - blank_t[name]) / blank_t[name], 6)
+                    if blank_t[name]
+                    else None
                 )
             estimate = 0
             for target in merged:
@@ -182,18 +206,31 @@ def main() -> None:
                 repeats = fill_repeats(rows, r0, c0, rs, cs, lay)
                 overlap, cross = overlaps(target, merged)
                 cell = {
-                    "table": table_id, "doc": doc, "group": group, "slide": page,
-                    "row": r0, "col": c0, "row_span": rs, "col_span": cs, "positions": rs * cs,
-                    "region": region(r0, lay), "full_width": cs >= lay.width,
-                    "empty_text": not text.strip(), "chars": len(shown),
-                    "fill_repeats": repeats, "added_chars": repeats * len(shown),
-                    "row_overlap": overlap, "row_cross": cross,
+                    "table": table_id,
+                    "doc": doc,
+                    "group": group,
+                    "slide": page,
+                    "row": r0,
+                    "col": c0,
+                    "row_span": rs,
+                    "col_span": cs,
+                    "positions": rs * cs,
+                    "region": region(r0, lay),
+                    "full_width": cs >= lay.width,
+                    "empty_text": not text.strip(),
+                    "chars": len(shown),
+                    "fill_repeats": repeats,
+                    "added_chars": repeats * len(shown),
+                    "row_overlap": overlap,
+                    "row_cross": cross,
                 }
                 for name in TOKENIZERS:
                     cell[f"tokens_{name}"] = count(shown, name)
                     cell[f"added_tokens_{name}"] = repeats * count(shown, name)
                 # Exact marginal cost: fill with and without this one merge's repeats.
-                alone = render(without_merge(rows, target), "fill", block.header_rows, block.caption_rows)
+                alone = render(
+                    without_merge(rows, target), "fill", block.header_rows, block.caption_rows
+                )
                 for name in TOKENIZERS:
                     cell[f"marginal_tokens_{name}"] = fill_t[name] - count(alone, name)
                 estimate += cell["added_tokens_o200k_base"]
@@ -204,32 +241,46 @@ def main() -> None:
             for policy in POLICIES:
                 policy_rows.append(flat_row(base, policy, results[policy], results))
             private_tables.append(
-                {"table": table_id, "file": str(path.relative_to(args.decks)), "block_id": block.id,
-                 "header_rows": block.header_rows, "caption_rows": block.caption_rows,
-                 "rows": [[cell.model_dump(mode="json") for cell in row] for row in rows],
-                 "outputs": {p: results[p]["output"] for p in POLICIES},
-                 "texts": {f"{r},{c}": rows[r][c].text for r, c, _, _ in merged}}
+                {
+                    "table": table_id,
+                    "file": str(path.relative_to(args.decks)),
+                    "block_id": block.id,
+                    "header_rows": block.header_rows,
+                    "caption_rows": block.caption_rows,
+                    "rows": [[cell.model_dump(mode="json") for cell in row] for row in rows],
+                    "outputs": {p: results[p]["output"] for p in POLICIES},
+                    "texts": {f"{r},{c}": rows[r][c].text for r, c, _, _ in merged},
+                }
             )
 
     out = args.out / (args.name if args.header == "parser" else f"{args.name}_header_extended")
     write_csv(out / "merged_cells.csv", cells)
     write_csv(out / "tables.csv", tables)
     write_csv(out / "policy_results.csv", policy_rows)
-    write_json(out / "config.json", {
-        "environment": environment(),
-        "parse_options": {"decide": "keep", "include_assets": False, "merged_cells": "fill",
-                          "ppt_converter": "libreoffice for .ppt only"},
-        "header_and_caption": "parser's own (decide=keep), identical for every policy"
-        if args.header == "parser"
-        else "SENSITIVITY: header grown over header merges reaching the body; same for every policy",
-        "documents": [{k: d[k] for k in ("doc", "group")} for d in doc_map],
-        "failures": failures,
-        "note": "Anonymized: no cell text, file names or hashes. The map is in the private folder.",
-    })
+    write_json(
+        out / "config.json",
+        {
+            "environment": environment(),
+            "parse_options": {
+                "decide": "keep",
+                "include_assets": False,
+                "merged_cells": "fill",
+                "ppt_converter": "libreoffice for .ppt only",
+            },
+            "header_and_caption": "parser's own (decide=keep), identical for every policy"
+            if args.header == "parser"
+            else "SENSITIVITY: header grown over header merges reaching the body; same for every policy",
+            "documents": [{k: d[k] for k in ("doc", "group")} for d in doc_map],
+            "failures": failures,
+            "note": "Anonymized: no cell text, file names or hashes. The map is in the private folder.",
+        },
+    )
     if args.header == "parser":
         write_json(args.private / "document_map.json", doc_map)
         write_json(args.private / "tables.json", private_tables)
-    print(f"{len(paths)} decks, {len(tables)} tables, {len(cells)} merges, failures: {failures or 'none'}")
+    print(
+        f"{len(paths)} decks, {len(tables)} tables, {len(cells)} merges, failures: {failures or 'none'}"
+    )
 
 
 if __name__ == "__main__":

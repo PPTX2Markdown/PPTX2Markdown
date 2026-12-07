@@ -6,13 +6,13 @@ import csv
 import json
 from pathlib import Path
 
-from pptx2markdown import parse
-from pptx2markdown.model import TableBlock
-from pptx2markdown.recipe import Recipe, Rule, apply_recipe
-
 from env import TOKENIZERS, count
 from flatten import POLICIES, PRODUCTION, Rows, render
 from metrics import METRICS, evaluate
+
+from pptx2markdown import parse
+from pptx2markdown.model import TableBlock
+from pptx2markdown.recipe import Recipe, Rule, apply_recipe
 
 PARSE_OPTIONS = {"decide": "keep", "include_assets": False, "merged_cells": "fill"}
 
@@ -50,9 +50,7 @@ def recipe_matches(document, block: TableBlock, header_rows: int, caption_rows: 
             reason="flattening experiment",
         )
         applied = apply_recipe(document, Recipe(rules=(rule,)))
-        found = next(
-            b for slide in applied.slides for b in slide.blocks if b.id == block.id
-        )
+        found = next(b for slide in applied.slides for b in slide.blocks if b.id == block.id)
         if found.markdown != render(block.rows, policy, header_rows, caption_rows):
             return False
         if found.rows != block.rows:

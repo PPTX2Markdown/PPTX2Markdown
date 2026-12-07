@@ -15,9 +15,9 @@ from collections.abc import Iterator
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from pptx2markdown.model import TableCell
-
 from env import PRIMARY, count, counts
+
+from pptx2markdown.model import TableCell
 
 LENGTHS = (5, 20, 50, 100)
 SPANS = (2, 4, 8, 16)
@@ -25,17 +25,47 @@ SEEDS = (0, 1, 2)
 
 # Fragments of test-condition and remark sentences; joined until the target length.
 _CONDITION = [
-    "온도 25°C 환경에서", "상대습도 50% 조건으로", "24시간 안정화 후 측정", "시료는 3회 반복 측정하여",
-    "평균값을 기록하며", "KS C IEC 60068-2-1 기준에 따라", "전원 인가 후 30분 예열하고", "정격 전압 220V를 유지한 상태에서",
-    "측정 장비는 교정 주기 내의 장비를 사용하며", "편차가 ±2%를 초과하면 재측정한다", "진동 주파수 10~55Hz 범위에서",
-    "초기값 대비 변화율로 판정하고", "시험 전 외관 검사를 실시하며", "결과는 소수점 둘째 자리까지 표기한다",
+    "온도 25°C 환경에서",
+    "상대습도 50% 조건으로",
+    "24시간 안정화 후 측정",
+    "시료는 3회 반복 측정하여",
+    "평균값을 기록하며",
+    "KS C IEC 60068-2-1 기준에 따라",
+    "전원 인가 후 30분 예열하고",
+    "정격 전압 220V를 유지한 상태에서",
+    "측정 장비는 교정 주기 내의 장비를 사용하며",
+    "편차가 ±2%를 초과하면 재측정한다",
+    "진동 주파수 10~55Hz 범위에서",
+    "초기값 대비 변화율로 판정하고",
+    "시험 전 외관 검사를 실시하며",
+    "결과는 소수점 둘째 자리까지 표기한다",
 ]
 _REMARK = [
-    "해당 항목은", "2024년 개정된 내부 기준을 적용하였으며", "협력사 제출 자료를 근거로 작성함", "일부 시료는 운송 중 손상되어",
-    "재시험 결과를 반영함", "자세한 내용은 별첨 3을 참고", "승인 이후 변경 사항은 품질팀과 협의", "향후 분기별로 재검토 예정",
-    "고객 요청에 따라 판정 기준을 완화함", "동일 로트 내 편차가 큰 경우 전수 검사로 전환",
+    "해당 항목은",
+    "2024년 개정된 내부 기준을 적용하였으며",
+    "협력사 제출 자료를 근거로 작성함",
+    "일부 시료는 운송 중 손상되어",
+    "재시험 결과를 반영함",
+    "자세한 내용은 별첨 3을 참고",
+    "승인 이후 변경 사항은 품질팀과 협의",
+    "향후 분기별로 재검토 예정",
+    "고객 요청에 따라 판정 기준을 완화함",
+    "동일 로트 내 편차가 큰 경우 전수 검사로 전환",
 ]
-_SHORT = ["A형", "B형", "C형", "모듈", "센서", "배터리", "모터", "케이블", "1차", "2차", "공정", "외주"]
+_SHORT = [
+    "A형",
+    "B형",
+    "C형",
+    "모듈",
+    "센서",
+    "배터리",
+    "모터",
+    "케이블",
+    "1차",
+    "2차",
+    "공정",
+    "외주",
+]
 
 
 def phrase(target: int, rng: random.Random, pool: list[str]) -> str:
@@ -142,7 +172,9 @@ def plain(rng: random.Random) -> TableSpec:
 
 
 def short_vertical(rng: random.Random) -> TableSpec:
-    spec = TableSpec("F02", "short_vertical", "짧은 분류명·제품명 세로 병합", rows=10, cols=4, header_rows=1)
+    spec = TableSpec(
+        "F02", "short_vertical", "짧은 분류명·제품명 세로 병합", rows=10, cols=4, header_rows=1
+    )
     _header(spec, ["분류", "제품명", "측정값", "단위"])
     r = 1
     for size in (3, 2, 4):
@@ -156,7 +188,9 @@ def short_vertical(rng: random.Random) -> TableSpec:
 
 
 def long_vertical(rng: random.Random) -> TableSpec:
-    spec = TableSpec("F03", "long_vertical", "긴 공통 시험 조건 세로 병합", rows=9, cols=4, header_rows=1)
+    spec = TableSpec(
+        "F03", "long_vertical", "긴 공통 시험 조건 세로 병합", rows=9, cols=4, header_rows=1
+    )
     _header(spec, ["시료", "시험 조건", "측정값", "판정"])
     for start in (1, 5):
         spec.merge(start, 1, 4, 1, phrase(50, rng, _CONDITION))
@@ -168,7 +202,9 @@ def long_vertical(rng: random.Random) -> TableSpec:
 
 
 def long_horizontal(rng: random.Random) -> TableSpec:
-    spec = TableSpec("F04", "long_horizontal", "긴 설명문 가로 병합", rows=7, cols=5, header_rows=1)
+    spec = TableSpec(
+        "F04", "long_horizontal", "긴 설명문 가로 병합", rows=7, cols=5, header_rows=1
+    )
     _header(spec, ["항목", "1분기", "2분기", "3분기", "4분기"])
     for r in range(1, 7):
         spec.cells[(r, 0)] = short(rng)
@@ -206,7 +242,9 @@ def header_three_level(rng: random.Random) -> TableSpec:
 
 
 def multi_vertical(rng: random.Random) -> TableSpec:
-    spec = TableSpec("F07", "multi_vertical", "다단계 세로 병합(대>중>항목)", rows=13, cols=5, header_rows=1)
+    spec = TableSpec(
+        "F07", "multi_vertical", "다단계 세로 병합(대>중>항목)", rows=13, cols=5, header_rows=1
+    )
     _header(spec, ["대분류", "중분류", "세부 항목", "값", "비고"])
     spec.merge(1, 0, 6, 1, "구동부")
     spec.merge(7, 0, 6, 1, "제어부")
@@ -220,7 +258,9 @@ def multi_vertical(rng: random.Random) -> TableSpec:
 
 
 def two_dimensional(rng: random.Random) -> TableSpec:
-    spec = TableSpec("F08", "two_dimensional", "가로·세로 동시 병합", rows=8, cols=5, header_rows=1)
+    spec = TableSpec(
+        "F08", "two_dimensional", "가로·세로 동시 병합", rows=8, cols=5, header_rows=1
+    )
     _header(spec, ["시료", "조건 A", "조건 B", "결과", "판정"])
     spec.merge(1, 1, 3, 2, phrase(20, rng, _CONDITION))
     spec.merge(4, 1, 4, 2, phrase(20, rng, _CONDITION))
@@ -247,7 +287,13 @@ def crossing(rng: random.Random) -> TableSpec:
 
 def caption_and_sections(rng: random.Random) -> TableSpec:
     spec = TableSpec(
-        "F10", "caption_sections", "전체 열 제목 행 및 구분 행", rows=10, cols=4, header_rows=1, caption_rows=1
+        "F10",
+        "caption_sections",
+        "전체 열 제목 행 및 구분 행",
+        rows=10,
+        cols=4,
+        header_rows=1,
+        caption_rows=1,
     )
     spec.merge(0, 0, 1, 4, "2024년 분기별 품질 시험 결과")
     _header(spec, ["항목", "측정값", "기준", "판정"], row=1)
@@ -261,7 +307,9 @@ def caption_and_sections(rng: random.Random) -> TableSpec:
 
 
 def empty_and_merged(rng: random.Random) -> TableSpec:
-    spec = TableSpec("F11", "empty_and_merged", "실제 빈 셀과 병합 영역 혼재", rows=9, cols=5, header_rows=1)
+    spec = TableSpec(
+        "F11", "empty_and_merged", "실제 빈 셀과 병합 영역 혼재", rows=9, cols=5, header_rows=1
+    )
     _header(spec, ["항목", "담당", "1차", "2차", "비고"])
     spec.merge(1, 1, 3, 1, "품질팀")
     spec.merge(4, 1, 2, 1, "생산팀")
@@ -282,8 +330,17 @@ def empty_and_merged(rng: random.Random) -> TableSpec:
 
 
 FAMILIES = (
-    plain, short_vertical, long_vertical, long_horizontal, header_two_level, header_three_level,
-    multi_vertical, two_dimensional, crossing, caption_and_sections, empty_and_merged,
+    plain,
+    short_vertical,
+    long_vertical,
+    long_horizontal,
+    header_two_level,
+    header_three_level,
+    multi_vertical,
+    two_dimensional,
+    crossing,
+    caption_and_sections,
+    empty_and_merged,
 )
 
 
@@ -293,8 +350,12 @@ FAMILIES = (
 def sweep_vertical(length: int, span: int, seed: int) -> TableSpec:
     rng = random.Random(f"v-{length}-{span}-{seed}")
     spec = TableSpec(
-        f"SV-L{length}-S{span}-s{seed}", "sweep_vertical", "세로 병합 길이×범위 스윕",
-        rows=span + 1, cols=4, header_rows=1,
+        f"SV-L{length}-S{span}-s{seed}",
+        "sweep_vertical",
+        "세로 병합 길이×범위 스윕",
+        rows=span + 1,
+        cols=4,
+        header_rows=1,
         params={"target_tokens": length, "span": span, "seed": seed, "orientation": "vertical"},
     )
     _header(spec, ["No", "시험 조건", "측정값", "판정"])
@@ -309,8 +370,12 @@ def sweep_vertical(length: int, span: int, seed: int) -> TableSpec:
 def sweep_horizontal(length: int, span: int, seed: int) -> TableSpec:
     rng = random.Random(f"h-{length}-{span}-{seed}")
     spec = TableSpec(
-        f"SH-L{length}-S{span}-s{seed}", "sweep_horizontal", "가로 병합 길이×범위 스윕",
-        rows=4, cols=span + 1, header_rows=1,
+        f"SH-L{length}-S{span}-s{seed}",
+        "sweep_horizontal",
+        "가로 병합 길이×범위 스윕",
+        rows=4,
+        cols=span + 1,
+        header_rows=1,
         params={"target_tokens": length, "span": span, "seed": seed, "orientation": "horizontal"},
     )
     _header(spec, ["항목", *(f"P{c}" for c in range(1, span + 1))])
@@ -387,7 +452,19 @@ def example() -> TableSpec:
     spec.cells.update({(1, 1): "강도", (1, 2): "경도", (1, 3): "시험 조건"})
     spec.merge(2, 0, 2, 1, "A형")
     spec.merge(2, 3, 3, 1, "온도 25°C 환경에서 24시간 안정화 후 측정")
-    spec.cells.update({(2, 1): "10.2", (2, 2): "71", (3, 1): "12.5", (3, 2): "", (4, 0): "B형",
-                       (4, 1): "9.8", (4, 2): "70", (5, 0): "C형", (5, 1): "11.0", (5, 2): "68",
-                       (5, 3): "상온"})
+    spec.cells.update(
+        {
+            (2, 1): "10.2",
+            (2, 2): "71",
+            (3, 1): "12.5",
+            (3, 2): "",
+            (4, 0): "B형",
+            (4, 1): "9.8",
+            (4, 2): "70",
+            (5, 0): "C형",
+            (5, 1): "11.0",
+            (5, 2): "68",
+            (5, 3): "상온",
+        }
+    )
     return spec
