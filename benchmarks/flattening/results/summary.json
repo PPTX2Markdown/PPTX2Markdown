@@ -6268,5 +6268,554 @@
     }
    }
   }
+ },
+ "corpus_oss": {
+  "oss_test": {
+   "decks": 107,
+   "tables": 208,
+   "tables_with_merge": 51,
+   "share_tables_with_merge": 0.2452,
+   "merged_cells": 124,
+   "by_region": {
+    "caption": 14,
+    "header": 46,
+    "body": 64
+   },
+   "full_width": 38,
+   "row_overlap": 21,
+   "row_cross": 0,
+   "text_chars": {
+    "n": 124,
+    "mean": 21.548,
+    "median": 10.0,
+    "p90": 63.7,
+    "p95": 84.85,
+    "max": 184.0,
+    "min": 0.0
+   },
+   "positions": {
+    "n": 124,
+    "mean": 3.46,
+    "median": 2.0,
+    "p90": 9.0,
+    "p95": 10.0,
+    "max": 13.0,
+    "min": 2.0
+   },
+   "row_span": {
+    "n": 124,
+    "mean": 1.452,
+    "median": 1.0,
+    "p90": 2.0,
+    "p95": 3.0,
+    "max": 9.0,
+    "min": 1.0
+   },
+   "col_span": {
+    "n": 124,
+    "mean": 2.903,
+    "median": 2.0,
+    "p90": 7.0,
+    "p95": 10.0,
+    "max": 13.0,
+    "min": 1.0
+   },
+   "o200k_base": {
+    "text_tokens": {
+     "n": 124,
+     "mean": 6.782,
+     "median": 4.0,
+     "p90": 13.7,
+     "p95": 23.7,
+     "max": 45.0,
+     "min": 0.0
+    },
+    "fill_added_tokens_per_merge": {
+     "n": 124,
+     "mean": 4.75,
+     "median": 0.0,
+     "p90": 12.0,
+     "p95": 33.1,
+     "max": 96.0,
+     "min": -2.0
+    },
+    "fill_increase_rate_per_table": {
+     "n": 51,
+     "mean": 0.083,
+     "median": 0.0,
+     "p90": 0.148,
+     "p95": 0.593,
+     "max": 1.066,
+     "min": -0.056
+    },
+    "share_tables_increase_gt_10pct": 0.1176,
+    "share_tables_increase_gt_25pct": 0.098,
+    "share_tables_increase_gt_50pct": 0.0588,
+    "top10pct_merges_share_of_cost": 0.7745,
+    "top10pct_merges_count": 12,
+    "fill_total_added_tokens": 603.0
+   },
+   "cl100k_base": {
+    "text_tokens": {
+     "n": 124,
+     "mean": 8.508,
+     "median": 4.0,
+     "p90": 20.4,
+     "p95": 25.7,
+     "max": 82.0,
+     "min": 0.0
+    },
+    "fill_added_tokens_per_merge": {
+     "n": 124,
+     "mean": 5.153,
+     "median": 0.0,
+     "p90": 12.0,
+     "p95": 33.4,
+     "max": 96.0,
+     "min": -2.0
+    },
+    "fill_increase_rate_per_table": {
+     "n": 51,
+     "mean": 0.084,
+     "median": 0.0,
+     "p90": 0.148,
+     "p95": 0.606,
+     "max": 1.066,
+     "min": -0.056
+    },
+    "share_tables_increase_gt_10pct": 0.1373,
+    "share_tables_increase_gt_25pct": 0.098,
+    "share_tables_increase_gt_50pct": 0.0588,
+    "top10pct_merges_share_of_cost": 0.7868,
+    "top10pct_merges_count": 12,
+    "fill_total_added_tokens": 652.0
+   },
+   "tekken": {
+    "text_tokens": {
+     "n": 124,
+     "mean": 7.347,
+     "median": 4.0,
+     "p90": 15.0,
+     "p95": 24.85,
+     "max": 46.0,
+     "min": 0.0
+    },
+    "fill_added_tokens_per_merge": {
+     "n": 124,
+     "mean": 5.04,
+     "median": 0.0,
+     "p90": 13.0,
+     "p95": 36.25,
+     "max": 104.0,
+     "min": -6.0
+    },
+    "fill_increase_rate_per_table": {
+     "n": 51,
+     "mean": 0.088,
+     "median": 0.0,
+     "p90": 0.148,
+     "p95": 0.628,
+     "max": 1.137,
+     "min": -0.056
+    },
+    "share_tables_increase_gt_10pct": 0.1176,
+    "share_tables_increase_gt_25pct": 0.098,
+    "share_tables_increase_gt_50pct": 0.0588,
+    "top10pct_merges_share_of_cost": 0.7769,
+    "top10pct_merges_count": 12,
+    "fill_total_added_tokens": 650.0
+   },
+   "policy_tokens_merged_tables": {
+    "o200k_base": {
+     "blank": 6926,
+     "header": 6988,
+     "fill": 7515,
+     "scoped_ref": 10043,
+     "scoped_ref_compact": 8726,
+     "scoped_range": 9575,
+     "scoped_inline": 7058,
+     "html": 11138
+    },
+    "cl100k_base": {
+     "blank": 7437,
+     "header": 7542,
+     "fill": 8076,
+     "scoped_ref": 10878,
+     "scoped_ref_compact": 9282,
+     "scoped_range": 10410,
+     "scoped_inline": 7612,
+     "html": 11626
+    },
+    "tekken": {
+     "blank": 7145,
+     "header": 7201,
+     "fill": 7770,
+     "scoped_ref": 10326,
+     "scoped_ref_compact": 9066,
+     "scoped_range": 9854,
+     "scoped_inline": 7275,
+     "html": 11575
+    }
+   },
+   "metrics_merged_tables": {
+    "blank": {
+     "text_preserved": {
+      "num": 752,
+      "den": 752,
+      "ratio": 1.0
+     },
+     "header_path": {
+      "num": 109,
+      "den": 164,
+      "ratio": 0.6646
+     },
+     "merge_origin": {
+      "num": 0,
+      "den": 175,
+      "ratio": 0.0
+     },
+     "empty_distinct": {
+      "num": 364,
+      "den": 539,
+      "ratio": 0.6753
+     },
+     "row_literal": {
+      "num": 629,
+      "den": 788,
+      "ratio": 0.7982
+     },
+     "row_local": {
+      "num": 629,
+      "den": 788,
+      "ratio": 0.7982
+     },
+     "table_value": {
+      "num": 629,
+      "den": 788,
+      "ratio": 0.7982
+     },
+     "indirect": {
+      "num": 0,
+      "den": 788,
+      "ratio": 0.0
+     },
+     "guess_merges": {
+      "precision": 0.2233,
+      "recall": 0.4057,
+      "guessed": 318,
+      "correct": 71,
+      "covered": 175
+     }
+    },
+    "header": {
+     "text_preserved": {
+      "num": 752,
+      "den": 752,
+      "ratio": 1.0
+     },
+     "header_path": {
+      "num": 164,
+      "den": 164,
+      "ratio": 1.0
+     },
+     "merge_origin": {
+      "num": 0,
+      "den": 175,
+      "ratio": 0.0
+     },
+     "empty_distinct": {
+      "num": 364,
+      "den": 539,
+      "ratio": 0.6753
+     },
+     "row_literal": {
+      "num": 629,
+      "den": 788,
+      "ratio": 0.7982
+     },
+     "row_local": {
+      "num": 629,
+      "den": 788,
+      "ratio": 0.7982
+     },
+     "table_value": {
+      "num": 629,
+      "den": 788,
+      "ratio": 0.7982
+     },
+     "indirect": {
+      "num": 0,
+      "den": 788,
+      "ratio": 0.0
+     },
+     "guess_merges": {
+      "precision": 0.2233,
+      "recall": 0.4057,
+      "guessed": 318,
+      "correct": 71,
+      "covered": 175
+     }
+    },
+    "fill": {
+     "text_preserved": {
+      "num": 752,
+      "den": 752,
+      "ratio": 1.0
+     },
+     "header_path": {
+      "num": 164,
+      "den": 164,
+      "ratio": 1.0
+     },
+     "merge_origin": {
+      "num": 0,
+      "den": 175,
+      "ratio": 0.0
+     },
+     "empty_distinct": {
+      "num": 449,
+      "den": 539,
+      "ratio": 0.833
+     },
+     "row_literal": {
+      "num": 714,
+      "den": 788,
+      "ratio": 0.9061
+     },
+     "row_local": {
+      "num": 714,
+      "den": 788,
+      "ratio": 0.9061
+     },
+     "table_value": {
+      "num": 714,
+      "den": 788,
+      "ratio": 0.9061
+     },
+     "indirect": {
+      "num": 0,
+      "den": 788,
+      "ratio": 0.0
+     },
+     "guess_merges": {
+      "precision": 0.2827,
+      "recall": 0.3829,
+      "guessed": 237,
+      "correct": 67,
+      "covered": 175
+     }
+    },
+    "scoped_ref": {
+     "text_preserved": {
+      "num": 752,
+      "den": 752,
+      "ratio": 1.0
+     },
+     "header_path": {
+      "num": 164,
+      "den": 164,
+      "ratio": 1.0
+     },
+     "merge_origin": {
+      "num": 144,
+      "den": 175,
+      "ratio": 0.8229
+     },
+     "empty_distinct": {
+      "num": 524,
+      "den": 539,
+      "ratio": 0.9722
+     },
+     "row_literal": {
+      "num": 580,
+      "den": 788,
+      "ratio": 0.736
+     },
+     "row_local": {
+      "num": 788,
+      "den": 788,
+      "ratio": 1.0
+     },
+     "table_value": {
+      "num": 788,
+      "den": 788,
+      "ratio": 1.0
+     },
+     "indirect": {
+      "num": 208,
+      "den": 788,
+      "ratio": 0.264
+     }
+    },
+    "scoped_ref_compact": {
+     "text_preserved": {
+      "num": 752,
+      "den": 752,
+      "ratio": 1.0
+     },
+     "header_path": {
+      "num": 164,
+      "den": 164,
+      "ratio": 1.0
+     },
+     "merge_origin": {
+      "num": 144,
+      "den": 175,
+      "ratio": 0.8229
+     },
+     "empty_distinct": {
+      "num": 524,
+      "den": 539,
+      "ratio": 0.9722
+     },
+     "row_literal": {
+      "num": 580,
+      "den": 788,
+      "ratio": 0.736
+     },
+     "row_local": {
+      "num": 788,
+      "den": 788,
+      "ratio": 1.0
+     },
+     "table_value": {
+      "num": 788,
+      "den": 788,
+      "ratio": 1.0
+     },
+     "indirect": {
+      "num": 208,
+      "den": 788,
+      "ratio": 0.264
+     }
+    },
+    "scoped_range": {
+     "text_preserved": {
+      "num": 752,
+      "den": 752,
+      "ratio": 1.0
+     },
+     "header_path": {
+      "num": 164,
+      "den": 164,
+      "ratio": 1.0
+     },
+     "merge_origin": {
+      "num": 144,
+      "den": 175,
+      "ratio": 0.8229
+     },
+     "empty_distinct": {
+      "num": 524,
+      "den": 539,
+      "ratio": 0.9722
+     },
+     "row_literal": {
+      "num": 580,
+      "den": 788,
+      "ratio": 0.736
+     },
+     "row_local": {
+      "num": 647,
+      "den": 788,
+      "ratio": 0.8211
+     },
+     "table_value": {
+      "num": 788,
+      "den": 788,
+      "ratio": 1.0
+     },
+     "indirect": {
+      "num": 208,
+      "den": 788,
+      "ratio": 0.264
+     }
+    },
+    "scoped_inline": {
+     "text_preserved": {
+      "num": 752,
+      "den": 752,
+      "ratio": 1.0
+     },
+     "header_path": {
+      "num": 164,
+      "den": 164,
+      "ratio": 1.0
+     },
+     "merge_origin": {
+      "num": 144,
+      "den": 175,
+      "ratio": 0.8229
+     },
+     "empty_distinct": {
+      "num": 538,
+      "den": 539,
+      "ratio": 0.9981
+     },
+     "row_literal": {
+      "num": 647,
+      "den": 788,
+      "ratio": 0.8211
+     },
+     "row_local": {
+      "num": 647,
+      "den": 788,
+      "ratio": 0.8211
+     },
+     "table_value": {
+      "num": 788,
+      "den": 788,
+      "ratio": 1.0
+     },
+     "indirect": {
+      "num": 141,
+      "den": 788,
+      "ratio": 0.1789
+     }
+    },
+    "html": {
+     "text_preserved": {
+      "num": 752,
+      "den": 752,
+      "ratio": 1.0
+     },
+     "header_path": {
+      "num": 164,
+      "den": 164,
+      "ratio": 1.0
+     },
+     "merge_origin": {
+      "num": 144,
+      "den": 175,
+      "ratio": 0.8229
+     },
+     "empty_distinct": {
+      "num": 538,
+      "den": 539,
+      "ratio": 0.9981
+     },
+     "row_literal": {
+      "num": 647,
+      "den": 788,
+      "ratio": 0.8211
+     },
+     "row_local": {
+      "num": 647,
+      "den": 788,
+      "ratio": 0.8211
+     },
+     "table_value": {
+      "num": 788,
+      "den": 788,
+      "ratio": 1.0
+     },
+     "indirect": {
+      "num": 141,
+      "den": 788,
+      "ratio": 0.1789
+     }
+    }
+   }
+  }
  }
 }

@@ -53,7 +53,7 @@ def _font() -> None:
         "axes.unicode_minus": False, "axes.edgecolor": INK2, "axes.labelcolor": INK,
         "xtick.color": INK2, "ytick.color": INK2, "axes.spines.top": False,
         "axes.spines.right": False, "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6,
-        "axes.axisbelow": True, "svg.fonttype": "path", "figure.dpi": 150,
+        "axes.axisbelow": True, "svg.fonttype": "path", "figure.dpi": 150, "svg.hashsalt": "flattening",
     })
 
 
@@ -88,19 +88,19 @@ def stats(values: list[float]) -> dict:
 def save(fig, folder: Path, name: str) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     fig.savefig(folder / f"{name}.png", bbox_inches="tight", dpi=200)
-    fig.savefig(folder / f"{name}.svg", bbox_inches="tight")
+    fig.savefig(folder / f"{name}.svg", bbox_inches="tight", metadata={"Date": None})
     plt.close(fig)
 
 
 # ---------------------------------------------------------------- experiment A
 
 
-def corpus_summary(folder: Path) -> dict:
+def corpus_summary(folder: Path, scopes: dict | None = None) -> dict:
     tables, cells = read(folder / "tables.csv"), read(folder / "merged_cells.csv")
     policies = read(folder / "policy_results.csv")
     summary = {}
-    scopes = {"real (ko_public + other_real)": ("ko_public", "other_real"),
-              "ko_public": ("ko_public",), "fixture": ("fixture",)}
+    scopes = scopes or {"real (ko_public + other_real)": ("ko_public", "other_real"),
+                        "ko_public": ("ko_public",), "fixture": ("fixture",)}
     for scope, groups in scopes.items():
         t = [row for row in tables if row["group"] in groups]
         c = [row for row in cells if row["group"] in groups]
@@ -441,6 +441,9 @@ def main() -> None:
     extended = args.results / "corpus_header_extended"
     if extended.exists():
         summary["corpus_header_extended"] = corpus_summary(extended)
+    oss = args.results / "corpus_oss"
+    if oss.exists():
+        summary["corpus_oss"] = corpus_summary(oss, {"oss_test": ("oss_test",)})
     (args.results / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n")
     fig_corpus(args.results / "corpus", figures)
     fig_policy_totals(summary, figures)

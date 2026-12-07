@@ -31,6 +31,8 @@ python benchmarks/flattening/fetch_tokenizers.py /tmp/tiktoken && export FLATTEN
 python benchmarks/flattening/run_synthetic.py                       # 실험 B·C·D (합성)
 python benchmarks/flattening/run_corpus.py ~/pptx-test               # 실험 A·D (실제 문서, 경로는 각자)
 python benchmarks/flattening/run_corpus.py ~/pptx-test --header extend   # 민감도 분석(선택)
+python benchmarks/flattening/run_corpus.py ~/workspace/PPTX2Markdown/.pptx2markdown/corpus/files \
+    --name corpus_oss --group oss_test                                # 보조 코퍼스(오픈소스 시험 파일)
 python benchmarks/flattening/analyze.py --private benchmarks/flattening/private
 ```
 

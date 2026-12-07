@@ -131,14 +131,18 @@ def main() -> None:
         help="parser: the parser's header_rows (decide=keep). extend (sensitivity only): grow the "
         "header to cover header merges that reach into the body; written to corpus_header_extended",
     )
+    parser.add_argument("--name", default="corpus", help="results subfolder (and private subfolder)")
+    parser.add_argument("--group", default=None, help="put every deck in this group instead of guessing")
     args = parser.parse_args()
+    if args.name != "corpus":
+        args.private = args.private / args.name
     paths = sorted(
         p for p in args.decks.rglob("*") if p.suffix.lower() in (".pptx", ".ppt") and not p.name.startswith("~$")
     )
     doc_map, cells, tables, policy_rows, failures, private_tables = [], [], [], [], [], []
     for index, path in enumerate(paths, 1):
         doc = f"D{index:02d}"
-        group = deck_group(path)
+        group = args.group or deck_group(path)
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         doc_map.append({"doc": doc, "group": group, "file": str(path.relative_to(args.decks)), "sha256": digest})
         extra = {"ppt_converter": "libreoffice"} if path.suffix.lower() == ".ppt" else {}
@@ -207,7 +211,7 @@ def main() -> None:
                  "texts": {f"{r},{c}": rows[r][c].text for r, c, _, _ in merged}}
             )
 
-    out = args.out / ("corpus" if args.header == "parser" else "corpus_header_extended")
+    out = args.out / (args.name if args.header == "parser" else f"{args.name}_header_extended")
     write_csv(out / "merged_cells.csv", cells)
     write_csv(out / "tables.csv", tables)
     write_csv(out / "policy_results.csv", policy_rows)
