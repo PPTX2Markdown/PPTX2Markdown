@@ -25,6 +25,12 @@ python benchmarks/reading_order.py --keep /tmp/reading-order --verbose
 케이스와 그 결과는 [읽기 순서 설계 문서](../docs/reading_order_design.ko.md)를
 참고하세요.
 
+## 병합 셀 평탄화 실험
+
+`flattening/`은 위 벤치마크와 분리된 실험입니다. 병합 셀 정책(`blank`, `header`, `fill`)과
+실험용 Scoped Context·HTML 표현의 토큰 비용과 구조 보존을 비교합니다.
+[README](flattening/README.ko.md) · [보고서](flattening/REPORT.ko.md)
+
 ## 결과
 
 최신 실행 결과는 [results/results.md](results/results.md)에 있습니다(버전, Python,
