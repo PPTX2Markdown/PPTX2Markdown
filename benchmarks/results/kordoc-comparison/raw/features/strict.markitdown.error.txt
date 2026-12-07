@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/Users/moonyoung/workspace/PPTX2Markdown-kordoc/benchmarks/run.py", line 128, in main
+    markdown = convert(deck)
+               ^^^^^^^^^^^^^
+  File "/Users/moonyoung/workspace/PPTX2Markdown-kordoc/benchmarks/run.py", line 49, in <lambda>
+    return lambda path: converter.convert(str(path)).text_content
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/045221793453/scratchpad/bench-venv/lib/python3.12/site-packages/markitdown/_markitdown.py", line 378, in convert
+    return self.convert_local(source, stream_info=stream_info, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/045221793453/scratchpad/bench-venv/lib/python3.12/site-packages/markitdown/_markitdown.py", line 432, in convert_local
+    return self._convert(file_stream=fh, stream_info_guesses=guesses, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/045221793453/scratchpad/bench-venv/lib/python3.12/site-packages/markitdown/_markitdown.py", line 662, in _convert
+    return self._convert_with_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/045221793453/scratchpad/bench-venv/lib/python3.12/site-packages/markitdown/_markitdown.py", line 758, in _convert_with_context
+    raise FileConversionException(attempts=failed_attempts)
+markitdown._exceptions.FileConversionException: File conversion failed after 1 attempts:
+ - PptxConverter threw KeyError with message: "no relationship of type 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument' in collection"
+

@@ -1,0 +1,331 @@
+{
+  "identical": 11,
+  "total": 11,
+  "cases": {
+    "background-picture": {
+      "identical": true,
+      "xml_order": [
+        "Card 1A heading",
+        "Card 2C first line",
+        "Card 1B second line",
+        "Card 2B heading",
+        "Card 1A first line",
+        "Card 2A heading",
+        "Card 2B second line",
+        "Card 2B first line",
+        "Card 2A second line",
+        "Card 2C heading",
+        "Card 1B first line",
+        "Card 1B heading",
+        "Card 1C heading",
+        "Agent layers overview",
+        "Card 2A first line",
+        "Card 2C second line",
+        "Card 1C first line",
+        "Card 1A second line",
+        "Card 1C second line"
+      ],
+      "kordoc_order": [
+        "Card 1A heading",
+        "Card 2C first line",
+        "Card 1B second line",
+        "Card 2B heading",
+        "Card 1A first line",
+        "Card 2A heading",
+        "Card 2B second line",
+        "Card 2B first line",
+        "Card 2A second line",
+        "Card 2C heading",
+        "Card 1B first line",
+        "Card 1B heading",
+        "Card 1C heading",
+        "Agent layers overview",
+        "Card 2A first line",
+        "Card 2C second line",
+        "Card 1C first line",
+        "Card 1A second line",
+        "Card 1C second line"
+      ]
+    },
+    "background-textbox": {
+      "identical": true,
+      "xml_order": [
+        "DRAFT watermark",
+        "Right column line 2",
+        "Right column line 3",
+        "Quarterly plan",
+        "Left column line 2",
+        "Left column line 1",
+        "Left column line 3",
+        "Right column line 1"
+      ],
+      "kordoc_order": [
+        "DRAFT watermark",
+        "Right column line 2",
+        "Right column line 3",
+        "Quarterly plan",
+        "Left column line 2",
+        "Left column line 1",
+        "Left column line 3",
+        "Right column line 1"
+      ]
+    },
+    "big-numbers": {
+      "identical": true,
+      "xml_order": [
+        "Metric 1 label",
+        "Metric 1 note two",
+        "Metric 1 note one",
+        "Metric 2 note one",
+        "Metric 3 value 20.7",
+        "Metric 1 unit T",
+        "Issue at a glance",
+        "Metric 3 unit B",
+        "Metric 3 note one",
+        "Metric 1 value 2.02",
+        "Metric 2 label",
+        "Metric 2 value 3.8",
+        "Metric 2 unit B",
+        "Metric 3 label",
+        "Metric 2 note two",
+        "Metric 3 note two"
+      ],
+      "kordoc_order": [
+        "Metric 1 label",
+        "Metric 1 note two",
+        "Metric 1 note one",
+        "Metric 2 note one",
+        "Metric 3 value 20.7",
+        "Metric 1 unit T",
+        "Issue at a glance",
+        "Metric 3 unit B",
+        "Metric 3 note one",
+        "Metric 1 value 2.02",
+        "Metric 2 label",
+        "Metric 2 value 3.8",
+        "Metric 2 unit B",
+        "Metric 3 label",
+        "Metric 2 note two",
+        "Metric 3 note two"
+      ]
+    },
+    "callouts": {
+      "identical": true,
+      "xml_order": [
+        "Callout gateway",
+        "Callout storage",
+        "Architecture diagram",
+        "Callout workers",
+        "Figure caption below"
+      ],
+      "kordoc_order": [
+        "Callout gateway",
+        "Callout storage",
+        "Architecture diagram",
+        "Callout workers",
+        "Figure caption below"
+      ]
+    },
+    "containers": {
+      "identical": true,
+      "xml_order": [
+        "Step 2 inner 1",
+        "Step 1 inner 2",
+        "Step 1 label",
+        "Step 2 inner 2",
+        "Step 1 inner 1",
+        "Step 2 label",
+        "Two-step process"
+      ],
+      "kordoc_order": [
+        "Step 2 inner 1",
+        "Step 1 inner 2",
+        "Step 1 label",
+        "Step 2 inner 2",
+        "Step 1 inner 1",
+        "Step 2 label",
+        "Two-step process"
+      ]
+    },
+    "diagram-tracks": {
+      "identical": true,
+      "xml_order": [
+        "Phase step 1",
+        "Container step 3",
+        "Container track",
+        "Phase step 2 detail",
+        "Container step 1 detail",
+        "Container step 1",
+        "Phase step 2",
+        "Phase step 3",
+        "Phase track",
+        "Phase step 1 detail",
+        "Container step 2 detail",
+        "Container step 3 detail",
+        "Pod lifecycle",
+        "Container step 2",
+        "Phase step 3 detail"
+      ],
+      "kordoc_order": [
+        "Phase step 1",
+        "Container step 3",
+        "Container track",
+        "Phase step 2 detail",
+        "Container step 1 detail",
+        "Container step 1",
+        "Phase step 2",
+        "Phase step 3",
+        "Phase track",
+        "Phase step 1 detail",
+        "Container step 2 detail",
+        "Container step 3 detail",
+        "Pod lifecycle",
+        "Container step 2",
+        "Phase step 3 detail"
+      ]
+    },
+    "grouped-cards": {
+      "identical": true,
+      "xml_order": [
+        "Group C heading",
+        "Group C first line",
+        "Group C second line",
+        "Group A heading",
+        "Group A first line",
+        "Group A second line",
+        "Group D heading",
+        "Group D first line",
+        "Group D second line",
+        "Grouped cards",
+        "Group B heading",
+        "Group B first line",
+        "Group B second line"
+      ],
+      "kordoc_order": [
+        "Group C heading",
+        "Group C first line",
+        "Group C second line",
+        "Group A heading",
+        "Group A first line",
+        "Group A second line",
+        "Group D heading",
+        "Group D first line",
+        "Group D second line",
+        "Grouped cards",
+        "Group B heading",
+        "Group B first line",
+        "Group B second line"
+      ]
+    },
+    "nested-groups": {
+      "identical": true,
+      "xml_order": [
+        "Sidebar title",
+        "Sidebar subtitle",
+        "Sidebar item 1",
+        "Sidebar item 2",
+        "Sidebar item 3",
+        "Nested groups",
+        "Main paragraph 1",
+        "Main paragraph 2",
+        "Main paragraph 3",
+        "Main paragraph 4"
+      ],
+      "kordoc_order": [
+        "Sidebar title",
+        "Sidebar subtitle",
+        "Sidebar item 1",
+        "Sidebar item 2",
+        "Sidebar item 3",
+        "Nested groups",
+        "Main paragraph 1",
+        "Main paragraph 2",
+        "Main paragraph 3",
+        "Main paragraph 4"
+      ]
+    },
+    "overlapping-columns": {
+      "identical": true,
+      "xml_order": [
+        "East text 3",
+        "East text 1",
+        "Two overlapping columns",
+        "West text 4",
+        "East text 4",
+        "West text 2",
+        "West text 1",
+        "West text 3",
+        "East text 2"
+      ],
+      "kordoc_order": [
+        "East text 3",
+        "East text 1",
+        "Two overlapping columns",
+        "West text 4",
+        "East text 4",
+        "West text 2",
+        "West text 1",
+        "West text 3",
+        "East text 2"
+      ]
+    },
+    "swiss-columns": {
+      "identical": true,
+      "xml_order": [
+        "Akzidenz line 1",
+        "Univers line 2",
+        "Univers line 4",
+        "Univers line 3",
+        "Helvetica line 1",
+        "Helvetica line 4",
+        "Three typefaces",
+        "Akzidenz line 2",
+        "Univers line 1",
+        "Helvetica line 2",
+        "Helvetica line 3",
+        "Akzidenz line 3",
+        "Akzidenz line 4"
+      ],
+      "kordoc_order": [
+        "Akzidenz line 1",
+        "Univers line 2",
+        "Univers line 4",
+        "Univers line 3",
+        "Helvetica line 1",
+        "Helvetica line 4",
+        "Three typefaces",
+        "Akzidenz line 2",
+        "Univers line 1",
+        "Helvetica line 2",
+        "Helvetica line 3",
+        "Akzidenz line 3",
+        "Akzidenz line 4"
+      ]
+    },
+    "timeline": {
+      "identical": true,
+      "xml_order": [
+        "Event of 2020",
+        "Year 2019",
+        "Year 2022",
+        "Company timeline",
+        "Event of 2022",
+        "Year 2020",
+        "Event of 2021",
+        "Event of 2019",
+        "Year 2021"
+      ],
+      "kordoc_order": [
+        "Event of 2020",
+        "Year 2019",
+        "Year 2022",
+        "Company timeline",
+        "Event of 2022",
+        "Year 2020",
+        "Event of 2021",
+        "Event of 2019",
+        "Year 2021"
+      ]
+    }
+  }
+}

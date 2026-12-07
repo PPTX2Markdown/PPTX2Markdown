@@ -1,0 +1,204 @@
+{
+  "subject": {
+    "name": "kordoc",
+    "repository": "https://github.com/chrisryugj/kordoc",
+    "version": "4.25.52",
+    "selection": "Latest GitHub release and npm dist-tag 'latest' on 2026-12-07; no pre-release tags are published.",
+    "tag_commit": "1b17bc61e53d6d96bb8c9726af65a553d2798544",
+    "npm_gitHead": "1b17bc61e53d6d96bb8c9726af65a553d2798544",
+    "npm_integrity": "sha512-Y9xk8jFDeqj4Pdcj2QDYA/fEIVCCU2oJPF6VC0RX23Di7uyok6zl/hnkRGfG6oEK9vSJMVbea6DM/ioI3xx/dA==",
+    "license": "MIT",
+    "pptx_parser": "src/pptx/parser.ts (468 lines)",
+    "source_base_url": "https://github.com/chrisryugj/kordoc/blob/v4.25.52/"
+  },
+  "configurations": {
+    "kordoc": {
+      "options": {},
+      "role": "primary: library defaults, as every other converter is run"
+    },
+    "kordoc-rag": {
+      "options": {"charts": true, "tableFormat": "gfm"},
+      "role": "supplementary: kordoc's documented options for retrieval"
+    }
+  },
+  "scores": {
+    "features": {
+      "total": 20,
+      "official": {"pptx2markdown": 20, "markitdown": 8, "anydoc": 13, "kordoc": 10, "kordoc-rag": 12},
+      "format_tolerant": {"pptx2markdown": 20, "markitdown": 8, "anydoc": 13, "kordoc": 11, "kordoc-rag": 12}
+    },
+    "reading_order": {
+      "total": 11,
+      "passed": {"pptx2markdown": 9, "markitdown": 3, "anydoc": 1, "kordoc": 1, "kordoc-rag": 1}
+    },
+    "speed_300_slides_seconds": {
+      "single_run": {"pptx2markdown": 0.361, "markitdown": 0.319, "anydoc": 0.013, "kordoc": 0.109, "kordoc-rag": 0.099},
+      "median_of_5": {"pptx2markdown": 0.3443, "markitdown": 0.3272, "anydoc": 0.0123, "kordoc": 0.0812, "kordoc-rag": 0.0818},
+      "kordoc_parse_only_median_of_5": {"kordoc": 0.0771, "kordoc-rag": 0.0767}
+    }
+  },
+  "categories": {
+    "not-in-output": "kordoc does not read this from the PPTX: the information is absent from its whole result, not only from the Markdown.",
+    "dropped-by-design": "kordoc reads it but leaves it out on purpose, with a warning.",
+    "off-by-default": "kordoc supports it behind an option that is off by default.",
+    "kept-in-another-form": "the information is in kordoc's output, in a form the check does not read."
+  },
+  "feature_failures": [
+    {
+      "case": "slide-boundaries",
+      "feature": "Each slide is delimited",
+      "failed_in": ["kordoc", "kordoc-rag"],
+      "kordoc_markdown": "Topic alpha\n\nTopic beta\n\nTopic gamma",
+      "category": "kept-in-another-form",
+      "information_preserved": "Not in the Markdown string. Each block carries pageNumber, and ParseResult.pages holds one Markdown string per slide.",
+      "cause": "The document Markdown is blocksToMarkdown(blocks) over all slides with no separator between pages; slide numbers are kept only in the structured result.",
+      "evidence": [
+        {"file": "src/pptx/parser.ts", "lines": "459-461", "what": "markdown: blocksToMarkdown(blocks, ...) for the whole deck"},
+        {"file": "src/index.ts", "lines": "101-109", "what": "pages = blocksToPages(out.blocks, ...): per-page Markdown as a separate field"}
+      ],
+      "scored_as_loss": "Yes in both views: the benchmark reads the Markdown, which has no slide markers. A caller using ParseResult.pages would keep slide boundaries."
+    },
+    {
+      "case": "font-size-heading",
+      "feature": "Large first text box becomes a heading",
+      "failed_in": ["kordoc", "kordoc-rag"],
+      "kordoc_markdown": "Market Overview\n\nDemand rose in every region this year.",
+      "category": "not-in-output",
+      "information_preserved": "Text kept as a paragraph; no heading block.",
+      "cause": "Headings come only from title and ctrTitle placeholders; font size is never read.",
+      "evidence": [
+        {"file": "src/pptx/parser.ts", "lines": "345-349", "what": "heading only when ph is title/ctrTitle, otherwise pushParagraphs"}
+      ]
+    },
+    {
+      "case": "two-columns",
+      "feature": "Two-column reading order",
+      "failed_in": ["kordoc", "kordoc-rag"],
+      "kordoc_markdown": "Right first\n\nLeft second\n\nLeft first\n\nRight second",
+      "category": "not-in-output",
+      "information_preserved": "All text kept, in the order the shapes are stored.",
+      "cause": "Shapes are read in spTree document order; positions (a:xfrm) are never read.",
+      "evidence": [
+        {"file": "src/pptx/parser.ts", "lines": "326-329", "what": "walkShapes iterates elementChildren(tree) in drawing order"}
+      ]
+    },
+    {
+      "case": "bold",
+      "feature": "Bold runs",
+      "failed_in": ["kordoc", "kordoc-rag"],
+      "kordoc_markdown": "Revenue grew 12 percent",
+      "category": "not-in-output",
+      "information_preserved": "Text kept without emphasis.",
+      "cause": "From a run's a:rPr only baseline (super/subscript) and hlinkClick are read; the b attribute is ignored.",
+      "evidence": [
+        {"file": "src/pptx/parser.ts", "lines": "164-176", "what": "paragraphText reads rPr baseline and hlinkClick only"}
+      ]
+    },
+    {
+      "case": "merged-cells",
+      "feature": "Merged cells keep row meaning",
+      "failed_in": ["kordoc"],
+      "kordoc_markdown": "<table>\n<tr><th>Region</th><th colspan=\"2\">Sales</th></tr>\n<tr><td rowspan=\"2\">Seoul</td><td>10</td><td>12</td></tr>\n<tr><td>11</td><td>13</td></tr>\n<tr><td>Busan</td><td>7</td><td>8</td></tr>\n</table>",
+      "category": "kept-in-another-form",
+      "information_preserved": "Yes: rowspan=\"2\" states that the second row belongs to Seoul.",
+      "cause": "A table with merged cells is written as an HTML table by default; the check reads GFM pipe rows only. With tableFormat 'gfm' (kordoc-rag) kordoc repeats Seoul on the covered row and passes.",
+      "evidence": [
+        {"file": "src/table/builder.ts", "lines": "981-993", "what": "gfm path for tableFormat 'gfm'; otherwise tableToHtml when hasMergedCells"},
+        {"file": "src/table/builder.ts", "lines": "842-871", "what": "HTML table keeps rowspan/colspan"}
+      ],
+      "scored_as_loss": "Official view: fail. Format-tolerant view (HTML tables expanded to pipe rows, benchmarks/normalize.py): pass."
+    },
+    {
+      "case": "math",
+      "feature": "Equations (OMML) as LaTeX",
+      "failed_in": ["kordoc", "kordoc-rag"],
+      "kordoc_markdown": "Energy",
+      "category": "not-in-output",
+      "information_preserved": "No: the equation E = mc^2 is absent from the Markdown and from the blocks.",
+      "cause": "A paragraph's children are read only when they are a:r, a:fld or a:br; the a14:m element that holds the OMML equation is skipped.",
+      "evidence": [
+        {"file": "src/pptx/parser.ts", "lines": "164-179", "what": "paragraphText handles r/fld/br children only"}
+      ]
+    },
+    {
+      "case": "hidden",
+      "feature": "Hidden slides are marked",
+      "failed_in": ["kordoc", "kordoc-rag"],
+      "kordoc_markdown": "Shown slide",
+      "category": "dropped-by-design",
+      "information_preserved": "No: the hidden slide's text is dropped; result.warnings has HIDDEN_TEXT_FILTERED for page 2.",
+      "cause": "Slides with show=\"0\" are skipped on purpose (they are not presented).",
+      "evidence": [
+        {"file": "src/pptx/parser.ts", "lines": "418-422", "what": "show=\"0\" -> warning HIDDEN_TEXT_FILTERED and continue"}
+      ]
+    },
+    {
+      "case": "image-alt",
+      "feature": "Image alt text",
+      "failed_in": ["kordoc", "kordoc-rag"],
+      "kordoc_markdown": "![image](image_001.png)",
+      "category": "not-in-output",
+      "information_preserved": "Picture kept; its description (cNvPr descr) is not.",
+      "cause": "An image block's text is the generated file name; cNvPr descr/title are never read.",
+      "evidence": [
+        {"file": "src/pptx/parser.ts", "lines": "276-303", "what": "pictureBlock returns { type: 'image', text: filename }"}
+      ]
+    },
+    {
+      "case": "chart",
+      "feature": "Chart data",
+      "failed_in": ["kordoc"],
+      "kordoc_markdown": "",
+      "category": "off-by-default",
+      "information_preserved": "Default: no, with warning UNSUPPORTED_ELEMENT. With charts: true (kordoc-rag): a table with North 14 and South 23; passes.",
+      "cause": "Charts are converted only when the charts option is on.",
+      "evidence": [
+        {"file": "src/pptx/parser.ts", "lines": "306-309", "what": "graphicDataBlocks returns [] unless options.charts"},
+        {"file": "src/pptx/parser.ts", "lines": "362-365", "what": "UNSUPPORTED_ELEMENT warning naming the charts option"}
+      ]
+    },
+    {
+      "case": "stacked-cell",
+      "feature": "Header typed one character per line",
+      "failed_in": ["kordoc", "kordoc-rag"],
+      "kordoc_markdown": "| 구 분 | 값 |\n| --- | --- |\n| 매출 | 10 |",
+      "category": "not-in-output",
+      "information_preserved": "Characters kept, but the word is split: '구 분' instead of '구분'.",
+      "cause": "Every line break (a:br) becomes a space, so a header typed one character per line reads as separate characters.",
+      "evidence": [
+        {"file": "src/pptx/parser.ts", "lines": "176-178", "what": "a:br -> text += \" \""}
+      ]
+    }
+  ],
+  "reading_order": {
+    "passed": ["nested-groups"],
+    "failed": [
+      "background-picture", "background-textbox", "diagram-tracks", "grouped-cards",
+      "overlapping-columns", "big-numbers", "timeline", "callouts", "containers", "swiss-columns"
+    ],
+    "category": "not-in-output",
+    "cause": "kordoc reads shapes in the order they are stored (spTree document order, groups opened in place) and never reads their positions. The benchmark stores top-level shapes in a shuffled order, as real decks do.",
+    "verification": "benchmarks/kordoc_xml_order.py: in 11/11 cases kordoc's text blocks equal the slide XML's paragraphs in document order (kordoc_xml_order.json).",
+    "why_nested_groups_passes": "Only top-level shapes are shuffled; each group keeps its children in reading order, and the shuffled top-level order (sidebar group, title, main group) happens to satisfy the case's constraints.",
+    "same_as": "anydoc (1/11), which also reads XML order.",
+    "evidence": [
+      {"file": "src/pptx/parser.ts", "lines": "326-376", "what": "walkShapes: grpSp opened in place, AlternateContent Choice, no geometry"}
+    ]
+  },
+  "passed_feature_notes": [
+    {"case": "escaping", "note": "kordoc escapes typed Markdown ('\\# not a heading', '\\<script>'), which the check accepts."},
+    {"case": "strict", "note": "Elements are matched by local name, so Strict Open XML namespaces parse like Transitional."},
+    {"case": "notes", "note": "Speaker notes are a quote paragraph prefixed '발표자 노트:'."}
+  ],
+  "evaluation_review": {
+    "unchanged": "decks.py (decks and checks), reading_order.py check() and constraints, and the 300-slide timing deck are unchanged.",
+    "format_tolerant_view": "benchmarks/normalize.py rewrites HTML tables as GFM pipe rows (rowspan/colspan expanded) before the same checks, for every converter; reported as tolerant_results next to the official results. It changes only kordoc's merged-cells result.",
+    "checks_already_tolerant": "Bold accepts ** or __; math compares LaTeX with spaces and braces removed; slide markers accept [Page_N], <!-- Slide number: N --> or '# Slide N'; table cells accept an escaped pipe.",
+    "not_normalized": "Slide boundaries kept only in ParseResult.pages: the benchmark compares Markdown, and composing markers from a separate field is not output kordoc returns as Markdown. Reported as kept-in-another-form."
+  },
+  "timing_method": {
+    "official": "Same as before: one call per converter on the 300-slide deck after the feature cases ran (all converters warm), wall-clock in Python.",
+    "kordoc_call": "A long-lived Node worker; the Python-side time includes sending the path and receiving the result as JSON over a pipe, the Node-side parse_only time is parse() alone (file read, parse, Markdown).",
+    "repeated": "5 further runs per converter; median, min and max reported separately."
+  }
+}
