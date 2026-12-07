@@ -14,7 +14,10 @@ from typing import Literal
 from .assets import safe_basename
 from .errors import AssetUnavailableError, BundleWriteError, SaveConflictError
 from .model import AttachmentBlock, ImageBlock, MarkdownBlockBase
+from .recipe import Recipe
 from .render import render_presentation_json, render_presentation_markdown
+
+RECIPE_FILE = "bundle-recipe.json"
 
 
 @dataclass(frozen=True)
@@ -43,6 +46,8 @@ class SaveResult:
     document_path: Path
     manifest_path: Path
     assets: tuple[SavedAsset, ...]
+    # The recipe applied after parsing (bundle-recipe.json), when there was one.
+    recipe_path: Path | None = None
 
 
 def _referenced_asset_ids(document) -> set[str]:
@@ -203,6 +208,18 @@ def save_bundle(
             output_text = render_presentation_json(document)
         document_path.write_text(output_text, encoding="utf-8", newline="\n")
 
+        # What was applied after parsing, so the conversion can be repeated or edited.
+        recipe = getattr(presentation, "recipe", None)
+        decisions = getattr(presentation, "decisions", None)
+        recipe_name = None
+        if recipe is not None and recipe != Recipe():
+            recipe_name = RECIPE_FILE
+            (staging / recipe_name).write_text(
+                recipe.model_dump_json(indent=2, exclude_none=True) + "\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+
         manifest = {
             "schema_version": "1.0",
             "source": document.source.model_dump(mode="json"),
@@ -220,6 +237,10 @@ def save_bundle(
                 if asset.id in relative_paths
             },
         }
+        if recipe_name is not None:
+            manifest["recipe"] = recipe_name
+        if decisions is not None:
+            manifest["decisions"] = decisions.to_data()
         manifest_path.write_text(
             json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
             encoding="utf-8",
@@ -247,6 +268,7 @@ def save_bundle(
                 )
                 for asset in saved_assets
             ),
+            recipe_path=destination / recipe_name if recipe_name is not None else None,
         )
     except (SaveConflictError, AssetUnavailableError):
         raise

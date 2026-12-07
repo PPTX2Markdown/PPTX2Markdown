@@ -94,6 +94,10 @@ pptx2markdown deck.pptx --output-format chunks
 # What the converter was unsure about, and text it could not keep
 pptx2markdown deck.pptx --review
 pptx2markdown deck.pptx --audit
+
+# Settle those decisions while converting: ask, or take every suggestion
+pptx2markdown deck.pptx --decide ask
+pptx2markdown deck.pptx --decide suggested
 ```
 
 ## Requirements
@@ -266,6 +270,39 @@ with pptx2markdown.parse("deck.pptx") as presentation:
 `pptx2markdown deck.pptx --review` prints the same as JSON (with
 `schema_version`) without writing bundles.
 
+### Settling the decisions while converting
+
+`--decide` chooses who settles the review items when bundles are written:
+
+- `keep` (default): the converter's decisions stand; nothing is dropped.
+- `suggested`: every item takes its suggested option, with no questions. This
+  is opt-in because it can change content: pictures suggested as `decorative`
+  (tiny, or repeated on three or more slides, with no description) are dropped
+  from the Markdown.
+- `ask`: asks in the terminal, high-impact items only unless `--ask-all`;
+  Enter takes the suggestion, a number or option id picks one, and for a
+  picture any other text becomes its description. It needs a terminal and
+  `--jobs 1` and refuses to run otherwise, rather than guessing.
+
+`--answers answers.json` gives answers up front, as `{item id: option id}` for one
+deck or `{"deck.pptx": {item id: option id}}` for several; items it leaves out
+follow `--decide`. Whatever was applied after parsing (`--recipe`, the answers,
+`--headings strict`, `--merged-cells`) is saved in the bundle as
+`bundle-recipe.json`, and `bundle-manifest.json` counts the decisions, so the
+same conversion can be repeated with `--recipe` or edited by hand.
+
+```bash
+pptx2markdown deck.pptx --decide suggested
+pptx2markdown deck.pptx --decide ask
+pptx2markdown decks/*.pptx --answers answers.json --decide keep
+pptx2markdown deck.pptx --recipe output/deck/bundle-recipe.json
+```
+
+In Python, `parse`, `convert` and `convert_many` take the same `answers=` and
+`decide=` (`"keep"`, `"suggested"` or a function `decide(item, context)` that
+returns an option id, free text or `None` to keep); `presentation.recipe` holds
+what was applied. The MCP tool `answers_to_recipe` settles items the same way.
+
 ### Audit
 
 A rule-based converter fails quietly: a shape it does not understand is simply
@@ -363,6 +400,9 @@ pptx2markdown deck.pptx --merged-cells blank
 pptx2markdown deck.pptx --recipe recipe.json
 pptx2markdown --recipe-schema
 pptx2markdown deck.pptx --review
+pptx2markdown deck.pptx --decide suggested   # may drop decorative pictures
+pptx2markdown deck.pptx --decide ask
+pptx2markdown deck.pptx --answers answers.json
 pptx2markdown deck.pptx --audit
 pptx2markdown old-deck.ppt --ppt-converter libreoffice --vector-images png
 ```
@@ -378,6 +418,7 @@ output/
     ├── deck.md
     ├── media/
     ├── attachments/
+    ├── bundle-recipe.json     # only when something was applied after parsing
     └── bundle-manifest.json
 ```
 
