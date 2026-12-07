@@ -1,6 +1,6 @@
 # 병합 셀 평탄화 전략 비교 실험
 
-[English](README.md) · [실험 보고서](REPORT.ko.md)
+[English](README.md) · [실험 보고서](REPORT.ko.md) · [실험 F: 의미 역할 대조](REPORT_semantic.ko.md)
 
 복합 표(병합 셀)를 Markdown으로 평탄화하는 정책(`blank`, `header`, `fill`)과
 실험용 Scoped Context 렌더러, HTML(rowspan/colspan)을 같은 Canonical Document에서
@@ -18,6 +18,10 @@
 | `analyze.py` | 요약 통계(`results/summary.json`)와 그림(`results/figures/`) |
 | `reproduce.py` | 실제 표 구조를 합성 텍스트로 재현(논문용 익명 그림) |
 | `env.py` | 토크나이저, Git 커밋·라이브러리 버전 기록 |
+| `semantic.py` | 실험 F: 같은 구조·다른 의미 역할 대조 데이터셋(15개 변형 × 16 = 240개 표), 특징, 사전 등록 규칙(`cfa9176`), 셀별 결정 렌더러 |
+| `run_semantic.py` | 실험 F 실행(PPTX 생성 → 파싱 → 결정 방식 15종 평가, Recipe 재적용 검사) |
+| `semantic_corpus.py` | 실험 F 규칙을 실제 코퍼스 병합에 적용(익명 id·플래그만 출력) |
+| `plot_semantic.py` | 실험 F 그림 f1~f3 |
 | `fetch_tokenizers.py` | tiktoken 다운로드 호스트가 막힌 환경용 어휘 파일 준비(SHA-256 검증) |
 
 ## 재현
@@ -34,6 +38,10 @@ python benchmarks/flattening/run_corpus.py ~/pptx-test --header extend   # 민�
 python benchmarks/flattening/run_corpus.py ~/workspace/PPTX2Markdown/.pptx2markdown/corpus/files \
     --name corpus_oss --group oss_test                                # 보조 코퍼스(오픈소스 시험 파일)
 python benchmarks/flattening/analyze.py --private benchmarks/flattening/private
+
+python benchmarks/flattening/run_semantic.py                        # 실험 F (의미 역할 대조, 합성)
+python benchmarks/flattening/semantic_corpus.py --private benchmarks/flattening/private   # 실험 F 실제 코퍼스 점검
+python benchmarks/flattening/plot_semantic.py
 ```
 
 - 모든 파싱은 `decide="keep"`, `answers` 없음, LLM 없음입니다. 파싱 직후 Recipe가

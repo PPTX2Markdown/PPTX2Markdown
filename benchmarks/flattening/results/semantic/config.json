@@ -1,0 +1,155 @@
+{
+ "environment": {
+  "git_commit": "cfa9176fd1406a1d31f4fb5e98a84f2345997d04",
+  "git_dirty_src": false,
+  "pptx2markdown": "0.2.0",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39",
+  "packages": {
+   "pydantic": "2.13.5",
+   "python-pptx": "1.0.2",
+   "lxml": "6.1.3",
+   "matplotlib": "3.11.2",
+   "tiktoken": "0.14.0",
+   "mistral-common": "1.13.1"
+  },
+  "tokenizers": {
+   "o200k_base": {
+    "library": "tiktoken",
+    "version": "0.14.0",
+    "vocab_sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d"
+   },
+   "cl100k_base": {
+    "library": "tiktoken",
+    "version": "0.14.0",
+    "vocab_sha256": "223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7"
+   },
+   "tekken": {
+    "library": "mistral-common",
+    "version": "1.13.1",
+    "vocab": "tekken_240911.json"
+   }
+  },
+  "primary_tokenizer": "o200k_base"
+ },
+ "parse_options": {
+  "decide": "keep",
+  "include_assets": false,
+  "merged_cells": "fill"
+ },
+ "variants": [
+  {
+   "id": "common-a",
+   "role": "공통 속성",
+   "relation": "each",
+   "purpose": "조건 문자열(숫자 포함, 순수 숫자 아님)"
+  },
+  {
+   "id": "common-b",
+   "role": "공통 속성",
+   "relation": "each",
+   "purpose": "반례: 순수 숫자 공통값(220)이 숫자 열에 걸침"
+  },
+  {
+   "id": "category-a",
+   "role": "분류명",
+   "relation": "each",
+   "purpose": "짧은 분류명"
+  },
+  {
+   "id": "category-b",
+   "role": "분류명",
+   "relation": "each",
+   "purpose": "반례: 분류명에 집계 키워드('평균 이상')"
+  },
+  {
+   "id": "description-a",
+   "role": "설명문",
+   "relation": "each",
+   "purpose": "긴 비고, 키워드·숫자 없음"
+  },
+  {
+   "id": "description-b",
+   "role": "설명문",
+   "relation": "each",
+   "purpose": "반례: 긴 비고에 집계 키워드('합계')"
+  },
+  {
+   "id": "total-a",
+   "role": "합계",
+   "relation": "whole",
+   "purpose": "라벨 '합계', 값 = 인접 값의 합"
+  },
+  {
+   "id": "total-b",
+   "role": "합계",
+   "relation": "whole",
+   "purpose": "키워드 없는 라벨, 값 = 인접 값의 합"
+  },
+  {
+   "id": "total-c",
+   "role": "합계",
+   "relation": "whole",
+   "purpose": "반례: 키워드 없음, 표에 없는 값까지 합산(산술 불일치)"
+  },
+  {
+   "id": "average-a",
+   "role": "평균",
+   "relation": "whole",
+   "purpose": "라벨 '평균', 값 = 인접 값의 평균"
+  },
+  {
+   "id": "average-b",
+   "role": "평균",
+   "relation": "whole",
+   "purpose": "키워드 없는 라벨, 값 = 인접 값의 평균"
+  },
+  {
+   "id": "equal-a",
+   "role": "동일 값",
+   "relation": "each",
+   "purpose": "반례: 모든 칸이 같은 목표값(100)이라 병합"
+  },
+  {
+   "id": "equal-b",
+   "role": "동일 값",
+   "relation": "each",
+   "purpose": "반례: 같은 목표값(100)이 우연히 인접 값의 평균과 같음"
+  },
+  {
+   "id": "summary-a",
+   "role": "총평",
+   "relation": "whole",
+   "purpose": "반례: 범위 전체에 대한 긴 판정문, 키워드·숫자 없음"
+  },
+  {
+   "id": "summary-b",
+   "role": "총평",
+   "relation": "whole",
+   "purpose": "범위 전체에 대한 긴 판정문, '합계'와 숫자 포함"
+  }
+ ],
+ "spans": [
+  2,
+  3,
+  4,
+  6
+ ],
+ "seeds": [
+  0,
+  1
+ ],
+ "orientations": [
+  "vertical",
+  "horizontal"
+ ],
+ "cost_rule": "(S-1)(L-1) > 20 + 3*S (scoped_ref, experiment E)",
+ "rules_committed_before_first_run": "cfa9176",
+ "oracle": "ground truth relation standing in for a user/external decision; an upper bound, no LLM was called",
+ "recipe_replay_identical": {
+  "review_suggested": true,
+  "review_oracle": true
+ },
+ "parsed_equals_ground_truth": 240,
+ "tables": 240
+}

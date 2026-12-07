@@ -1,0 +1,341 @@
+{
+ "labeler": "Claude(단일 판정자), 비공개 원문을 보고 판정. 사용자 검토 전",
+ "labels": [
+  {
+   "table": "D06-S005-T1",
+   "row": 2,
+   "col": 0,
+   "role": "분류명/행 라벨",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D06-S005-T1",
+   "row": 6,
+   "col": 0,
+   "role": "분류명/행 라벨",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D06-S005-T1",
+   "row": 7,
+   "col": 0,
+   "role": "분류명/행 라벨",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D06-S033-T17",
+   "row": 1,
+   "col": 0,
+   "role": "분류명/행 라벨",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D06-S033-T17",
+   "row": 2,
+   "col": 0,
+   "role": "분류명/행 라벨",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D06-S033-T17",
+   "row": 6,
+   "col": 0,
+   "role": "분류명/행 라벨",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D06-S053-T23",
+   "row": 1,
+   "col": 0,
+   "role": "분류명/행 라벨",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D06-S053-T23",
+   "row": 7,
+   "col": 0,
+   "role": "분류명/행 라벨",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D06-S060-T27",
+   "row": 1,
+   "col": 0,
+   "role": "분류명/행 라벨",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D06-S062-T28",
+   "row": 2,
+   "col": 0,
+   "role": "분류명/행 라벨",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D06-S062-T28",
+   "row": 4,
+   "col": 0,
+   "role": "분류명/행 라벨",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D06-S062-T28",
+   "row": 11,
+   "col": 0,
+   "role": "분류명/행 라벨",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D08-S009-T8",
+   "row": 3,
+   "col": 0,
+   "role": "분류명/행 라벨",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D08-S009-T8",
+   "row": 5,
+   "col": 0,
+   "role": "분류명/행 라벨",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D08-S009-T8",
+   "row": 9,
+   "col": 0,
+   "role": "분류명/행 라벨",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D08-S009-T8",
+   "row": 14,
+   "col": 0,
+   "role": "분류명/행 라벨",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D13-S002-T1",
+   "row": 1,
+   "col": 0,
+   "role": "분류명/행 라벨",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D13-S002-T1",
+   "row": 4,
+   "col": 0,
+   "role": "분류명/행 라벨",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D13-S007-T4",
+   "row": 1,
+   "col": 0,
+   "role": "분류명/행 라벨",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D13-S007-T4",
+   "row": 5,
+   "col": 0,
+   "role": "분류명/행 라벨",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D13-S007-T4",
+   "row": 9,
+   "col": 0,
+   "role": "분류명/행 라벨",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D13-S007-T4",
+   "row": 13,
+   "col": 0,
+   "role": "분류명/행 라벨",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D06-S005-T1",
+   "row": 1,
+   "col": 2,
+   "role": "헤더 그룹명(헤더 행 수 오판으로 본문에 위치)",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D06-S005-T1",
+   "row": 1,
+   "col": 6,
+   "role": "헤더 그룹명(헤더 행 수 오판으로 본문에 위치)",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D06-S005-T1",
+   "row": 1,
+   "col": 11,
+   "role": "헤더 그룹명(헤더 행 수 오판으로 본문에 위치)",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D06-S005-T1",
+   "row": 1,
+   "col": 15,
+   "role": "헤더 그룹명(헤더 행 수 오판으로 본문에 위치)",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D06-S005-T1",
+   "row": 1,
+   "col": 19,
+   "role": "헤더 그룹명(헤더 행 수 오판으로 본문에 위치)",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D07-S004-T1",
+   "row": 1,
+   "col": 1,
+   "role": "헤더 그룹명(헤더 행 수 오판으로 본문에 위치)",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D07-S004-T1",
+   "row": 1,
+   "col": 2,
+   "role": "헤더 그룹명(헤더 행 수 오판으로 본문에 위치)",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D07-S004-T1",
+   "row": 1,
+   "col": 5,
+   "role": "헤더 그룹명(헤더 행 수 오판으로 본문에 위치)",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D07-S004-T1",
+   "row": 1,
+   "col": 6,
+   "role": "헤더 그룹명(헤더 행 수 오판으로 본문에 위치)",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D07-S004-T1",
+   "row": 1,
+   "col": 7,
+   "role": "헤더 그룹명(헤더 행 수 오판으로 본문에 위치)",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D07-S004-T1",
+   "row": 1,
+   "col": 10,
+   "role": "헤더 그룹명(헤더 행 수 오판으로 본문에 위치)",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D13-S004-T3",
+   "row": 26,
+   "col": 0,
+   "role": "합계 행의 행 라벨('합계' 글자만)",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D13-S015-T16",
+   "row": 12,
+   "col": 0,
+   "role": "합계 행의 행 라벨('합계' 글자만)",
+   "relation": "each",
+   "note": ""
+  },
+  {
+   "table": "D08-S009-T8",
+   "row": 16,
+   "col": 0,
+   "role": "합계 행의 행 라벨 + 인원 수",
+   "relation": "ambiguous",
+   "note": "라벨이면서 '총 N명'이라는 집계값을 포함"
+  },
+  {
+   "table": "D01-S002-T1",
+   "row": 2,
+   "col": 0,
+   "role": "빈 배치용 병합",
+   "relation": "layout",
+   "note": ""
+  },
+  {
+   "table": "D01-S002-T1",
+   "row": 2,
+   "col": 2,
+   "role": "빈 배치용 병합",
+   "relation": "layout",
+   "note": ""
+  },
+  {
+   "table": "D13-S003-T2",
+   "row": 2,
+   "col": 1,
+   "role": "합계 값(단위 접미사 '건')",
+   "relation": "whole",
+   "note": "바로 위 행 값의 합과 같음"
+  },
+  {
+   "table": "D13-S013-T13",
+   "row": 3,
+   "col": 1,
+   "role": "월 합계 값(하위 열 3개에 걸침)",
+   "relation": "whole",
+   "note": "인접 행 값과 산술 일치 없음"
+  },
+  {
+   "table": "D13-S013-T13",
+   "row": 3,
+   "col": 4,
+   "role": "월 합계 값(하위 열 3개에 걸침)",
+   "relation": "whole",
+   "note": "인접 행 값과 산술 일치 없음"
+  },
+  {
+   "table": "D13-S013-T13",
+   "row": 3,
+   "col": 7,
+   "role": "합계의 증감 값(기호 접두사)",
+   "relation": "whole",
+   "note": "순수 숫자가 아님"
+  }
+ ]
+}
