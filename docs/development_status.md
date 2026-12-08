@@ -2,7 +2,7 @@
 
 English | [한국어](development_status.ko.md)
 
-Last verified: 2026-11-27
+Last verified: 2026-12-08
 
 This document records the current engineering state. Read it together with
 `git status --short --branch` before changing the worktree.
@@ -11,7 +11,8 @@ This document records the current engineering state. Read it together with
 
 - Active development branch: `dev` (pull requests merge into `dev`; releases
   go `dev` -> `main`, then a GitHub release publishes to PyPI)
-- Released: `0.2.0`, the engine that replaced the 0.1 converter; changes are in
+- Released: `0.3.0` (decide while converting; `0.2.0` was the engine that
+  replaced the 0.1 converter); changes are in
   [CHANGELOG.md](../CHANGELOG.md)
 - The 0.1 converter is kept on branch `legacy-0.1` (bug fixes only, no release
   planned); the removed Claude agent layer is kept on `archive/agent` for a

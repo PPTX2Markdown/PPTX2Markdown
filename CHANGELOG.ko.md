@@ -4,9 +4,25 @@
 
 PyPI `pptx2markdown` 패키지의 주요 변경 사항입니다.
 
-## 미출시
+## 0.3.0 — 2026-12-08
 
-공개된 한국 공공기관 덱 13개를 변환하며 찾은 문제를 고쳤습니다.
+변환 중에 review 항목을 결정할 수 있게 했고, 공개된 한국 공공기관 덱 13개를
+변환하며 찾은 문제를 고쳤습니다.
+
+### 추가
+
+- **변환 중 결정(Decide)**: `parse()`, `convert()`, `convert_many()`가
+  `answers=`와 `decide=`를 받습니다. 답을 먼저 적용하고, 나머지는 `"keep"`(기본값,
+  내용을 지우지 않음), `"suggested"`(제안을 그대로 따름, 장식으로 제안된 그림은
+  제거) 또는 함수 `decide(item, context)`로 정합니다. 이 처리는 `review.decide()`
+  한 곳에서 하며 MCP `answers_to_recipe`도 같은 함수를 씁니다. `convert_many`의
+  `answers`는 덱 파일 이름을 키로 하고, decide 함수는 `jobs=1`에서만 쓸 수 있습니다.
+- **재현 가능한 번들**: 파싱 뒤 적용한 내용(`--recipe`, 답, `--merged-cells`,
+  `--headings strict`)을 `bundle-recipe.json`으로 저장하고, `bundle-manifest.json`에
+  결정 개수를 기록합니다. 저장된 레시피를 `--recipe`로 넘기면 같은 Markdown이 나옵니다.
+- **CLI**: `--decide keep|suggested|ask`, `--answers`, `--ask-all`. `ask`는
+  터미널에서 impact high 항목을 묻고(`--ask-all`이면 전부, Enter는 제안 수락),
+  TTY와 `--jobs 1`이 필요합니다.
 
 ### 변경
 

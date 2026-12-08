@@ -4,9 +4,27 @@
 
 All notable changes to the `pptx2markdown` package on PyPI.
 
-## Unreleased
+## 0.3.0 — 2026-12-08
 
-Fixes found by converting 13 public Korean government decks.
+Review items can be settled during a conversion, and fixes found by converting
+13 public Korean government decks.
+
+### Added
+
+- **Decide while converting**: `parse()`, `convert()` and `convert_many()` take
+  `answers=` and `decide=`. Answers are applied first; the rest is settled by
+  `"keep"` (default, never drops content), `"suggested"` (takes each
+  suggestion; drops pictures suggested as decorative) or a function
+  `decide(item, context)`. `review.decide()` is the single place this happens,
+  and MCP `answers_to_recipe` uses it too. In `convert_many`, `answers` is keyed
+  by deck file name, and a decide function needs `jobs=1`.
+- **Replayable bundles**: whatever was applied after parsing (`--recipe`,
+  answers, `--merged-cells`, `--headings strict`) is saved as
+  `bundle-recipe.json`, and `bundle-manifest.json` counts the decisions.
+  Passing the saved recipe to `--recipe` gives the same Markdown.
+- **CLI**: `--decide keep|suggested|ask`, `--answers`, `--ask-all`. `ask`
+  prompts in the terminal for high-impact items (all with `--ask-all`; Enter
+  takes the suggestion) and needs a TTY and `--jobs 1`.
 
 ### Changed
 
