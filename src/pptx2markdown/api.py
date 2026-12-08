@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+from collections.abc import Mapping
 from concurrent.futures import ProcessPoolExecutor
 from concurrent.futures.process import BrokenProcessPool
 from dataclasses import dataclass
@@ -15,6 +16,7 @@ from .parser import ParseOptions, parse_components
 from .ppt import PptConverter, ppt_to_pptx
 from .presentation import ParsedPresentation
 from .recipe import Recipe
+from .review import DecideMode, Decider, check_decide
 from .tables import MergedCells
 from .vector import VectorImages
 from .writer import SaveResult
@@ -64,6 +66,8 @@ def parse(
     recipe: Recipe | None = None,
     ppt_converter: PptConverter = "none",
     vector_images: VectorImages = "keep",
+    answers: Mapping[str, str] | None = None,
+    decide: DecideMode | Decider = "keep",
 ) -> ParsedPresentation:
     """Parse one PPTX without creating persistent output.
 
@@ -76,8 +80,16 @@ def parse(
     ``ppt_converter="libreoffice"`` accepts a legacy ``.ppt`` path by having
     LibreOffice save it as ``.pptx`` first (see ``pptx2markdown.ppt``), and
     ``vector_images="png"`` has it draw EMF/WMF images as PNG (``pptx2markdown.vector``).
+
+    After the recipe, the review items (see ``pptx2markdown.review``) are settled:
+    ``answers`` maps item ids to option ids, and ``decide`` handles the rest:
+    ``"keep"`` leaves the converter's decisions, ``"suggested"`` takes each item's
+    suggested option (it may drop pictures suggested as decorative), and a function
+    ``decide(item, context)`` returns an option id, free text or None to keep.
+    ``presentation.recipe`` then holds everything applied, ready to reuse.
     """
 
+    check_decide(decide)
     if isinstance(path, (str, Path)) and is_lock_file(path):
         raise UnsupportedPresentationError(
             f"{Path(path).name} is an Office lock file that PowerPoint keeps while the deck "
@@ -110,8 +122,17 @@ def parse(
         assets=components.assets,
         source_path=components.source_path,
     )
-    if recipe is not None:
-        presentation.apply(recipe)
+    if merged_cells != "fill":
+        # Already applied by the parser; recorded so the saved recipe reproduces it.
+        presentation.recipe = Recipe(merged_cells=merged_cells)
+    try:
+        if recipe is not None:
+            presentation.apply(recipe)
+        if answers or decide != "keep":
+            presentation.decide(answers=answers, unanswered=decide)
+    except BaseException:
+        presentation.close()
+        raise
     return presentation
 
 
@@ -129,8 +150,14 @@ def convert(
     max_chunk_chars: int | None = None,
     ppt_converter: PptConverter = "none",
     vector_images: VectorImages = "keep",
+    answers: Mapping[str, str] | None = None,
+    decide: DecideMode | Decider = "keep",
 ) -> SaveResult:
-    """Parse and save one presentation as a portable bundle."""
+    """Parse and save one presentation as a portable bundle.
+
+    ``answers`` and ``decide`` settle the review items as in ``parse``. When anything
+    was applied after parsing, the bundle keeps it as ``bundle-recipe.json``.
+    """
 
     source = Path(path).expanduser()
     resolved_bundle_name = safe_basename(
@@ -146,6 +173,8 @@ def convert(
         recipe=recipe,
         ppt_converter=ppt_converter,
         vector_images=vector_images,
+        answers=answers,
+        decide=decide,
     ) as presentation:
         return presentation.save(
             bundle_dir,
@@ -170,20 +199,33 @@ def convert_many(
     ppt_converter: PptConverter = "none",
     vector_images: VectorImages = "keep",
     jobs: int = 1,
+    answers: Mapping[str, Mapping[str, str]] | None = None,
+    decide: DecideMode | Decider = "keep",
 ) -> BatchConversionResult:
     """Convert inputs independently and preserve successful bundles.
 
     ``jobs`` greater than 1 converts that many decks at once in worker processes;
     bundle names and the order of results are the same as with one job.
+
+    ``answers`` maps an input's file name (``deck.pptx``) to its review answers;
+    ``decide`` settles the other items of every deck, as in ``parse``. A ``decide``
+    function runs in this process, so it needs ``jobs=1``.
     """
 
     if jobs < 1:
         raise ValueError("jobs must be at least 1")
+    check_decide(decide)
+    if callable(decide) and jobs > 1:
+        raise ValueError("a decide function needs jobs=1")
 
     # Shell globs pick up the lock files of open decks; they are not presentations.
     candidates = [Path(raw_path).expanduser() for raw_path in paths]
     skipped = tuple(source for source in candidates if is_lock_file(source))
     sources = [source for source in candidates if not is_lock_file(source)]
+    answers = dict(answers or {})
+    unknown = sorted(set(answers) - {source.name for source in sources})
+    if unknown:
+        raise ValueError(f"answers name decks that are not among the inputs: {', '.join(unknown)}")
     stem_counts: dict[str, int] = {}
     for source in sources:
         stem = safe_basename(source.stem, fallback="presentation")
@@ -201,6 +243,7 @@ def convert_many(
         "max_chunk_chars": max_chunk_chars,
         "ppt_converter": ppt_converter,
         "vector_images": vector_images,
+        "decide": decide,
     }
     # Bundle names are settled up front, so they never depend on which job ends first.
     outcomes: list[SaveResult | ConversionFailure | tuple[Path, str]] = []
@@ -218,7 +261,12 @@ def convert_many(
         outcomes.append((source, stem if occurrence == 1 else f"{stem}-{occurrence}"))
 
     def run(source: Path, bundle_name: str) -> SaveResult:
-        return convert(source, bundle_name=bundle_name, **options)  # type: ignore[arg-type]
+        return convert(
+            source,
+            bundle_name=bundle_name,
+            answers=answers.get(source.name),
+            **options,  # type: ignore[arg-type]
+        )
 
     pending = [(index, item) for index, item in enumerate(outcomes) if isinstance(item, tuple)]
     if jobs == 1 or len(pending) <= 1:
@@ -230,7 +278,13 @@ def convert_many(
     else:
         with ProcessPoolExecutor(max_workers=min(jobs, len(pending))) as pool:
             futures = {
-                index: pool.submit(convert, source, bundle_name=bundle_name, **options)
+                index: pool.submit(
+                    convert,
+                    source,
+                    bundle_name=bundle_name,
+                    answers=answers.get(source.name),
+                    **options,
+                )
                 for index, (source, bundle_name) in pending
             }
             for index, (source, _) in pending:

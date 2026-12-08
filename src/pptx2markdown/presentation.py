@@ -9,12 +9,12 @@ from typing import TYPE_CHECKING, Any, Literal
 from .assets import AssetStore
 from .errors import AssetUnavailableError
 from .model import PresentationDocument
+from .recipe import Recipe, merge_recipes
 from .render import AssetResolver, render_presentation_json, render_presentation_markdown
 
 if TYPE_CHECKING:
     from .audit import AuditReport
-    from .recipe import Recipe
-    from .review import ReviewItem
+    from .review import DecideMode, Decider, Decisions, ReviewItem
 
 
 class ParsedPresentation:
@@ -35,6 +35,9 @@ class ParsedPresentation:
         self.document = document
         self.assets = assets
         self.source_path = source_path
+        # Everything applied since parsing, as one recipe that redoes it on a fresh parse.
+        self.recipe: Recipe | None = None
+        self.decisions: Decisions | None = None
         self._closed = False
 
     @property
@@ -91,7 +94,7 @@ class ParsedPresentation:
     def apply(self, recipe: "Recipe | Mapping[str, Any] | str") -> "ParsedPresentation":
         """Apply a recipe (model, mapping or JSON text) to the document in place."""
 
-        from .recipe import Recipe, apply_recipe
+        from .recipe import apply_recipe
 
         if isinstance(recipe, str):
             recipe = Recipe.model_validate_json(recipe)
@@ -99,7 +102,36 @@ class ParsedPresentation:
             recipe = Recipe.model_validate(recipe)
         self._ensure_open()
         self.document = apply_recipe(self.document, recipe)
+        self.recipe = recipe if self.recipe is None else merge_recipes(self.recipe, recipe)
         return self
+
+    def decide(
+        self,
+        *,
+        answers: "Mapping[str, str] | None" = None,
+        unanswered: "DecideMode | Decider" = "keep",
+    ) -> "Decisions":
+        """Settle the review items and apply the resulting recipe.
+
+        ``answers`` maps item ids to option ids (or free text); ``unanswered`` settles
+        the rest: ``"keep"`` the converter's decision, ``"suggested"`` each item's
+        suggested option, or a function called as ``decider(item, context)``. See
+        ``pptx2markdown.review.decide``.
+        """
+
+        from .review import DecisionContext, decide, review
+
+        self._ensure_open()
+        decisions = decide(
+            review(self.document),
+            context=DecisionContext(source_name=self.document.source.name, document=self.document),
+            answers=answers,
+            unanswered=unanswered,
+        )
+        if decisions.recipe.rules:
+            self.apply(decisions.recipe)
+        self.decisions = decisions
+        return decisions
 
     def render_json(self) -> str:
         """Render canonical JSON; asset bytes are intentionally excluded."""

@@ -98,6 +98,14 @@ pptx2markdown은 확신이 없는 곳을 스스로 알려 주는 결정적 PPTX 
 변환기 결정을 유지하거나, `unanswered="suggested"`이면 `suggested`를 따릅니다.
 모르는 항목 id나 옵션은 모든 문제를 나열한 하나의 오류로 알려 줍니다.
 
+항목을 정하는 곳은 `decide(items, context=..., answers=..., unanswered=...)` 하나입니다.
+답을 먼저 적용하고, 나머지는 `"keep"`, `"suggested"` 또는 함수가 정합니다.
+`parse`/`convert`/`convert_many(answers=..., decide=...)`, CLI(`--answers`,
+`--decide keep|suggested|ask`), `answers_to_recipe`가 모두 이 함수를 거칩니다.
+기본값은 내용을 지우지 않으며, `suggested`는 장식으로 추천된 그림을 빼므로 직접
+켜야 합니다. 저장된 번들은 적용된 레시피를 `bundle-recipe.json`으로 남기므로 모든
+내용 판단이 다시 재생할 수 있는 레시피로 남습니다.
+
 모델 없는 판단 루프가 요청을 만들고 답을 모읍니다. 어떤 함수든 넘길 수 있습니다.
 
 - `describe_images_with(presentation, describe)`: 그림 바이트, alt 텍스트,

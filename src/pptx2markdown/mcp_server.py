@@ -21,7 +21,7 @@ from .model import ImageBlock
 from .presentation import ParsedPresentation
 from .recipe import Recipe, explain_recipe, recipe_json_schema
 from .render import annotated_markdown
-from .review import image_targets, recipe_from_answers, review, review_report
+from .review import DecisionContext, decide, image_targets, review, review_report
 from .snapshot import slide_png
 
 INSTRUCTIONS = """\
@@ -130,11 +130,15 @@ def answers_to_recipe(
     if unanswered not in {"keep", "suggested"}:
         raise ValueError("unanswered must be 'keep' or 'suggested'")
     with _open(path, None) as presentation:
-        recipe = recipe_from_answers(
+        # The same settling as `pptx2markdown --answers ... --decide ...`.
+        recipe = decide(
             review(presentation.document),
-            answers,
+            context=DecisionContext(
+                source_name=presentation.document.source.name, document=presentation.document
+            ),
+            answers=answers,
             unanswered=unanswered,  # type: ignore[arg-type]
-        )
+        ).recipe
     return recipe.model_dump(mode="json", exclude_none=True)
 
 

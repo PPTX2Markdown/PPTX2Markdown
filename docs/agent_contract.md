@@ -100,6 +100,14 @@ recipe; the MCP tool `answers_to_recipe` does the same. Items left out keep the
 converter's decision, or take `suggested` with `unanswered="suggested"`. Unknown
 item ids and options raise one error listing every problem.
 
+`decide(items, context=..., answers=..., unanswered=...)` is the one place items
+are settled: answers first, then `"keep"`, `"suggested"` or a function for the
+rest. `parse`/`convert`/`convert_many(answers=..., decide=...)`, the CLI
+(`--answers`, `--decide keep|suggested|ask`) and `answers_to_recipe` all go
+through it. The default never drops content; `suggested` is opt-in because it
+drops pictures suggested as decorative. A saved bundle keeps the applied recipe
+as `bundle-recipe.json`, so every content decision stays a replayable recipe.
+
 Model-free judge loops build the requests and collect the answers, for any
 callable:
 

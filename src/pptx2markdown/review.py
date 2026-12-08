@@ -15,7 +15,8 @@ recipe, so an agent never has to copy rules by hand.
 from __future__ import annotations
 
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -553,3 +554,85 @@ def recipe_from_answers(
     if problems:
         raise ValueError("; ".join(problems))
     return Recipe(rules=tuple(rules))
+
+
+DecideMode = Literal["keep", "suggested"]
+
+
+@dataclass(frozen=True)
+class DecisionContext:
+    """What a decider may look at besides the item: the deck and its converted document."""
+
+    source_name: str
+    document: PresentationDocument
+
+
+# Returns an option id (or free text where the item allows it), or None to keep the
+# converter's decision.
+Decider = Callable[[ReviewItem, DecisionContext], "str | None"]
+
+
+@dataclass(frozen=True)
+class Decisions:
+    """How the review items of one deck were settled, and the recipe that does it."""
+
+    recipe: Recipe
+    items: int
+    answered: int = 0
+    decided: int = 0
+    kept: int = 0
+
+    def to_data(self) -> dict[str, int]:
+        return {
+            "items": self.items,
+            "answered": self.answered,
+            "decided": self.decided,
+            "kept": self.kept,
+        }
+
+
+def check_decide(decide: object) -> None:
+    """Refuse a ``decide`` value that is neither a mode nor a function."""
+
+    if decide not in ("keep", "suggested") and not callable(decide):
+        raise ValueError("decide must be 'keep', 'suggested' or a function")
+
+
+def decide(
+    items: Sequence[ReviewItem],
+    *,
+    context: DecisionContext,
+    answers: Mapping[str, str] | None = None,
+    unanswered: DecideMode | Decider = "keep",
+) -> Decisions:
+    """Settle review items: ``answers`` first, then ``unanswered`` for the rest.
+
+    ``unanswered`` is ``"keep"`` (the converter's decision stands), ``"suggested"``
+    (each item's suggested option, which may drop pictures suggested as decorative)
+    or a function asked once per remaining item. Answers are checked like
+    ``recipe_from_answers``: an unknown item or option id raises ``ValueError``.
+    """
+
+    check_decide(unanswered)
+    given = dict(answers or {})
+    chosen = dict(given)
+    decided = 0
+    for item in items:
+        if item.id in given or unanswered == "keep":
+            continue
+        if unanswered == "suggested":
+            answer: str | None = item.suggested
+        else:
+            answer = unanswered(item, context)  # type: ignore[operator]
+        if answer is not None:
+            chosen[item.id] = answer
+            decided += 1
+    recipe = recipe_from_answers(items, chosen)
+    answered = sum(1 for item in items if item.id in given)
+    return Decisions(
+        recipe=recipe,
+        items=len(items),
+        answered=answered,
+        decided=decided,
+        kept=len(items) - answered - decided,
+    )
