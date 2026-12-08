@@ -50,7 +50,8 @@
       "notes": "Test note",
       "page": 1,
       "reading_order": null,
-      "section": "Section 1"
+      "section": "Section 1",
+      "set_aside": []
     }
   ],
   "source": {

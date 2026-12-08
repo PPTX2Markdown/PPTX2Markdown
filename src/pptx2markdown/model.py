@@ -261,6 +261,29 @@ class ReadingOrderReview(BaseModel):
     alternatives: tuple[OrderAlternative, ...] = Field(min_length=1)
 
 
+SetAsideReason = Literal["page-number", "badge-title", "duplicate-heading", "table-cell-image"]
+
+
+class SetAsideBlock(BaseModel):
+    """A block the converter took out of the reading order, kept so a recipe can put it back.
+
+    ``reason`` says which automatic rule set it aside: a typed ``page-number``, a
+    title joined to its number badge (``badge-title``), a ``duplicate-heading``, or
+    a picture lying on a table that was written into a cell (``table-cell-image``).
+    ``after`` is the id of the block it followed (None: the start of the slide);
+    ``into`` is the block that took it in, and ``joined`` the text it added there.
+    A rule with ``exclude: false`` on the block's id restores it.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    reason: SetAsideReason
+    block: ContentBlock
+    after: str | None = Field(default=None, pattern=BLOCK_ID_PATTERN)
+    into: str | None = Field(default=None, pattern=BLOCK_ID_PATTERN)
+    joined: str | None = None
+
+
 class SlideDocument(BaseModel):
     """Canonical content for one slide."""
 
@@ -273,6 +296,8 @@ class SlideDocument(BaseModel):
     # The PowerPoint section the slide belongs to, when the deck has sections.
     section: str | None = None
     reading_order: ReadingOrderReview | None = None
+    # Blocks automatic rules took out of ``blocks``; see SetAsideBlock.
+    set_aside: tuple[SetAsideBlock, ...] = ()
 
 
 class PresentationDocument(BaseModel):
@@ -292,7 +317,12 @@ class PresentationDocument(BaseModel):
         if pages != sorted(set(pages)):
             raise ValueError("slide pages must be unique and strictly increasing")
 
-        block_ids = [block.id for slide in self.slides for block in slide.blocks if block.id]
+        block_ids = [
+            block.id
+            for slide in self.slides
+            for block in (*slide.blocks, *(aside.block for aside in slide.set_aside))
+            if block.id
+        ]
         if len(block_ids) != len(set(block_ids)):
             raise ValueError("block ids must be unique")
 
@@ -304,7 +334,7 @@ class PresentationDocument(BaseModel):
 
         referenced: set[str] = set()
         for slide in self.slides:
-            for block in slide.blocks:
+            for block in (*slide.blocks, *(aside.block for aside in slide.set_aside)):
                 if isinstance(block, (ImageBlock, AttachmentBlock)):
                     referenced.add(block.asset_id)
                 elif isinstance(block, MarkdownBlockBase):

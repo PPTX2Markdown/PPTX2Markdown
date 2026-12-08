@@ -76,11 +76,14 @@ pptx2markdown은 확신이 없는 곳을 스스로 알려 주는 결정적 PPTX 
 | 주제 | 대상 | 사유 | look | impact | 옵션 |
 | --- | --- | --- | --- | --- | --- |
 | `reading-order` | `slide[N]` | `two-way-cut`, `no-cut`, `overlapping-boxes`, `fragile-gap`, `container-across-content` | slide | high, 파일 저장 순서나 그림 위치만 다르면 low | `keep`, `rows-first`, `columns-allowing-overlap`, `as-stored-in-the-file` (다른 순서만) |
-| `table-header-rows` | 블록 | `grouped-header`, `numeric-first-row` | text | high | `keep`, `two-rows` / `no-header` |
+| `table-header-rows` | 블록 (제목 행을 빼고 2행 이상인 모든 표) | `grouped-header`, `header-cell-spans-rows`, `numeric-first-row`, `default-one-row` | text | high, `default-one-row`이면 low | `keep`(1행), `no-header`, `two-rows`, `three-rows` (표에 행이 충분한 것만) |
 | `image-description` | 블록, 같은 그림이 여러 번 나오면 `asset[ID]` | `no-alt-text`, `default-picture-name`, `repeated-on-slides`, `tiny-image` | image | high, 장식으로 제안하면 low | `keep`, `decorative`; 자유 텍스트 → `description` |
 | `table-caption` | 블록 | `merged-first-row` | text | low | `keep`, `header` |
-| `heading` | 블록 | `font-size-only` | text | low | `keep`, `text` |
+| `heading` | 블록 | `font-size-only`; `parallel-numbered-lines` (한 슬라이드에 같은 레벨의 번호 제목이 2개 이상) | text, 번호 줄은 slide | low | `keep`, `text` |
 | `subheading` | 블록 | `bold-line-introduces-block` | text | low | `keep`, `heading` |
+| `table-images` | 표 블록 | `picture-over-table` | slide | low | `keep`, `after-table` |
+| `template-text` | `template[KEY]` | `layout-text` / `master-text`, `repeated-on-slides` | slide | low | `keep`, `drop` (3장 이상이면 제안) |
+| `duplicate-heading` | 보관된 블록 | `same-text-as-heading` | text | low | `keep`, `restore` |
 
 덱에서 반복되는 그림은 한 번만 묻습니다. evidence의 `blocks`와 `pages`에 모든
 위치가 있고, 답은 그 전부에 적용됩니다. 3장 이상의 슬라이드에 나오는 그림
@@ -90,6 +93,24 @@ pptx2markdown은 확신이 없는 곳을 스스로 알려 주는 결정적 PPTX 
 
 읽기 순서 evidence에는 옵션 id별로 그 순서대로 놓인 각 블록의 첫 단어들이 들어
 있습니다.
+
+변환기는 표 헤더를 추론하지 않고 항상 1행으로 둡니다. 그래서 모든 표를 묻고,
+근거는 제안값만 정합니다(`default-one-row`는 `keep` 제안). 슬라이드 레이아웃이나
+마스터가 매 슬라이드에 그리는 텍스트는 도형과 텍스트별로 한 번 묻고, 대상이
+`template[KEY]`라서 답 하나가 모든 슬라이드에 적용됩니다.
+
+### 보관된 블록 (set_aside)
+
+일부 자동 규칙은 블록을 추측해서 지우는 대신 읽기 순서에서 빼서 보관합니다.
+슬라이드 아래 띠에 손으로 친 쪽번호(`page-number`), 옆 번호 배지에 붙인 제목
+(`badge-title`), 같은 슬라이드에서 반복된 제목(`duplicate-heading`), 표 위에 놓여
+아래 셀에 들어간 그림(`table-cell-image`)입니다. 블록은 슬라이드의 `set_aside`에
+id, 앞 블록(`after`), 받아들인 블록(`into`), 거기에 더한 텍스트(`joined`)와 함께
+남습니다. `audit`가 이를 나열하고, `{"target": "<id>", "exclude": false}` 규칙으로
+되돌립니다(배지 제목은 제목에서 다시 떨어지고, 그림은 셀에서 나옵니다). 표에
+`cell_images: false`를 주면 셀에 들어간 그림을 모두 되돌립니다. Review에는 반복
+제목과 셀 속 그림만 나오고, 쪽번호와 배지 제목은 규칙이 좁아 묻지 않지만
+되돌릴 수 있습니다.
 
 ## 답하기
 
@@ -102,7 +123,7 @@ pptx2markdown은 확신이 없는 곳을 스스로 알려 주는 결정적 PPTX 
 답을 먼저 적용하고, 나머지는 `"keep"`, `"suggested"` 또는 함수가 정합니다.
 `parse`/`convert`/`convert_many(answers=..., decide=...)`, CLI(`--answers`,
 `--decide keep|suggested|ask`), `answers_to_recipe`가 모두 이 함수를 거칩니다.
-기본값은 내용을 지우지 않으며, `suggested`는 장식으로 추천된 그림을 빼므로 직접
+기본값은 내용을 지우지 않으며, `suggested`는 장식으로 추천된 그림과 3장 이상 반복되는 레이아웃 텍스트를 빼므로 직접
 켜야 합니다. 저장된 번들은 적용된 레시피를 `bundle-recipe.json`으로 남기므로 모든
 내용 판단이 다시 재생할 수 있는 레시피로 남습니다.
 

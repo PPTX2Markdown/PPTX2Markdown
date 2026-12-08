@@ -27,13 +27,14 @@ from .model import (
     ImageBlock,
     ListBlock,
     PresentationDocument,
+    SetAsideBlock,
     SlideDocument,
     TableBlock,
     TableCell,
     TextBlock,
 )
 from .reading_order import CONTAINER_ACROSS, FRAGILE_GAP, NO_CUT, OVERLAPPING, TWO_WAY_CUT
-from .recipe import Recipe, Rule
+from .recipe import Recipe, Rule, template_key
 
 # Bumped when a field changes meaning or goes away; new fields keep the version.
 REVIEW_SCHEMA_VERSION = 1
@@ -42,7 +43,7 @@ _STORED = "as-stored-in-the-file"
 
 Topic = Literal[
     "reading-order", "heading", "subheading", "table-caption", "table-header-rows",
-    "image-description",
+    "image-description", "table-images", "template-text", "duplicate-heading",
 ]  # fmt: skip
 # What a judge needs to decide: the slide's text (Markdown) is enough, the slide
 # as rendered, or the picture itself.
@@ -165,63 +166,82 @@ def _table_items(block: TableBlock, page: int) -> list[ReviewItem]:
     header_texts = [_text(cell, rows) for cell in header]
     second_texts = [_text(cell, rows) for cell in second]
     spans_columns = any(cell.col_span > 1 for cell in header if cell.merged_from is None)
+    spans_rows = max((cell.row_span for cell in header if cell.merged_from is None), default=1)
     body = rows[start + 2 :]
     body_has_numbers = any(_is_number(_text(cell, rows)) for row in body for cell in row)
+    data_rows = len(rows) - start
+    if data_rows < 2:
+        return items
+    # The converter always takes one header row; it never infers more. Every table
+    # is asked, and the evidence only picks the suggestion.
+    reasons: tuple[str, ...]
     if spans_columns and second and _label_like(second_texts) and body_has_numbers:
-        items.append(
-            _item(
-                "table-header-rows",
-                block.id,
-                page,
-                question="The header has merged groups; is the next row part of the header?",
-                reasons=("grouped-header",),
-                look="text",
-                impact="high",
-                options=(
-                    Option(id=KEEP, label="One header row"),
-                    Option(
-                        id="two-rows",
-                        label="Two header rows",
-                        rule=Rule(target=block.id, header_rows=2, reason="grouped two-row header"),
-                    ),
-                ),
-                suggested="two-rows",
-                evidence={
-                    "header": header_texts,
-                    "next_row": second_texts,
-                    # A header cell merged down into the next row makes that row header too.
-                    "header_spans_rows": any(
-                        cell.row_span > 1 for cell in header if cell.merged_from is None
-                    ),
-                },
-            )
+        reasons, suggested, question = (
+            ("grouped-header",),
+            "two-rows",
+            "The header has merged groups; is the next row part of the header?",
+        )
+    elif spans_rows > 1:
+        reasons, suggested, question = (
+            ("header-cell-spans-rows",),
+            "two-rows" if spans_rows == 2 else "three-rows",
+            "A header cell is merged down over the next row; how many rows form the header?",
         )
     elif (
         len(header_texts) > 1
         and all(_is_number(text) for text in header_texts if text)
         and any(header_texts)
     ):
-        items.append(
-            _item(
-                "table-header-rows",
-                block.id,
-                page,
-                question="The first row is all numbers; does the table have a header?",
-                reasons=("numeric-first-row",),
-                look="text",
-                impact="high",
-                options=(
-                    Option(id=KEEP, label="The first row is the header"),
-                    Option(
-                        id="no-header",
-                        label="No header row",
-                        rule=Rule(target=block.id, header_rows=0, reason="first row is data"),
-                    ),
-                ),
-                suggested="no-header",
-                evidence={"first_row": header_texts},
-            )
+        reasons, suggested, question = (
+            ("numeric-first-row",),
+            "no-header",
+            "The first row is all numbers; does the table have a header?",
         )
+    else:
+        reasons, suggested, question = (
+            ("default-one-row",),
+            KEEP,
+            "The converter took one header row without evidence; how many rows form the header?",
+        )
+    choices = [(KEEP, "One header row", None), ("no-header", "No header row", 0)]
+    choices += [
+        (name, label, count)
+        for name, label, count in (
+            ("two-rows", "Two header rows", 2),
+            ("three-rows", "Three header rows", 3),
+        )
+        if count < data_rows
+    ]
+    if suggested not in {name for name, _, _ in choices}:
+        suggested = KEEP
+    items.append(
+        _item(
+            "table-header-rows",
+            block.id,
+            page,
+            question=question,
+            reasons=reasons,
+            look="text",
+            impact="high" if suggested != KEEP else "low",
+            options=tuple(
+                Option(
+                    id=name,
+                    label=label,
+                    rule=None
+                    if count is None
+                    else Rule(target=block.id, header_rows=count, reason=f"{label.lower()}"),
+                )
+                for name, label, count in choices
+            ),
+            suggested=suggested,
+            evidence={
+                "header": header_texts,
+                "next_row": second_texts,
+                # A header cell merged down into the next row makes that row header too.
+                "header_spans_rows": spans_rows > 1,
+            },
+        )
+    )
     return items
 
 
@@ -428,6 +448,116 @@ def _subheading_item(blocks: tuple[ContentBlock, ...], index: int, page: int) ->
     )
 
 
+def _numbered_heading_item(block: HeadingBlock, page: int, siblings: int) -> ReviewItem:
+    assert block.id is not None
+    return _item(
+        "heading",
+        block.id,
+        page,
+        question=f"{block.text!r} is a heading because it is numbered, like {siblings - 1} "
+        "other line(s) on this slide. Are they headings or items of a list?",
+        reasons=("parallel-numbered-lines",),
+        look="slide",
+        impact="low",
+        options=(
+            Option(id=KEEP, label="Yes, a heading"),
+            Option(
+                id="text",
+                label="No, plain text",
+                rule=Rule(target=block.id, as_text=True, reason="numbered line, not a heading"),
+            ),
+        ),
+        suggested=KEEP,
+        evidence={"level": block.level, "numbered_siblings": siblings},
+    )
+
+
+def _table_images_item(block: TableBlock, page: int, pictures: list[SetAsideBlock]) -> ReviewItem:
+    assert block.id is not None
+    return _item(
+        "table-images",
+        block.id,
+        page,
+        question=f"{len(pictures)} picture(s) lie on this table and were written into the "
+        "cells under them. Do they belong in those cells?",
+        reasons=("picture-over-table",),
+        look="slide",
+        impact="low",
+        options=(
+            Option(id=KEEP, label="Yes, in the cells"),
+            Option(
+                id="after-table",
+                label="No, show them after the table",
+                rule=Rule(
+                    target=block.id, cell_images=False, reason="pictures are not cell content"
+                ),
+            ),
+        ),
+        suggested=KEEP,
+        evidence={"pictures": [aside.block.id for aside in pictures]},
+    )
+
+
+# Text a layout or master draws on this many slides is boilerplate (a project name,
+# an organisation banner), so dropping it is suggested.
+_REPEATED_TEMPLATE_TEXT = 3
+
+
+def _template_text_item(occurrences: list[tuple[int, ContentBlock]], key: str) -> ReviewItem:
+    page, first = occurrences[0]
+    pages = sorted({page for page, _ in occurrences})
+    repeated = len(pages) >= _REPEATED_TEMPLATE_TEXT
+    reasons = [f"{first.source_part}-text"]
+    if repeated:
+        reasons.append("repeated-on-slides")
+    target = f"template[{key}]"
+    return _item(
+        "template-text",
+        target,
+        page,
+        question=f"{_first_words(first)!r} comes from the slide {first.source_part} and is "
+        f"shown on {len(pages)} slide(s). Is it content?",
+        reasons=tuple(reasons),
+        look="slide",
+        impact="low",
+        options=(
+            Option(id=KEEP, label="Yes, keep it on every slide"),
+            Option(
+                id="drop",
+                label="No, it is boilerplate; drop it",
+                rule=Rule(target=target, exclude=True, reason="layout boilerplate"),
+            ),
+        ),
+        suggested="drop" if repeated else KEEP,
+        evidence={"blocks": [block.id for _, block in occurrences], "pages": pages},
+    )
+
+
+def _duplicate_heading_item(aside: SetAsideBlock, page: int) -> ReviewItem:
+    block = aside.block
+    assert block.id is not None
+    return _item(
+        "duplicate-heading",
+        block.id,
+        page,
+        question=f"{_first_words(block)!r} repeats a heading on this slide and was left out. "
+        "Is it a repeat?",
+        reasons=("same-text-as-heading",),
+        look="text",
+        impact="low",
+        options=(
+            Option(id=KEEP, label="Yes, leave it out"),
+            Option(
+                id="restore",
+                label="No, show it as text",
+                rule=Rule(target=block.id, exclude=False, reason="not a repeated heading"),
+            ),
+        ),
+        suggested=KEEP,
+        evidence={"after": aside.after},
+    )
+
+
 def review(document: PresentationDocument) -> tuple[ReviewItem, ...]:
     """Questions about the conversion, in reading order."""
 
@@ -438,19 +568,44 @@ def review(document: PresentationDocument) -> tuple[ReviewItem, ...]:
             if _needs_description(block):
                 assert isinstance(block, ImageBlock)
                 pictures.setdefault(block.asset_id, []).append((slide.page, block))
+    templates: dict[str, list[tuple[int, ContentBlock]]] = {}
+    for slide in document.slides:
+        for block in slide.blocks:
+            if (key := template_key(block)) is not None:
+                templates.setdefault(key, []).append((slide.page, block))
     items: list[ReviewItem] = []
     for slide in document.slides:
         if (order_item := _reading_order_item(slide)) is not None:
             items.append(order_item)
         blocks = slide.blocks
+        numbered: dict[int, int] = {}
+        for block in blocks:
+            if isinstance(block, HeadingBlock) and block.source == "numbering":
+                numbered[block.level] = numbered.get(block.level, 0) + 1
+        in_cells: dict[str, list[SetAsideBlock]] = {}
+        for aside in slide.set_aside:
+            if aside.reason == "table-cell-image" and aside.into is not None:
+                in_cells.setdefault(aside.into, []).append(aside)
         for index, block in enumerate(blocks):
             if block.id is None:
                 continue
             item: ReviewItem | None = None
-            if isinstance(block, HeadingBlock) and block.source == "font":
+            key = template_key(block)
+            if key is not None:
+                if templates[key][0][1] is block:
+                    item = _template_text_item(templates[key], key)
+            elif isinstance(block, HeadingBlock) and block.source == "font":
                 item = _heading_item(block, slide.page)
+            elif (
+                isinstance(block, HeadingBlock)
+                and block.source == "numbering"
+                and numbered.get(block.level, 0) >= 2
+            ):
+                item = _numbered_heading_item(block, slide.page, numbered[block.level])
             elif isinstance(block, TableBlock):
                 items.extend(_table_items(block, slide.page))
+                if block.id in in_cells:
+                    items.append(_table_images_item(block, slide.page, in_cells[block.id]))
             elif isinstance(block, ImageBlock):
                 occurrences = pictures.get(block.asset_id, [])
                 if occurrences and occurrences[0][1] is block:
@@ -459,6 +614,9 @@ def review(document: PresentationDocument) -> tuple[ReviewItem, ...]:
                 item = _subheading_item(blocks, index, slide.page)
             if item is not None:
                 items.append(item)
+        for aside in slide.set_aside:
+            if aside.reason == "duplicate-heading":
+                items.append(_duplicate_heading_item(aside, slide.page))
     return tuple(items)
 
 

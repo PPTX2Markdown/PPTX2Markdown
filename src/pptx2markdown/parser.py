@@ -43,6 +43,8 @@ from .model import (
     OrderAlternative,
     PresentationDocument,
     ReadingOrderReview,
+    SetAsideBlock,
+    SetAsideReason,
     SlideDocument,
     SmartArtBlock,
     SourceDocument,
@@ -209,14 +211,25 @@ def _beside(badge: BoundingBox, title: BoundingBox) -> bool:
     )
 
 
+@dataclass(frozen=True)
+class _Absorbed:
+    """A title joined to the number badge before it: old index, badge's new index, words."""
+
+    index: int
+    into: int
+    words: str
+
+
 def _merge_number_badges(
     blocks: list[ContentBlock],
-) -> tuple[list[ContentBlock], list[int]]:
-    """Blocks with badge headings joined to their titles, and where each old block went."""
+) -> tuple[list[ContentBlock], list[int], list[_Absorbed]]:
+    """Blocks with badge headings joined to their titles, where each old block went, and
+    the titles joined."""
 
     merged: list[ContentBlock] = []
     moved: list[int] = []
     skip: dict[int, int] = {}
+    absorbed: list[_Absorbed] = []
     for index, block in enumerate(blocks):
         if index in skip:
             moved.append(skip[index])
@@ -255,10 +268,11 @@ def _merge_number_badges(
                         }
                     )
                     skip[later] = len(merged)
+                    absorbed.append(_Absorbed(later, len(merged), words))
                 break
         moved.append(len(merged))
         merged.append(block)
-    return merged, moved
+    return merged, moved, absorbed
 
 
 def _union(first: BoundingBox, second: BoundingBox) -> BoundingBox:
@@ -266,6 +280,21 @@ def _union(first: BoundingBox, second: BoundingBox) -> BoundingBox:
     right = max(first.x + first.width, second.x + second.width)
     bottom = max(first.y + first.height, second.y + second.height)
     return BoundingBox(x=left, y=top, width=right - left, height=bottom - top)
+
+
+@dataclass
+class _Pending:
+    """A block set aside while a slide is parsed, placed by old block indexes.
+
+    ``position`` is where it would have stood among the slide's blocks (before the
+    block of that index); ``into`` the index of the block that took it in.
+    """
+
+    reason: SetAsideReason
+    block: ContentBlock
+    position: int
+    into: int | None = None
+    joined: str | None = None
 
 
 class _PresentationParser:
@@ -278,6 +307,9 @@ class _PresentationParser:
         self.options = options
         self.assets = AssetStore(options.asset_limits)
         self.warnings = _WarningCollector()
+        # Blocks set aside on the slide being parsed, and the index its next block gets.
+        self._pending: list[_Pending] = []
+        self._position = 0
 
     def parse(self) -> ParsedComponents:
         try:
@@ -368,12 +400,16 @@ class _PresentationParser:
             for offset, inherited in enumerate(template.inherited_pictures())
         )
         slide_size = package.slide_size()
+        self._pending = []
+        page_numbers = [
+            shape
+            for shape in shapes
+            if is_typed_page_number(shape_text(shape.element), shape.bbox, entry.page, slide_size)
+        ]
         styled = [
             with_template_style(shape, template)
             for shape in shapes
-            if not is_typed_page_number(
-                shape_text(shape.element), shape.bbox, entry.page, slide_size
-            )
+            if all(shape is not number for number in page_numbers)
         ]
         layout = [
             LayoutNode(
@@ -418,7 +454,7 @@ class _PresentationParser:
         for shape, hint in zip(ordered_shapes, hints):
             if id(shape.element) in in_tables:
                 continue
-            first = len(blocks)
+            first = self._position = len(blocks)
             if shape.tag in {"sp", "cxnSp"}:
                 shape_relationships = (
                     package.relationships(shape.template_part)
@@ -444,7 +480,33 @@ class _PresentationParser:
                     )
                 )
             shape_blocks[id(shape.element)] = range(first, len(blocks))
-        blocks, moved = _merge_number_badges(blocks)
+        for number in page_numbers:
+            text = " ".join(shape_text(number.element).split())
+            self._pending.append(
+                _Pending(
+                    "page-number",
+                    TextBlock(
+                        text=finalize(text),
+                        shape_id=number.shape_id,
+                        bbox=bbox_model(number.bbox),
+                        source_part=number.source_part,
+                    ),
+                    position=len(blocks),
+                )
+            )
+        old_blocks = blocks
+        blocks, moved, absorbed_titles = _merge_number_badges(blocks)
+        titles = {absorbed.index: absorbed for absorbed in absorbed_titles}
+        for index, absorbed in titles.items():
+            self._pending.append(
+                _Pending(
+                    "badge-title",
+                    old_blocks[index],
+                    position=index,
+                    into=index,
+                    joined=absorbed.words,
+                )
+            )
         heading_indexes = [i for i, block in enumerate(blocks) if isinstance(block, HeadingBlock)]
         if len(heading_indexes) == 1:
             # A slide's only heading is its title.
@@ -464,6 +526,29 @@ class _PresentationParser:
             known = [tuple(ids), *(alternative.block_ids for alternative in alternatives)]
             if len(order) == len(ids) and order not in known:
                 alternatives.append(OrderAlternative(label=label, block_ids=order))
+        set_aside: list[SetAsideBlock] = []
+        for pending in sorted(self._pending, key=lambda item: item.position):
+            # The block it followed: the nearest earlier block still shown.
+            after = None
+            for index in range(pending.position - 1, -1, -1):
+                if index not in titles:
+                    after = ids[moved[index]]
+                    break
+            into = None
+            if pending.into is not None:
+                into = ids[moved[pending.into]]
+            set_aside.append(
+                SetAsideBlock(
+                    reason=pending.reason,
+                    block=pending.block.model_copy(
+                        update={"id": f"s{entry.page}.b{len(ids) + len(set_aside) + 1}"}
+                    ),
+                    after=after,
+                    into=into,
+                    joined=pending.joined,
+                )
+            )
+        self._pending = []
         return SlideDocument(
             page=entry.page,
             hidden=hidden,
@@ -476,6 +561,7 @@ class _PresentationParser:
                 if alternatives
                 else None
             ),
+            set_aside=tuple(set_aside),
         )
 
     def _shape_blocks(
@@ -541,6 +627,8 @@ class _PresentationParser:
         )
         bbox = bbox_model(shape.bbox)
         if heading == "duplicate":
+            for block in paragraph_blocks(paragraphs, shape=shape, bbox=bbox_model(shape.bbox)):
+                self._pending.append(_Pending("duplicate-heading", block, self._position))
             return []
         if heading is None:
             return paragraph_blocks(paragraphs, shape=shape, bbox=bbox)
@@ -868,7 +956,9 @@ class _PresentationParser:
 
         asset_ids: list[str] = []
 
-        def add_image(cell: GridCell | None, rid: str, alt_text: str, owner: str | None) -> None:
+        def add_image(
+            cell: GridCell | None, rid: str, alt_text: str, owner: str | None
+        ) -> tuple[str, str] | None:
             relationship = relationships.get(rid)
             if relationship is None:
                 if rid:
@@ -878,7 +968,7 @@ class _PresentationParser:
                         slide=entry.page,
                         shape_id=owner,
                     )
-                return
+                return None
             descriptor = self._register_related_asset(
                 package,
                 source_part=entry.part_name,
@@ -888,9 +978,11 @@ class _PresentationParser:
                 shape_id=owner,
             )
             if descriptor is None or cell is None:
-                return
-            cell.lines.append(_image_markdown(alt_text, descriptor.id))
+                return None
+            line = _image_markdown(alt_text, descriptor.id)
+            cell.lines.append(line)
             asset_ids.append(descriptor.id)
+            return descriptor.id, line
 
         bounds = cell_bounds(table, shape.bbox) if shape.bbox is not None else None
         for picture in overlays:
@@ -902,7 +994,27 @@ class _PresentationParser:
             )
             blip = picture.element.find(".//a:blip", NS)
             rid = blip.attrib.get(f"{{{OFFICE_REL_NS}}}embed", "") if blip is not None else ""
-            add_image(cell, rid, _picture_alt_text(picture.element), picture.shape_id)
+            alt_text = _picture_alt_text(picture.element)
+            placed = add_image(cell, rid, alt_text, picture.shape_id)
+            if placed is not None:
+                # Written into the cell under its centre; kept so a recipe can put the
+                # picture back after the table instead.
+                asset_id, line = placed
+                self._pending.append(
+                    _Pending(
+                        "table-cell-image",
+                        ImageBlock(
+                            asset_id=asset_id,
+                            alt_text=alt_text,
+                            shape_id=picture.shape_id,
+                            bbox=bbox_model(picture.bbox),
+                            source_part=picture.source_part,
+                        ),  # fmt: skip
+                        position=self._position + 1,
+                        into=self._position,
+                        joined=line,
+                    )
+                )
         for row_index, row in enumerate(table.findall("./a:tr", NS)):
             for column, element in enumerate(row.findall("./a:tc", NS)):
                 blip = element.find("./a:tcPr/a:blipFill/a:blip", NS)
