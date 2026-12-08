@@ -4,6 +4,37 @@
 
 All notable changes to the `pptx2markdown` package on PyPI.
 
+## Unreleased
+
+Decisions the converter used to make silently are now asked in review or kept
+reversible.
+
+### Added
+
+- **Set-aside blocks**: a typed page number, a title joined to its number
+  badge, a heading repeated on the same slide and a picture written into a table
+  cell are no longer thrown away. They are kept in the slide's `set_aside` (JSON
+  output) with the rule that set them aside, listed by `audit`, and put back by a
+  rule with `exclude: false` on their id. `cell_images: false` on a table puts
+  back every picture written into its cells.
+- **Review topics**: `table-images` (pictures over a table were put in its
+  cells), `template-text` (layout or master text shown on slides; `drop` is
+  suggested when it repeats on three or more) and `duplicate-heading`.
+  `template[KEY]` selects such layout text on every slide.
+
+### Changed
+
+- **Every table is asked its header rows**. The converter still takes one row,
+  but `table-header-rows` is now asked for every table with two or more rows,
+  with `no-header`, `two-rows` and `three-rows` options; evidence only picks the
+  suggestion (`default-one-row` suggests `keep`). A header cell merged down over
+  the next row now suggests two rows.
+- Numbered headings asked when two or more sit at one level on a slide
+  (`heading`, reason `parallel-numbered-lines`): they may be list items.
+- Markdown output is unchanged with the default `decide="keep"`. With
+  `decide="suggested"`, layout or master text repeated on three or more slides is
+  now dropped too.
+
 ## 0.3.0 — 2026-12-08
 
 Review items can be settled during a conversion, and fixes found by converting

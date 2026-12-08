@@ -78,11 +78,14 @@ in one batch, render only the pages of `slide` items, fetch only the pictures of
 | Topic | Target | Reasons | Look | Impact | Options |
 | --- | --- | --- | --- | --- | --- |
 | `reading-order` | `slide[N]` | `two-way-cut`, `no-cut`, `overlapping-boxes`, `fragile-gap`, `container-across-content` | slide | high; low when only the stored order or picture positions differ | `keep`, `rows-first`, `columns-allowing-overlap`, `as-stored-in-the-file` (those that differ) |
-| `table-header-rows` | block | `grouped-header`, `numeric-first-row` | text | high | `keep`, `two-rows` / `no-header` |
+| `table-header-rows` | block (every table with two or more rows below any caption) | `grouped-header`, `header-cell-spans-rows`, `numeric-first-row`, `default-one-row` | text | high; low for `default-one-row` | `keep` (one row), `no-header`, `two-rows`, `three-rows` (those the table has room for) |
 | `image-description` | block, or `asset[ID]` when the picture appears more than once | `no-alt-text`, `default-picture-name`, `repeated-on-slides`, `tiny-image` | image | high; low when decoration is suggested | `keep`, `decorative`; free text → `description` |
 | `table-caption` | block | `merged-first-row` | text | low | `keep`, `header` |
-| `heading` | block | `font-size-only` | text | low | `keep`, `text` |
+| `heading` | block | `font-size-only`; `parallel-numbered-lines` (two or more numbered headings at one level on a slide) | text; slide for numbered lines | low | `keep`, `text` |
 | `subheading` | block | `bold-line-introduces-block` | text | low | `keep`, `heading` |
+| `table-images` | table block | `picture-over-table` | slide | low | `keep`, `after-table` |
+| `template-text` | `template[KEY]` | `layout-text` / `master-text`, `repeated-on-slides` | slide | low | `keep`, `drop` (suggested on three or more slides) |
+| `duplicate-heading` | set-aside block | `same-text-as-heading` | text | low | `keep`, `restore` |
 
 A picture the deck repeats is asked once: its evidence lists every `blocks` id
 and `pages`, and the answer applies to all of them. A picture on three or more
@@ -92,6 +95,26 @@ sometimes stores the file a picture came from) counts as none.
 
 Reading-order evidence lists, per option id, the first words of each block in
 that order.
+
+The converter never infers a table's header: it takes one row. So every table is
+asked, and the evidence only chooses the suggestion (`default-one-row` suggests
+`keep`). Text a slide layout or master draws on every slide is asked once per
+shape and text, with `template[KEY]` as target so one answer covers every slide.
+
+### Set-aside blocks
+
+A few automatic rules take a block out of the reading order instead of guessing
+in front of the reader: a page number typed in the bottom band of a slide
+(`page-number`), a title joined to the number badge beside it (`badge-title`), a
+heading repeated on the same slide (`duplicate-heading`), and a picture lying on
+a table that is written into the cell under it (`table-cell-image`). The block is
+kept in the slide's `set_aside` with its id, the block it followed (`after`), the
+block that took it in (`into`) and the text it added there (`joined`). `audit`
+lists them; a rule `{"target": "<id>", "exclude": false}` puts one back (a badge
+title is split off its heading again, a picture leaves its cell), and
+`cell_images: false` on a table puts back every picture written into its cells.
+Only the repeated heading and the pictures in cells are asked in review; page
+numbers and badge titles are not, since the rules are narrow, but stay reversible.
 
 ## Answering
 
@@ -105,7 +128,8 @@ are settled: answers first, then `"keep"`, `"suggested"` or a function for the
 rest. `parse`/`convert`/`convert_many(answers=..., decide=...)`, the CLI
 (`--answers`, `--decide keep|suggested|ask`) and `answers_to_recipe` all go
 through it. The default never drops content; `suggested` is opt-in because it
-drops pictures suggested as decorative. A saved bundle keeps the applied recipe
+drops pictures suggested as decorative and layout text repeated on three or more
+slides. A saved bundle keeps the applied recipe
 as `bundle-recipe.json`, so every content decision stays a replayable recipe.
 
 Model-free judge loops build the requests and collect the answers, for any

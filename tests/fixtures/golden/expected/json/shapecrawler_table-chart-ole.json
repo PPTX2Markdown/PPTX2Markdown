@@ -207,7 +207,8 @@
       "notes": null,
       "page": 1,
       "reading_order": null,
-      "section": null
+      "section": null,
+      "set_aside": []
     },
     {
       "blocks": [
@@ -306,7 +307,8 @@
       "notes": null,
       "page": 2,
       "reading_order": null,
-      "section": null
+      "section": null,
+      "set_aside": []
     },
     {
       "blocks": [
@@ -471,7 +473,8 @@
           "overlapping boxes"
         ]
       },
-      "section": null
+      "section": null,
+      "set_aside": []
     },
     {
       "blocks": [
@@ -544,7 +547,8 @@
       "notes": null,
       "page": 4,
       "reading_order": null,
-      "section": null
+      "section": null,
+      "set_aside": []
     },
     {
       "blocks": [
@@ -598,7 +602,8 @@
       "notes": null,
       "page": 5,
       "reading_order": null,
-      "section": null
+      "section": null,
+      "set_aside": []
     }
   ],
   "source": {

@@ -32,6 +32,7 @@ schema = PresentationDocument.model_json_schema()
 | `blocks` | content blocks in reading order |
 | `notes` | speaker notes |
 | `reading_order` | when the layout can be read more than one way: the reasons and candidate orders |
+| `set_aside` | blocks automatic rules took out of the reading order (typed page numbers, badge titles, repeated headings, pictures written into table cells), each with its `reason`, the `block`, and `after`/`into`/`joined`; a recipe can put them back (see agent_contract.md) |
 
 Every block has an `id` (`s<page>.b<n>`), a `kind` and, when the shape has one,
 its `bbox` in EMU and `shape_id`. Kinds: `heading` (with `level` and `source`),
