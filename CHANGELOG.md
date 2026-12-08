@@ -42,9 +42,11 @@ Review items can be settled during a conversion, and fixes found by converting
 
 ### Fixed
 
-- **Equations written as `a/b` and `sin²θ`**: requires omml2latex 0.1.2, which
+- **Equations written as `a/b` and `sin²θ`**: requires omml2latex 0.1.3, which
   keeps a linear fraction inline (`a/b`, not `\frac{a}{b}`) and puts a power on
   the function name (`\sin^{2} {\theta}`, not `{\sin \theta}^{2}`).
+- **Vector arrows over symbols**: an arrow accent (`→` over `E`) came out as
+  `\hat{E}`; with omml2latex 0.1.3 it is `\vec{E}`.
 - **Rotated shapes and groups are placed where they are drawn**: bounding boxes
   ignored `rot`, so a quarter-turned card or group sat somewhere else for
   reading order (and in the JSON `bbox`). Boxes now cover the rotated outline.
