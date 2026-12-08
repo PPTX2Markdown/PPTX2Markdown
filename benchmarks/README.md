@@ -25,6 +25,12 @@ python benchmarks/reading_order.py --keep /tmp/reading-order --verbose
 See [the reading-order design](../docs/reading_order_design.md) for the cases and
 what they found.
 
+## Merged-cell flattening experiment
+
+`flattening/` is a separate experiment comparing the merged-cell policies
+(`blank`, `header`, `fill`) with experimental Scoped Context and HTML renderings.
+[README](flattening/README.md) · [Report (Korean)](flattening/REPORT.ko.md)
+
 ## Results
 
 See [results/results.md](results/results.md) for the latest run (versions,

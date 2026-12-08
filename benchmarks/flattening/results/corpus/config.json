@@ -1,0 +1,142 @@
+{
+ "environment": {
+  "git_commit": "d640d011a9c61f5d4d7380d220f19065d4960819",
+  "git_dirty_src": false,
+  "pptx2markdown": "0.2.0",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39",
+  "packages": {
+   "pydantic": "2.14.4",
+   "python-pptx": "1.0.2",
+   "lxml": "6.2.1",
+   "matplotlib": "3.11.2",
+   "tiktoken": "0.14.0",
+   "mistral-common": "1.13.1"
+  },
+  "tokenizers": {
+   "o200k_base": {
+    "library": "tiktoken",
+    "version": "0.14.0",
+    "vocab_sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d"
+   },
+   "cl100k_base": {
+    "library": "tiktoken",
+    "version": "0.14.0",
+    "vocab_sha256": "223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7"
+   },
+   "tekken": {
+    "library": "mistral-common",
+    "version": "1.13.1",
+    "vocab": "tekken_240911.json"
+   }
+  },
+  "primary_tokenizer": "o200k_base"
+ },
+ "parse_options": {
+  "decide": "keep",
+  "include_assets": false,
+  "merged_cells": "fill",
+  "ppt_converter": "libreoffice for .ppt only"
+ },
+ "header_and_caption": "parser's own (decide=keep), identical for every policy",
+ "documents": [
+  {
+   "doc": "D01",
+   "group": "ko_public"
+  },
+  {
+   "doc": "D02",
+   "group": "ko_public"
+  },
+  {
+   "doc": "D03",
+   "group": "ko_public"
+  },
+  {
+   "doc": "D04",
+   "group": "ko_public"
+  },
+  {
+   "doc": "D05",
+   "group": "ko_public"
+  },
+  {
+   "doc": "D06",
+   "group": "ko_public"
+  },
+  {
+   "doc": "D07",
+   "group": "ko_public"
+  },
+  {
+   "doc": "D08",
+   "group": "ko_public"
+  },
+  {
+   "doc": "D09",
+   "group": "ko_public"
+  },
+  {
+   "doc": "D10",
+   "group": "ko_public"
+  },
+  {
+   "doc": "D11",
+   "group": "ko_public"
+  },
+  {
+   "doc": "D12",
+   "group": "ko_public"
+  },
+  {
+   "doc": "D13",
+   "group": "ko_public"
+  },
+  {
+   "doc": "D14",
+   "group": "fixture"
+  },
+  {
+   "doc": "D15",
+   "group": "fixture"
+  },
+  {
+   "doc": "D16",
+   "group": "other_real"
+  },
+  {
+   "doc": "D17",
+   "group": "other_real"
+  },
+  {
+   "doc": "D18",
+   "group": "other_real"
+  },
+  {
+   "doc": "D19",
+   "group": "other_real"
+  },
+  {
+   "doc": "D20",
+   "group": "other_real"
+  },
+  {
+   "doc": "D21",
+   "group": "other_real"
+  },
+  {
+   "doc": "D22",
+   "group": "other_real"
+  },
+  {
+   "doc": "D23",
+   "group": "fixture"
+  },
+  {
+   "doc": "D24",
+   "group": "other_real"
+  }
+ ],
+ "failures": [],
+ "note": "Anonymized: no cell text, file names or hashes. The map is in the private folder."
+}

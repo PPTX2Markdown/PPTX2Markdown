@@ -1,0 +1,474 @@
+{
+ "environment": {
+  "git_commit": "34ef9abb2a434e7a704b41fa092a00502c0a0254",
+  "git_dirty_src": false,
+  "pptx2markdown": "0.2.0",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39",
+  "packages": {
+   "pydantic": "2.14.4",
+   "python-pptx": "1.0.2",
+   "lxml": "6.2.1",
+   "matplotlib": "3.11.2",
+   "tiktoken": "0.14.0",
+   "mistral-common": "1.13.1"
+  },
+  "tokenizers": {
+   "o200k_base": {
+    "library": "tiktoken",
+    "version": "0.14.0",
+    "vocab_sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d"
+   },
+   "cl100k_base": {
+    "library": "tiktoken",
+    "version": "0.14.0",
+    "vocab_sha256": "223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7"
+   },
+   "tekken": {
+    "library": "mistral-common",
+    "version": "1.13.1",
+    "vocab": "tekken_240911.json"
+   }
+  },
+  "primary_tokenizer": "o200k_base"
+ },
+ "parse_options": {
+  "decide": "keep",
+  "include_assets": false,
+  "merged_cells": "fill",
+  "ppt_converter": "libreoffice for .ppt only"
+ },
+ "header_and_caption": "parser's own (decide=keep), identical for every policy",
+ "documents": [
+  {
+   "doc": "D01",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D02",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D03",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D04",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D05",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D06",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D07",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D08",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D09",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D10",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D11",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D12",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D13",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D14",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D15",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D16",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D17",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D18",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D19",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D20",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D21",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D22",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D23",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D24",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D25",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D26",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D27",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D28",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D29",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D30",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D31",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D32",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D33",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D34",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D35",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D36",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D37",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D38",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D39",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D40",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D41",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D42",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D43",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D44",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D45",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D46",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D47",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D48",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D49",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D50",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D51",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D52",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D53",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D54",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D55",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D56",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D57",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D58",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D59",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D60",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D61",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D62",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D63",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D64",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D65",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D66",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D67",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D68",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D69",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D70",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D71",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D72",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D73",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D74",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D75",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D76",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D77",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D78",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D79",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D80",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D81",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D82",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D83",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D84",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D85",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D86",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D87",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D88",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D89",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D90",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D91",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D92",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D93",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D94",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D95",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D96",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D97",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D98",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D99",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D100",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D101",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D102",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D103",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D104",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D105",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D106",
+   "group": "oss_test"
+  },
+  {
+   "doc": "D107",
+   "group": "oss_test"
+  }
+ ],
+ "failures": [],
+ "note": "Anonymized: no cell text, file names or hashes. The map is in the private folder."
+}

@@ -1,0 +1,8 @@
+# Flattening experiment (benchmarks/flattening). Install the package itself with
+# `pip install -e .` from the repository root.
+python-pptx==1.0.2
+lxml>=5
+tiktoken==0.14.0
+mistral-common==1.13.1
+matplotlib==3.11.2
+pillow>=10
