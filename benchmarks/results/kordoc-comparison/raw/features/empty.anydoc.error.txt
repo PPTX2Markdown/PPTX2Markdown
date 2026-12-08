@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/moonyoung/workspace/PPTX2Markdown-kordoc/benchmarks/run.py", line 128, in main
+    markdown = convert(deck)
+               ^^^^^^^^^^^^^
+  File "/Users/moonyoung/workspace/PPTX2Markdown-kordoc/benchmarks/run.py", line 55, in <lambda>
+    return lambda path: anydoc.to_markdown(path)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/045221793453/scratchpad/bench-venv/lib/python3.12/site-packages/anydoc/__init__.py", line 82, in to_markdown
+    return _to_markdown(path)
+           ^^^^^^^^^^^^^^^^^^
+anydoc.MalformedError: malformed document (ppt/presentation.xml): presentation has no slide list

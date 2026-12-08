@@ -1,0 +1,425 @@
+{
+  "python": "3.12.13",
+  "platform": "macOS-26.5.2",
+  "versions": {
+    "pptx2markdown": "0.2.0",
+    "markitdown": "0.1.10",
+    "anydoc": "0.2.5",
+    "kordoc": "4.25.52",
+    "kordoc-rag": "4.25.52"
+  },
+  "cases": {
+    "slide-boundaries": "Each slide is delimited",
+    "title": "Title placeholder becomes a heading",
+    "font-size-heading": "Large first text box becomes a heading",
+    "two-columns": "Two-column reading order",
+    "nested-list": "Nested bullet levels",
+    "hyperlink": "Hyperlinks",
+    "bold": "Bold runs",
+    "escaping": "Typed Markdown/HTML stays literal",
+    "table": "Tables (incl. a pipe in a cell)",
+    "merged-cells": "Merged cells keep row meaning",
+    "math": "Equations (OMML) as LaTeX",
+    "notes": "Speaker notes",
+    "hidden": "Hidden slides are marked",
+    "image-alt": "Image alt text",
+    "chart": "Chart data",
+    "group": "Text inside grouped shapes",
+    "empty": "Deck without slides",
+    "two-content": "Second column of a Two Content layout",
+    "stacked-cell": "Header typed one character per line",
+    "strict": "Strict Open XML deck"
+  },
+  "results": {
+    "slide-boundaries": {
+      "pptx2markdown": "pass",
+      "markitdown": "pass",
+      "anydoc": "fail",
+      "kordoc": "fail",
+      "kordoc-rag": "fail"
+    },
+    "title": {
+      "pptx2markdown": "pass",
+      "markitdown": "pass",
+      "anydoc": "pass",
+      "kordoc": "pass",
+      "kordoc-rag": "pass"
+    },
+    "font-size-heading": {
+      "pptx2markdown": "pass",
+      "markitdown": "fail",
+      "anydoc": "fail",
+      "kordoc": "fail",
+      "kordoc-rag": "fail"
+    },
+    "two-columns": {
+      "pptx2markdown": "pass",
+      "markitdown": "fail",
+      "anydoc": "fail",
+      "kordoc": "fail",
+      "kordoc-rag": "fail"
+    },
+    "nested-list": {
+      "pptx2markdown": "pass",
+      "markitdown": "fail",
+      "anydoc": "pass",
+      "kordoc": "pass",
+      "kordoc-rag": "pass"
+    },
+    "hyperlink": {
+      "pptx2markdown": "pass",
+      "markitdown": "fail",
+      "anydoc": "pass",
+      "kordoc": "pass",
+      "kordoc-rag": "pass"
+    },
+    "bold": {
+      "pptx2markdown": "pass",
+      "markitdown": "fail",
+      "anydoc": "pass",
+      "kordoc": "fail",
+      "kordoc-rag": "fail"
+    },
+    "escaping": {
+      "pptx2markdown": "pass",
+      "markitdown": "fail",
+      "anydoc": "pass",
+      "kordoc": "pass",
+      "kordoc-rag": "pass"
+    },
+    "table": {
+      "pptx2markdown": "pass",
+      "markitdown": "fail",
+      "anydoc": "pass",
+      "kordoc": "pass",
+      "kordoc-rag": "pass"
+    },
+    "merged-cells": {
+      "pptx2markdown": "pass",
+      "markitdown": "fail",
+      "anydoc": "fail",
+      "kordoc": "fail",
+      "kordoc-rag": "pass"
+    },
+    "math": {
+      "pptx2markdown": "pass",
+      "markitdown": "fail",
+      "anydoc": "pass",
+      "kordoc": "fail",
+      "kordoc-rag": "fail"
+    },
+    "notes": {
+      "pptx2markdown": "pass",
+      "markitdown": "pass",
+      "anydoc": "pass",
+      "kordoc": "pass",
+      "kordoc-rag": "pass"
+    },
+    "hidden": {
+      "pptx2markdown": "pass",
+      "markitdown": "fail",
+      "anydoc": "fail",
+      "kordoc": "fail",
+      "kordoc-rag": "fail"
+    },
+    "image-alt": {
+      "pptx2markdown": "pass",
+      "markitdown": "pass",
+      "anydoc": "pass",
+      "kordoc": "fail",
+      "kordoc-rag": "fail"
+    },
+    "chart": {
+      "pptx2markdown": "pass",
+      "markitdown": "pass",
+      "anydoc": "pass",
+      "kordoc": "fail",
+      "kordoc-rag": "pass"
+    },
+    "group": {
+      "pptx2markdown": "pass",
+      "markitdown": "pass",
+      "anydoc": "pass",
+      "kordoc": "pass",
+      "kordoc-rag": "pass"
+    },
+    "empty": {
+      "pptx2markdown": "pass",
+      "markitdown": "pass",
+      "anydoc": "error",
+      "kordoc": "pass",
+      "kordoc-rag": "pass"
+    },
+    "two-content": {
+      "pptx2markdown": "pass",
+      "markitdown": "pass",
+      "anydoc": "pass",
+      "kordoc": "pass",
+      "kordoc-rag": "pass"
+    },
+    "stacked-cell": {
+      "pptx2markdown": "pass",
+      "markitdown": "fail",
+      "anydoc": "fail",
+      "kordoc": "fail",
+      "kordoc-rag": "fail"
+    },
+    "strict": {
+      "pptx2markdown": "pass",
+      "markitdown": "error",
+      "anydoc": "pass",
+      "kordoc": "pass",
+      "kordoc-rag": "pass"
+    }
+  },
+  "timings": {
+    "slides": 300,
+    "seconds": {
+      "pptx2markdown": 0.361,
+      "markitdown": 0.319,
+      "anydoc": 0.013,
+      "kordoc": 0.109,
+      "kordoc-rag": 0.099
+    }
+  },
+  "tolerant_results": {
+    "slide-boundaries": {
+      "pptx2markdown": "pass",
+      "markitdown": "pass",
+      "anydoc": "fail",
+      "kordoc": "fail",
+      "kordoc-rag": "fail"
+    },
+    "title": {
+      "pptx2markdown": "pass",
+      "markitdown": "pass",
+      "anydoc": "pass",
+      "kordoc": "pass",
+      "kordoc-rag": "pass"
+    },
+    "font-size-heading": {
+      "pptx2markdown": "pass",
+      "markitdown": "fail",
+      "anydoc": "fail",
+      "kordoc": "fail",
+      "kordoc-rag": "fail"
+    },
+    "two-columns": {
+      "pptx2markdown": "pass",
+      "markitdown": "fail",
+      "anydoc": "fail",
+      "kordoc": "fail",
+      "kordoc-rag": "fail"
+    },
+    "nested-list": {
+      "pptx2markdown": "pass",
+      "markitdown": "fail",
+      "anydoc": "pass",
+      "kordoc": "pass",
+      "kordoc-rag": "pass"
+    },
+    "hyperlink": {
+      "pptx2markdown": "pass",
+      "markitdown": "fail",
+      "anydoc": "pass",
+      "kordoc": "pass",
+      "kordoc-rag": "pass"
+    },
+    "bold": {
+      "pptx2markdown": "pass",
+      "markitdown": "fail",
+      "anydoc": "pass",
+      "kordoc": "fail",
+      "kordoc-rag": "fail"
+    },
+    "escaping": {
+      "pptx2markdown": "pass",
+      "markitdown": "fail",
+      "anydoc": "pass",
+      "kordoc": "pass",
+      "kordoc-rag": "pass"
+    },
+    "table": {
+      "pptx2markdown": "pass",
+      "markitdown": "fail",
+      "anydoc": "pass",
+      "kordoc": "pass",
+      "kordoc-rag": "pass"
+    },
+    "merged-cells": {
+      "pptx2markdown": "pass",
+      "markitdown": "fail",
+      "anydoc": "fail",
+      "kordoc": "pass",
+      "kordoc-rag": "pass"
+    },
+    "math": {
+      "pptx2markdown": "pass",
+      "markitdown": "fail",
+      "anydoc": "pass",
+      "kordoc": "fail",
+      "kordoc-rag": "fail"
+    },
+    "notes": {
+      "pptx2markdown": "pass",
+      "markitdown": "pass",
+      "anydoc": "pass",
+      "kordoc": "pass",
+      "kordoc-rag": "pass"
+    },
+    "hidden": {
+      "pptx2markdown": "pass",
+      "markitdown": "fail",
+      "anydoc": "fail",
+      "kordoc": "fail",
+      "kordoc-rag": "fail"
+    },
+    "image-alt": {
+      "pptx2markdown": "pass",
+      "markitdown": "pass",
+      "anydoc": "pass",
+      "kordoc": "fail",
+      "kordoc-rag": "fail"
+    },
+    "chart": {
+      "pptx2markdown": "pass",
+      "markitdown": "pass",
+      "anydoc": "pass",
+      "kordoc": "fail",
+      "kordoc-rag": "pass"
+    },
+    "group": {
+      "pptx2markdown": "pass",
+      "markitdown": "pass",
+      "anydoc": "pass",
+      "kordoc": "pass",
+      "kordoc-rag": "pass"
+    },
+    "empty": {
+      "pptx2markdown": "pass",
+      "markitdown": "pass",
+      "anydoc": "error",
+      "kordoc": "pass",
+      "kordoc-rag": "pass"
+    },
+    "two-content": {
+      "pptx2markdown": "pass",
+      "markitdown": "pass",
+      "anydoc": "pass",
+      "kordoc": "pass",
+      "kordoc-rag": "pass"
+    },
+    "stacked-cell": {
+      "pptx2markdown": "pass",
+      "markitdown": "fail",
+      "anydoc": "fail",
+      "kordoc": "fail",
+      "kordoc-rag": "fail"
+    },
+    "strict": {
+      "pptx2markdown": "pass",
+      "markitdown": "error",
+      "anydoc": "pass",
+      "kordoc": "pass",
+      "kordoc-rag": "pass"
+    }
+  },
+  "repeated_timings": {
+    "slides": 300,
+    "repeat": 5,
+    "seconds": {
+      "pptx2markdown": {
+        "runs": [
+          0.3443,
+          0.3757,
+          0.3629,
+          0.3364,
+          0.3398
+        ],
+        "median": 0.3443,
+        "min": 0.3364,
+        "max": 0.3757
+      },
+      "markitdown": {
+        "runs": [
+          0.3204,
+          0.3272,
+          0.3389,
+          0.3332,
+          0.3234
+        ],
+        "median": 0.3272,
+        "min": 0.3204,
+        "max": 0.3389
+      },
+      "anydoc": {
+        "runs": [
+          0.0128,
+          0.0124,
+          0.0119,
+          0.0123,
+          0.012
+        ],
+        "median": 0.0123,
+        "min": 0.0119,
+        "max": 0.0128
+      },
+      "kordoc": {
+        "runs": [
+          0.087,
+          0.0808,
+          0.0859,
+          0.0812,
+          0.078
+        ],
+        "median": 0.0812,
+        "min": 0.078,
+        "max": 0.087,
+        "parse_only_median": 0.0771
+      },
+      "kordoc-rag": {
+        "runs": [
+          0.0869,
+          0.0815,
+          0.0898,
+          0.0818,
+          0.0798
+        ],
+        "median": 0.0818,
+        "min": 0.0798,
+        "max": 0.0898,
+        "parse_only_median": 0.0767
+      }
+    }
+  },
+  "options": {
+    "pptx2markdown": "pptx2markdown.parse(path).render_markdown(asset_url=...): defaults",
+    "markitdown": "MarkItDown().convert(path).text_content: defaults",
+    "anydoc": "anydoc.to_markdown(path): defaults",
+    "kordoc": "kordoc parse(bytes, {}): defaults (benchmarks/kordoc/worker.mjs)",
+    "kordoc-rag": "kordoc parse(bytes, {'charts': True, 'tableFormat': 'gfm'}): kordoc's documented options for retrieval (chart values as tables, every table as GFM pipe rows)"
+  },
+  "environment": {
+    "os": "macOS-26.5.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu": "Apple M4",
+    "cpu_count": 10,
+    "memory_gb": 24.0,
+    "python": "3.12.13",
+    "python_executable": "/private/tmp/claude-501/s/045221793453/scratchpad/bench-venv/bin/python",
+    "node": "v24.13.1",
+    "pptx2markdown_commit": "7643042ecc569cd0f966f66ca48848231b77ed6d",
+    "packages": {
+      "pptx2markdown": "0.2.0",
+      "markitdown": "0.1.10",
+      "firecrawl-anydoc": "0.2.5",
+      "python-pptx": "1.0.2",
+      "lxml": "6.2.1"
+    },
+    "kordoc": {
+      "version": "4.25.52",
+      "install": "npm ci --omit=optional --omit=peer in benchmarks/kordoc (package.json pins kordoc; optional and peer dependencies omitted: OCR, image codecs, PDF rendering)",
+      "lockfile": "benchmarks/kordoc/package-lock.json"
+    }
+  }
+}

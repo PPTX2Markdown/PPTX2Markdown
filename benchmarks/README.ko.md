@@ -11,7 +11,7 @@ Markdown을 검사하는 함수와 짝지습니다. `run.py`는 설치된 모든
 
 ```bash
 python3.12 -m venv .bench && . .bench/bin/activate
-pip install -r benchmarks/requirements.txt
+pip install -r benchmarks/requirements.txt   # 저장소 루트에서 실행
 python benchmarks/run.py --large 300 --keep /tmp/bench   # 덱과 출력 보관
 ```
 
@@ -23,7 +23,31 @@ python benchmarks/reading_order.py --keep /tmp/reading-order --verbose
 ```
 
 케이스와 그 결과는 [읽기 순서 설계 문서](../docs/reading_order_design.ko.md)를
-참고하세요.
+참고하세요. `--out DIR`을 주면 `reading_order.json`과 `reading_order.md`도 씁니다.
+
+### kordoc
+
+[kordoc](https://github.com/chrisryugj/kordoc)은 Node.js 라이브러리라 따로
+설치합니다(Node.js 20 이상). `benchmarks/kordoc/package.json`이 버전을 고정합니다.
+
+```bash
+(cd benchmarks/kordoc && npm ci --omit=optional --omit=peer)
+```
+
+설치되어 있으면 두 스크립트가 `kordoc`(기본값)과 `kordoc-rag`(`charts`,
+`tableFormat: "gfm"`)를 함께 실행합니다. 상주 Node 워커(`kordoc/worker.mjs`)가
+`parse()`를 호출하므로 Node 시작 시간은 측정에 들어가지 않으며, kordoc의 전체
+결과는 `--keep` 디렉터리에 `CASE.kordoc.raw.json`으로 남습니다.
+
+`run.py`는 기존 점수 외에 다음을 함께 기록합니다(기존 판정과 점수는 바뀌지 않음).
+
+- `tolerant_results`: HTML 표를 같은 격자의 파이프 표로 펼친 뒤 같은 검사를 다시
+  적용한 보조 점수(`normalize.py`)
+- `repeated_timings`: `--repeat N`으로 같은 덱을 N번 더 잰 중앙값·최솟값·최댓값
+- `options`, `environment`: 각 변환기의 호출 방식과 실험 환경
+
+kordoc 비교 실험과 실패 원인 분석은
+[results/kordoc-comparison](results/kordoc-comparison/README.md)에 있습니다.
 
 ## 결과
 

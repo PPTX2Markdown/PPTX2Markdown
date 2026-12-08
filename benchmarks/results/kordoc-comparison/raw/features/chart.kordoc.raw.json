@@ -1,0 +1,21 @@
+{
+  "success": true,
+  "fileType": "pptx",
+  "markdown": "",
+  "blocks": [],
+  "metadata": {
+    "pageCount": 1,
+    "pageMode": "layout",
+    "description": "generated using python-pptx",
+    "createdAt": "2013-01-27T09:14:16Z",
+    "modifiedAt": "2013-01-27T09:15:58Z"
+  },
+  "warnings": [
+    {
+      "page": 1,
+      "code": "UNSUPPORTED_ELEMENT",
+      "message": "PPTX 차트의 글은 읽지 않습니다 (1쪽, charts 옵션으로 표·목록)"
+    }
+  ],
+  "pageCount": 1
+}

@@ -1,0 +1,61 @@
+{
+  "success": true,
+  "fileType": "pptx",
+  "markdown": "![image](image_001.png)\n\nCallout gateway\n\nCallout storage\n\nArchitecture diagram\n\nCallout workers\n\nFigure caption below",
+  "blocks": [
+    {
+      "type": "image",
+      "text": "image_001.png",
+      "pageNumber": 1
+    },
+    {
+      "type": "paragraph",
+      "text": "Callout gateway",
+      "pageNumber": 1
+    },
+    {
+      "type": "paragraph",
+      "text": "Callout storage",
+      "pageNumber": 1
+    },
+    {
+      "type": "paragraph",
+      "text": "Architecture diagram",
+      "pageNumber": 1
+    },
+    {
+      "type": "paragraph",
+      "text": "Callout workers",
+      "pageNumber": 1
+    },
+    {
+      "type": "paragraph",
+      "text": "Figure caption below",
+      "pageNumber": 1
+    }
+  ],
+  "metadata": {
+    "pageCount": 1,
+    "pageMode": "layout",
+    "description": "generated using python-pptx",
+    "createdAt": "2013-01-27T09:14:16Z",
+    "modifiedAt": "2013-01-27T09:15:58Z"
+  },
+  "images": [
+    {
+      "filename": "image_001.png",
+      "data": {
+        "bytes": 69
+      },
+      "mimeType": "image/png",
+      "source": "ppt/media/image1.png"
+    }
+  ],
+  "pageCount": 1,
+  "pages": [
+    {
+      "pageNumber": 1,
+      "markdown": "![image](image_001.png)\n\nCallout gateway\n\nCallout storage\n\nArchitecture diagram\n\nCallout workers\n\nFigure caption below"
+    }
+  ]
+}
