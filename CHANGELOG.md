@@ -4,6 +4,66 @@
 
 All notable changes to the `pptx2markdown` package on PyPI.
 
+## 0.3.0 — 2026-12-08
+
+Review items can be settled during a conversion, and fixes found by converting
+13 public Korean government decks.
+
+### Added
+
+- **Decide while converting**: `parse()`, `convert()` and `convert_many()` take
+  `answers=` and `decide=`. Answers are applied first; the rest is settled by
+  `"keep"` (default, never drops content), `"suggested"` (takes each
+  suggestion; drops pictures suggested as decorative) or a function
+  `decide(item, context)`. `review.decide()` is the single place this happens,
+  and MCP `answers_to_recipe` uses it too. In `convert_many`, `answers` is keyed
+  by deck file name, and a decide function needs `jobs=1`.
+- **Replayable bundles**: whatever was applied after parsing (`--recipe`,
+  answers, `--merged-cells`, `--headings strict`) is saved as
+  `bundle-recipe.json`, and `bundle-manifest.json` counts the decisions.
+  Passing the saved recipe to `--recipe` gives the same Markdown.
+- **CLI**: `--decide keep|suggested|ask`, `--answers`, `--ask-all`. `ask`
+  prompts in the terminal for high-impact items (all with `--ask-all`; Enter
+  takes the suggestion) and needs a TTY and `--jobs 1`.
+
+### Changed
+
+- **One image question per picture**: a picture the deck repeats is asked about
+  once, targeted as `asset[ID]` (a new recipe selector), so one answer covers
+  every occurrence. Pictures on three or more slides or under 2 KB are
+  suggested as `decorative` with low impact (reasons `repeated-on-slides`,
+  `tiny-image`). On the Korean decks image questions fell from 782 to 510,
+  most of them now distinct pictures.
+
+- **Fewer urgent reading-order questions**: a slide whose only other candidate
+  is the order shapes are stored in, or whose candidates only move pictures, is
+  still listed but with low impact. On the Korean decks 141 flagged slides
+  became 44 high and 97 low.
+
+### Fixed
+
+- **Rotated shapes and groups are placed where they are drawn**: bounding boxes
+  ignored `rot`, so a quarter-turned card or group sat somewhere else for
+  reading order (and in the JSON `bbox`). Boxes now cover the rotated outline.
+- **Cards drawn as a group of frames hold their content**: when frames are
+  grouped together but the text inside them is not in that group, the group no
+  longer hides the frames; each frame is read as a whole (a two-card ISP slide
+  read row by row across both cards now reads card by card).
+
+- **Number badges join their titles**: a section number drawn as its own box
+  ("1", "01", "1.", "Ⅱ") beside the title used to become the heading (`# 1`)
+  and leave the title as plain text; they are now one heading
+  (`# 1 Keep children safe`). A figure in large type with a unit ("4.3명",
+  "62.9조") is no longer a heading.
+- **Page numbers typed by hand are dropped**: a text box in the bottom band of
+  the slide holding that slide's number ("07", "- 7 -", "7 / 34"), and the text
+  around a slide-number field ("‹#›/67"), are treated as footers. Audit skips
+  them too.
+- **File paths are not image descriptions**: PowerPoint may store the file a
+  picture was inserted from (`C:\Users\<account>\Desktop\logo.png`) as its
+  description; such values, and bare file names, now fall back to the shape name
+  and the picture is offered for description instead of leaking the path.
+
 ## 0.2.0 — 2026-11-27
 
 A new engine replaces the 0.1 converter. It was developed next to it and checked

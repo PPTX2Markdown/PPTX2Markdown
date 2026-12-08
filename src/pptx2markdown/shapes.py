@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, replace
 
@@ -148,6 +149,28 @@ def is_unpositioned_literal_date(shape: Shape) -> bool:
         and element.find("./p:spPr/a:xfrm", NS) is None
         and any((node.text or "").strip() for node in element.findall(".//a:t", NS))
     )
+
+
+# The band at the bottom of the slide where page numbers sit. (Numbers near the top
+# are more often section badges beside a title.)
+_PAGE_NUMBER_BAND = 0.12
+
+
+def is_typed_page_number(
+    text: str, bbox: tuple[int, int, int, int] | None, page: int,
+    slide_size: tuple[int, int] | None,
+) -> bool:  # fmt: skip
+    """A text box holding this slide's number ("07", "- 7 -", "7 / 34") typed by hand
+    in the bottom band of the slide, where a footer would be."""
+
+    if bbox is None or slide_size is None:
+        return False
+    numbers = re.findall(r"\d+", text)
+    if not numbers or int(numbers[0]) != page or len(numbers) > 2:
+        return False
+    if not re.fullmatch(r"[\s/|\-–—.·()\[\]\d]*|(?:page|p\.)\s*\d+.*", text.strip(), re.I):
+        return False
+    return bbox[1] >= (1 - _PAGE_NUMBER_BAND) * slide_size[1]
 
 
 def is_footer(shape: Shape) -> bool:

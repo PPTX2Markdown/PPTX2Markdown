@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 from .model import ImageBlock
 from .recipe import Recipe, Rule
 from .render import render_slide_markdown
-from .review import review
+from .review import image_targets, review
 
 if TYPE_CHECKING:
     from .presentation import ParsedPresentation
@@ -55,7 +55,8 @@ def describe_images_with(
 ) -> Recipe:
     """A recipe with the describer's answer for each picture that needs one.
 
-    ``block_ids`` defaults to the images ``review`` flags as undescribed. Pictures
+    ``block_ids`` defaults to the images ``review`` flags as undescribed; a picture
+    the deck repeats is described once, with a rule for all its occurrences. Pictures
     whose media type is not in ``media_types`` (all, by default), larger than
     ``max_bytes`` or without a payload are skipped; so are those the describer
     returns None for. Decorative pictures become ``exclude`` rules, the rest
@@ -63,16 +64,21 @@ def describe_images_with(
     """
 
     document = presentation.document
-    wanted = (
-        set(block_ids)
+    targets = (
+        {block_id: block_id for block_id in block_ids}
         if block_ids is not None
-        else {item.target for item in review(document) if item.topic == "image-description"}
+        else image_targets(review(document))
     )
     rules: list[Rule] = []
+    done: set[str] = set()
     for slide in document.slides:
         for block in slide.blocks:
-            if not isinstance(block, ImageBlock) or block.id not in wanted:
+            if not isinstance(block, ImageBlock) or block.id not in targets:
                 continue
+            target = targets[block.id]
+            if target in done:
+                continue
+            done.add(target)
             descriptor = presentation.assets.descriptor(block.asset_id)
             if (
                 not descriptor.payload_available
@@ -93,11 +99,11 @@ def describe_images_with(
             if result is None:
                 continue
             if result.decorative:
-                rules.append(Rule(target=block.id, exclude=True, reason="decorative image"))
+                rules.append(Rule(target=target, exclude=True, reason="decorative image"))
             elif result.description and result.description.strip():
                 rules.append(
                     Rule(
-                        target=block.id,
+                        target=target,
                         description=result.description.strip(),
                         reason="described from the image",
                     )

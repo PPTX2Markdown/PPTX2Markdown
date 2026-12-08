@@ -57,8 +57,11 @@ from .recipe import (
 )
 from .review import (
     REVIEW_SCHEMA_VERSION,
+    DecisionContext,
+    Decisions,
     Option,
     ReviewItem,
+    decide,
     recipe_from_answers,
     review,
     review_data,
@@ -84,6 +87,8 @@ __all__ = [
     "Chunk",
     "ConversionFailure",
     "ConversionWarning",
+    "DecisionContext",
+    "Decisions",
     "HeadingBlock",
     "ImageBlock",
     "ImageDescription",
@@ -122,6 +127,7 @@ __all__ = [
     "audit",
     "convert",
     "convert_many",
+    "decide",
     "describe_images_with",
     "explain_recipe",
     "merge_recipes",

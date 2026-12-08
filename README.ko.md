@@ -92,6 +92,10 @@ pptx2markdown deck.pptx --output-format chunks
 # 변환기가 확신하지 못한 곳, 보존하지 못한 텍스트
 pptx2markdown deck.pptx --review
 pptx2markdown deck.pptx --audit
+
+# 변환하면서 그 판단을 정하기: 터미널에서 묻거나 추천을 모두 적용
+pptx2markdown deck.pptx --decide ask
+pptx2markdown deck.pptx --decide suggested
 ```
 
 ## 요구 사항
@@ -203,6 +207,7 @@ with pptx2markdown.parse("deck.pptx", recipe=recipe) as presentation:
 | `table[0]`, `table[-1]` | 슬라이드마다 해당 종류의 첫 번째·마지막 블록 |
 | `slide[3]/table[0]` | 3번 슬라이드의 첫 번째 표 |
 | `section[Appendix]`, `section[Appendix]/image` | PowerPoint 구역(section)의 슬라이드(또는 블록) |
+| `asset[asset-…]` | 그 그림을 보여 주는 모든 이미지 블록(슬라이드 무관) |
 
 설정: `merged_cells`, `include_notes`, `include_hidden`, 그리고 `headings`
 (`placeholder`는 제목 placeholder에서 나온 제목만 남기며, legacy의
@@ -243,6 +248,38 @@ with pptx2markdown.parse("deck.pptx") as presentation:
 
 `pptx2markdown deck.pptx --review`는 번들을 쓰지 않고 같은 내용을 JSON으로
 출력합니다.
+
+### 변환하면서 판단 정하기
+
+`--decide`는 번들을 쓸 때 검토 항목을 누가 정할지 고릅니다.
+
+- `keep`(기본값): 변환기의 결정을 그대로 두며, 아무것도 빠지지 않습니다.
+- `suggested`: 묻지 않고 모든 항목에 추천 옵션을 적용합니다. 내용이 바뀔 수
+  있어서 직접 켜야 합니다. `decorative`로 추천된 그림(설명이 없고 아주 작거나
+  세 장 이상의 슬라이드에 반복되는 그림)은 Markdown에서 빠집니다.
+- `ask`: 터미널에서 묻습니다. `--ask-all`이 없으면 영향이 큰(high) 항목만
+  묻습니다. Enter는 추천을 따르고, 번호나 옵션 id로 고르며, 그림에는 그 밖의
+  글을 입력하면 설명이 됩니다. 터미널과 `--jobs 1`이 필요하며, 조건이 맞지
+  않으면 추측하지 않고 오류로 멈춥니다.
+
+`--answers answers.json`은 답을 미리 줍니다. 덱 하나는 `{항목 id: 옵션 id}`,
+여러 개는 `{"deck.pptx": {항목 id: 옵션 id}}` 형식이며, 빠진 항목은 `--decide`를
+따릅니다. 파싱 뒤에 적용된 모든 것(`--recipe`, 답, `--headings strict`,
+`--merged-cells`)은 번들에 `bundle-recipe.json`으로 저장되고
+`bundle-manifest.json`에 판단 수가 기록되므로, `--recipe`로 같은 변환을
+반복하거나 손으로 고칠 수 있습니다.
+
+```bash
+pptx2markdown deck.pptx --decide suggested
+pptx2markdown deck.pptx --decide ask
+pptx2markdown decks/*.pptx --answers answers.json --decide keep
+pptx2markdown deck.pptx --recipe output/deck/bundle-recipe.json
+```
+
+Python에서는 `parse`, `convert`, `convert_many`가 같은 `answers=`와 `decide=`를
+받습니다(`"keep"`, `"suggested"`, 또는 옵션 id·자유 텍스트·유지하려면 `None`을
+돌려주는 함수 `decide(item, context)`). 적용된 내용은 `presentation.recipe`에
+있습니다. MCP 도구 `answers_to_recipe`도 같은 방식으로 정합니다.
 
 ### 이미지 설명(모델 무관)
 
@@ -335,6 +372,9 @@ pptx2markdown deck.pptx --merged-cells blank
 pptx2markdown deck.pptx --recipe recipe.json
 pptx2markdown --recipe-schema
 pptx2markdown deck.pptx --review
+pptx2markdown deck.pptx --decide suggested   # 장식 그림이 빠질 수 있음
+pptx2markdown deck.pptx --decide ask
+pptx2markdown deck.pptx --answers answers.json
 pptx2markdown deck.pptx --audit
 pptx2markdown old-deck.ppt --ppt-converter libreoffice --vector-images png
 ```
@@ -350,6 +390,7 @@ output/
     ├── deck.md
     ├── media/
     ├── attachments/
+    ├── bundle-recipe.json     # 파싱 뒤에 적용된 것이 있을 때만
     └── bundle-manifest.json
 ```
 

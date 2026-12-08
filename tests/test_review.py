@@ -8,7 +8,9 @@ from pptx2markdown.model import (
     ImageBlock,
     ListBlock,
     ListItem,
+    OrderAlternative,
     PresentationDocument,
+    ReadingOrderReview,
     SlideDocument,
     SourceDocument,
     TableBlock,
@@ -54,7 +56,7 @@ def _document() -> PresentationDocument:
                 kind="image",
                 original_name="a.png",
                 media_type="image/png",
-                size=1,
+                size=50_000,
                 sha256="1" * 64,
                 source_part="ppt/media/a.png",
             ),
@@ -77,6 +79,117 @@ def _document() -> PresentationDocument:
             ),
         ),
     )
+
+
+def _repeated_picture_document(size: int) -> PresentationDocument:
+    return PresentationDocument(
+        source=SourceDocument(name="deck.pptx", sha256="0" * 64),
+        assets=(
+            AssetDescriptor(
+                id=ASSET,
+                kind="image",
+                original_name="a.png",
+                media_type="image/png",
+                size=size,
+                sha256="1" * 64,
+                source_part="ppt/media/a.png",
+            ),
+        ),
+        slides=tuple(
+            SlideDocument(
+                page=page,
+                blocks=(
+                    TextBlock(id=f"s{page}.b1", text=f"Slide {page}"),
+                    ImageBlock(id=f"s{page}.b2", asset_id=ASSET, alt_text="그림 162"),
+                    ImageBlock(id=f"s{page}.b3", asset_id=ASSET, alt_text="그림 165"),
+                ),
+            )
+            for page in (1, 2, 3)
+        ),
+    )
+
+
+def _order_slide(*alternatives: tuple[str, tuple[str, ...]]) -> PresentationDocument:
+    return PresentationDocument(
+        source=SourceDocument(name="deck.pptx", sha256="0" * 64),
+        assets=(
+            AssetDescriptor(
+                id=ASSET,
+                kind="image",
+                original_name="a.png",
+                media_type="image/png",
+                size=50_000,
+                sha256="1" * 64,
+                source_part="ppt/media/a.png",
+            ),
+        ),  # fmt: skip
+        slides=(
+            SlideDocument(
+                page=1,
+                blocks=(
+                    TextBlock(id="s1.b1", text="Left"),
+                    ImageBlock(id="s1.b2", asset_id=ASSET, alt_text="Logo"),
+                    TextBlock(id="s1.b3", text="Right"),
+                ),
+                reading_order=ReadingOrderReview(
+                    reasons=("no-cut",),
+                    alternatives=tuple(
+                        OrderAlternative(label=label, block_ids=ids) for label, ids in alternatives
+                    ),
+                ),
+            ),
+        ),
+    )
+
+
+class ReadingOrderImpactTests(unittest.TestCase):
+    def _impact(self, *alternatives: tuple[str, tuple[str, ...]]) -> str:
+        (item,) = [i for i in review(_order_slide(*alternatives)) if i.topic == "reading-order"]
+        return item.impact
+
+    def test_a_different_text_order_is_high_impact(self) -> None:
+        self.assertEqual(self._impact(("rows first", ("s1.b3", "s1.b2", "s1.b1"))), "high")
+
+    def test_only_the_stored_order_or_moved_pictures_is_low_impact(self) -> None:
+        stored = ("as stored in the file", ("s1.b3", "s1.b1", "s1.b2"))
+        pictures_only = ("rows first", ("s1.b2", "s1.b1", "s1.b3"))
+        self.assertEqual(self._impact(stored), "low")
+        self.assertEqual(self._impact(pictures_only, stored), "low")
+
+
+class RepeatedPictureTests(unittest.TestCase):
+    def test_a_repeated_picture_is_asked_once_and_suggested_decorative(self) -> None:
+        items = [item for item in review(_repeated_picture_document(1373))]
+        self.assertEqual(len(items), 1)
+        item = items[0]
+        self.assertEqual(item.id, f"image-description@asset[{ASSET}]")
+        self.assertEqual(
+            item.reasons, ("default-picture-name", "repeated-on-slides", "tiny-image")
+        )
+        self.assertEqual((item.page, item.impact, item.suggested), (1, "low", "decorative"))
+        self.assertEqual(item.evidence["pages"], [1, 2, 3])
+        self.assertEqual(len(item.evidence["blocks"]), 6)
+
+    def test_the_answer_applies_to_every_occurrence(self) -> None:
+        document = _repeated_picture_document(50_000)
+        items = review(document)
+        self.assertEqual(items[0].reasons, ("default-picture-name", "repeated-on-slides"))
+        described = apply_recipe(
+            document, recipe_from_answers(items, {items[0].id: "Binder ring"})
+        )
+        images = [b for s in described.slides for b in s.blocks if isinstance(b, ImageBlock)]
+        self.assertEqual({image.description for image in images}, {"Binder ring"})
+        dropped = apply_recipe(document, recipe_from_answers(items, {}, unanswered="suggested"))
+        self.assertFalse(
+            [b for s in dropped.slides for b in s.blocks if isinstance(b, ImageBlock)]
+        )
+
+    def test_a_picture_shown_twice_on_one_slide_is_still_one_question(self) -> None:
+        document = _repeated_picture_document(50_000)
+        document = document.model_copy(update={"slides": document.slides[:1]})
+        (item,) = review(document)
+        self.assertEqual(item.target, f"asset[{ASSET}]")
+        self.assertEqual((item.impact, item.suggested), ("high", "keep"))
 
 
 class ReviewTests(unittest.TestCase):

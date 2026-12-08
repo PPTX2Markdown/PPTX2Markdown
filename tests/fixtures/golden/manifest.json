@@ -64,8 +64,8 @@
       "repository_path": "packages/markitdown-ocr/tests/ocr_test_data/pptx_complex_layout.pptx",
       "source_url": "https://raw.githubusercontent.com/microsoft/markitdown/e144e0a2be95b34df17433bac904e635f2c5e551/packages/markitdown-ocr/tests/ocr_test_data/pptx_complex_layout.pptx",
       "sha256": "2a60e9203bb6a7692d987e1e128525f79a7de5dd85b43cc1d976cef8367cd458",
-      "json_sha256": "627ee05c7bbd444bf9b55c6cc80aaa552950f231af79fc64dc51300f2ea51892",
-      "markdown_sha256": "2e85f0cce25cc04e536061230405e6bafc477d2dfa664df131da764940d18405",
+      "json_sha256": "3991510f6736fffee8d101d6ed7851642b7439ea4eee70e5f9331ac61860750e",
+      "markdown_sha256": "91338681de859ad758e8916a43a022e97fb207bd11d38f71233e093300f0a5d0",
       "coverage": [
         "complex layout",
         "text-image ordering",
@@ -211,8 +211,8 @@
       "repository_path": "features/steps/test_files/ph-populated-placeholders.pptx",
       "source_url": "https://raw.githubusercontent.com/scanny/python-pptx/278b47b1dedd5b46ee84c286e77cdfb0bf4594be/features/steps/test_files/ph-populated-placeholders.pptx",
       "sha256": "b08599276b4d708757951f2d45ac74cb4e81e94463d575e4d857690d0d231a60",
-      "json_sha256": "8a73dd637c9b90c403ba1f582e2555386fc2c10144e2b88b0c14a3c105e49093",
-      "markdown_sha256": "7bb5ceac78cf949b02d5a62a46409af4e01ec4b0cc6d5c4c980d9f8fc0b1a5c0",
+      "json_sha256": "2404ea01b2d6d91691f1d1a47f7008882b005dbfe604b90671ff8371cf80a280",
+      "markdown_sha256": "480ccea5c04c6603c663c2cbbe14317659cf364493f40ac9adbbd9f480fb7b8e",
       "coverage": [
         "placeholder object types",
         "table",
@@ -335,7 +335,7 @@
       "repository_path": "tests/fixtures/golden/synthetic_text_objects.pptx",
       "source_url": null,
       "sha256": "1a50a0e87af9fcfddd4c1c092b9ffd3fcf5751130f16b1976ef327724a69006b",
-      "json_sha256": "6b84b59543e7fb79e8ec1a0539209140c0705134f2f3da5c6949ddc5444872ce",
+      "json_sha256": "85367ca659621a7996beb1aca455d6e4972355ca7386a8ebc75ce45bb2056d33",
       "markdown_sha256": "5acce032d6049db63fbc472c6cd2c86b30003fac6635bb9e72ae16ae54db3683",
       "coverage": [
         "rich text",

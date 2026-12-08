@@ -15,7 +15,7 @@ own text comes first. See docs/reading_order_design.md.
 from __future__ import annotations
 
 import statistics
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Generic, Iterable, Literal, TypeVar
 
 T = TypeVar("T")
@@ -370,6 +370,51 @@ def _order_units(units: list[_Unit[T]], policy: _Policy) -> list[_Unit[T]]:
     return [node.payload for node in _xycut(nodes, policy)]
 
 
+def _open_groups(placed: list[LayoutNode[T]]) -> list[LayoutNode[T]]:
+    """Nodes with every group dropped that is no unit of its own.
+
+    A group is read as one unit, but some groups only bundle shapes the author
+    drew together (two card frames, the rings of a binder) while the content
+    of those cards sits outside the group. A group whose box encloses a readable
+    shape that is not in it is such a bundle; its members are laid out with the
+    shapes around them, so frames among them can hold what they enclose.
+    """
+
+    while True:
+        boxes: dict[int, tuple[int, int, int, int]] = {}
+        # Each group with the groups around it: content in an enclosing group was
+        # bundled with it on purpose, so only content outside all of them counts.
+        chains: dict[int, set[int]] = {}
+        for node in placed:
+            assert node.bbox is not None
+            for depth, group in enumerate(node.groups):
+                box = boxes.get(group, node.bbox)
+                boxes[group] = (
+                    min(box[0], node.bbox[0]), min(box[1], node.bbox[1]),
+                    max(box[2], node.bbox[2]), max(box[3], node.bbox[3]),
+                )  # fmt: skip
+                chains[group] = set(node.groups[: depth + 1])
+        bundles = {
+            group
+            for group, box in boxes.items()
+            if any(
+                node.structure
+                and not chains[group].intersection(node.groups)
+                and node.bbox is not None
+                and _encloses(box, node.bbox)
+                for node in placed
+            )
+        }
+        if not bundles:
+            return placed
+        placed = [
+            replace(node, groups=tuple(g for g in node.groups if g not in bundles))
+            if bundles.intersection(node.groups)
+            else node
+            for node in placed
+        ]
+
+
 def geometry_reading_order(
     nodes: Iterable[LayoutNode[T]],
     *,
@@ -401,6 +446,7 @@ def geometry_reading_order(
         for node in materialized
         if not node.structure and not (node.container and node.bbox is not None)
     ]
+    placed = _open_groups(placed)
     ordered = [
         node
         for unit in _order_units(_units(placed, background), policy)

@@ -308,3 +308,56 @@ class ExpectedReadingOrderTests(unittest.TestCase):
 
     def test_tolerance_cases(self) -> None:
         self._check("xycut_tolerance_cases", "expected_order")
+
+
+class BundledGroupTests(unittest.TestCase):
+    def test_frames_bundled_in_a_group_still_hold_their_content(self) -> None:
+        # Two card frames grouped together; each card's text sits outside the group
+        # (as in decks where the cards were drawn first and filled in later).
+        nodes = [
+            _box("left card", 0.5, 1, 4, 5, structure=False, container=True, groups=(1,)),
+            _box("right card", 5.5, 1, 4, 5, structure=False, container=True, groups=(1,)),
+            _box("left top", 0.7, 1.2, 3.6, 1),
+            _box("right top", 5.7, 1.2, 3.6, 1),
+            _box("left bottom", 0.7, 4, 3.6, 1),
+            _box("right bottom", 5.7, 4, 3.6, 1),
+        ]
+        order = [
+            name for name in geometry_reading_order(nodes, prefer="rows") if "card" not in name
+        ]
+        self.assertEqual(order, ["left top", "left bottom", "right top", "right bottom"])
+
+    def test_a_group_keeps_frames_around_its_own_text(self) -> None:
+        nodes = [
+            _box("header strip", 0.5, 1, 9, 0.6, structure=False, container=True, groups=(1, 2)),
+            _box("A", 0.7, 1.1, 2.5, 0.4, groups=(1,)),
+            _box("B", 3.7, 1.1, 2.5, 0.4, groups=(1,)),
+            _box("A items", 0.7, 2, 2.5, 2, groups=(1,)),
+            _box("B items", 3.7, 2, 2.5, 2, groups=(1,)),
+        ]
+        order = [name for name in geometry_reading_order(nodes) if name != "header strip"]
+        self.assertEqual(order, ["A", "A items", "B", "B items"])
+
+
+class RotationTests(unittest.TestCase):
+    def test_a_quarter_turn_swaps_width_and_height_about_the_centre(self) -> None:
+        import xml.etree.ElementTree as ET
+
+        from pptx2markdown.geometry import group_transform, xfrm_bbox
+
+        ns = (
+            'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" '
+            'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"'
+        )
+        shape = ET.fromstring(
+            f'<p:sp {ns}><p:spPr><a:xfrm rot="5400000"><a:off x="0" y="100"/>'
+            '<a:ext cx="400" cy="200"/></a:xfrm></p:spPr></p:sp>'
+        )
+        self.assertEqual(xfrm_bbox(shape), (100, 0, 300, 400))
+        group = ET.fromstring(
+            f'<p:grpSp {ns}><p:grpSpPr><a:xfrm rot="5400000"><a:off x="0" y="0"/>'
+            '<a:ext cx="400" cy="200"/><a:chOff x="0" y="0"/><a:chExt cx="400" cy="200"/>'
+            "</a:xfrm></p:grpSpPr></p:grpSp>"
+        )
+        # The child's top-left corner box ends up at the top right once turned.
+        self.assertEqual(group_transform(group).apply((0, 0, 100, 100)), (200, -100, 300, 0))

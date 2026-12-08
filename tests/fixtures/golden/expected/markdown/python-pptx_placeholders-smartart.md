@@ -1,10 +1,10 @@
 [Page_1]
 
-![monty-truth.png](media/image1.png)
+![Picture Placeholder 2](media/image1.png)
 
 [Page_2]
 
-![python-powered.png](media/image2.png)
+![ClipArt Placeholder 2](media/image2.png)
 
 [Page_3]
 

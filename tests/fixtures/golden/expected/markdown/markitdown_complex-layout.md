@@ -4,4 +4,4 @@
 
 Our products lead the market
 
-![temp_pptx5.png](media/image1.png)
+![Picture 4](media/image1.png)
