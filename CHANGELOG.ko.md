@@ -4,6 +4,32 @@
 
 PyPI `pptx2markdown` 패키지의 주요 변경 사항입니다.
 
+## 미배포
+
+변환기가 조용히 내리던 결정을 Review로 묻거나 되돌릴 수 있게 했습니다.
+
+### 추가
+
+- **보관된 블록(set_aside)**: 손으로 친 쪽번호, 번호 배지에 붙인 제목, 같은
+  슬라이드에서 반복된 제목, 표 셀에 넣은 그림을 버리지 않고 슬라이드의
+  `set_aside`(JSON 출력)에 사유와 함께 보관합니다. `audit`가 나열하고, 그 id에
+  `exclude: false` 규칙을 주면 되돌립니다. 표에 `cell_images: false`를 주면 셀에
+  넣은 그림을 모두 되돌립니다.
+- **Review 주제**: `table-images`(표 위 그림을 셀에 넣음), `template-text`(레이아웃·
+  마스터 텍스트, 3장 이상 반복되면 `drop` 제안), `duplicate-heading`.
+  `template[KEY]` 선택자로 그런 텍스트를 모든 슬라이드에서 고릅니다.
+
+### 변경
+
+- **모든 표에 헤더 행 수를 묻습니다**. 변환기는 여전히 1행으로 두지만, 2행
+  이상인 모든 표에 `table-header-rows`를 `no-header`, `two-rows`, `three-rows`
+  선택지와 함께 묻고, 근거는 제안값만 정합니다(`default-one-row`는 `keep`).
+  다음 행까지 세로 병합된 헤더 셀은 2행을 제안합니다.
+- 한 슬라이드에 같은 레벨의 번호 제목이 2개 이상이면 묻습니다(`heading`,
+  사유 `parallel-numbered-lines`). 목록 항목일 수 있기 때문입니다.
+- 기본값 `decide="keep"`에서 Markdown 출력은 바뀌지 않습니다.
+  `decide="suggested"`에서는 3장 이상 반복되는 레이아웃·마스터 텍스트도 빠집니다.
+
 ## 0.3.0 — 2026-12-08
 
 변환 중에 review 항목을 결정할 수 있게 했고, 공개된 한국 공공기관 덱 13개를

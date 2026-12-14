@@ -170,7 +170,8 @@
       "notes": null,
       "page": 1,
       "reading_order": null,
-      "section": null
+      "section": null,
+      "set_aside": []
     },
     {
       "blocks": [
@@ -388,7 +389,8 @@
       "notes": null,
       "page": 2,
       "reading_order": null,
-      "section": null
+      "section": null,
+      "set_aside": []
     },
     {
       "blocks": [
@@ -580,7 +582,8 @@
       "notes": null,
       "page": 3,
       "reading_order": null,
-      "section": null
+      "section": null,
+      "set_aside": []
     },
     {
       "blocks": [
@@ -770,7 +773,8 @@
       "notes": null,
       "page": 4,
       "reading_order": null,
-      "section": null
+      "section": null,
+      "set_aside": []
     }
   ],
   "source": {

@@ -64,7 +64,7 @@
       "repository_path": "packages/markitdown-ocr/tests/ocr_test_data/pptx_complex_layout.pptx",
       "source_url": "https://raw.githubusercontent.com/microsoft/markitdown/e144e0a2be95b34df17433bac904e635f2c5e551/packages/markitdown-ocr/tests/ocr_test_data/pptx_complex_layout.pptx",
       "sha256": "2a60e9203bb6a7692d987e1e128525f79a7de5dd85b43cc1d976cef8367cd458",
-      "json_sha256": "3991510f6736fffee8d101d6ed7851642b7439ea4eee70e5f9331ac61860750e",
+      "json_sha256": "80bff1999ee72e68ecd5d53c472805125f13cf75379a43f792445d2b9f405332",
       "markdown_sha256": "91338681de859ad758e8916a43a022e97fb207bd11d38f71233e093300f0a5d0",
       "coverage": [
         "complex layout",
@@ -81,7 +81,7 @@
       "repository_path": "test/DocumentFormat.OpenXml.Tests.Assets/assets/TestFiles/3dtestdash.pptx",
       "source_url": "https://raw.githubusercontent.com/dotnet/Open-XML-SDK/00967dc871f06776ae969762c6703d062308a6c9/test/DocumentFormat.OpenXml.Tests.Assets/assets/TestFiles/3dtestdash.pptx",
       "sha256": "d02922ba45387aab0742a9fb3e3eee2523fe9cbd0fffc2043ad78fb4727a5d67",
-      "json_sha256": "556f4df2b881243150c26757ce59d0ee2046f998c44bafb47cd99d2ffa2913a4",
+      "json_sha256": "97cd3c91a3339234a486aaa4e8afe2fa817574727cce0217a8e1a551300f3a39",
       "markdown_sha256": "b87fc65d93780c144b339d0a429879bdc5c91a45651d0f2bd300a5d8fda61595",
       "coverage": [
         "3D model",
@@ -112,7 +112,7 @@
       "repository_path": "__tests__/pptx-templates/SlideWithMedia.pptx",
       "source_url": "https://raw.githubusercontent.com/singerla/pptx-automizer/6466d43abc6a9410b10b801d3aa1b510cc128446/__tests__/pptx-templates/SlideWithMedia.pptx",
       "sha256": "4d8b0c309cf8fba6ba06f1a63fa703f8800704fa3fca4d4e23d5e6b9941dbd29",
-      "json_sha256": "6d55670c388324fe3d6c624a6ee5ec0ef61f4f2cc9b36da6662dbf66aa831a52",
+      "json_sha256": "f9d3ad6e3cbfe9b9f667c6604b1f9049c618e55a70f09b7478dcc2b0258e9844",
       "markdown_sha256": "01a4075db9a79fd67674552ab23034adea1ad930a1d08168157923ea99824110",
       "coverage": [
         "audio",
@@ -133,7 +133,7 @@
       "repository_path": "__tests__/pptx-templates/GS_Tables_Merged.pptx",
       "source_url": "https://raw.githubusercontent.com/singerla/pptx-automizer/6466d43abc6a9410b10b801d3aa1b510cc128446/__tests__/pptx-templates/GS_Tables_Merged.pptx",
       "sha256": "542eb85493348fa3a49e473434b765d7b7f807ed49fd90fa2a2f0ac56b051faa",
-      "json_sha256": "fdd5260467e7a16e3ae88533717ca76c6c78e8a418e74c178da2098f7357a12e",
+      "json_sha256": "10878a885555463f3eb504ce43d19ac708185e1d8b3f23bb2315033405398d72",
       "markdown_sha256": "452acfee6fd5d1fe70a3d92a1fdb644cba8d02c4180a9b61a8ea4b0632bc5c08",
       "coverage": [
         "horizontal merges",
@@ -148,7 +148,7 @@
       "repository_path": "__tests__/pptx-templates/SlideWithDiagrams.pptx",
       "source_url": "https://raw.githubusercontent.com/singerla/pptx-automizer/6466d43abc6a9410b10b801d3aa1b510cc128446/__tests__/pptx-templates/SlideWithDiagrams.pptx",
       "sha256": "ae4e1ad2c5b92b2bd55fcddcf219a8020e71b6486d24424a30bad658a35e5614",
-      "json_sha256": "9e4e87cf349521dc6ebb31d25f68bfb934c5150038bcf8e4cbb3e2b817278da3",
+      "json_sha256": "6720fc22c8979f4d661a1c14c94dff9ccf074abcc1c9a06b48db7fe00f7095cd",
       "markdown_sha256": "492a94aae329af00117e9acbd84e213017306ad1105a570ba7e36fc10d223c6c",
       "coverage": [
         "SmartArt node order",
@@ -162,7 +162,7 @@
       "repository_path": "__tests__/pptx-templates/SVGImages.pptx",
       "source_url": "https://raw.githubusercontent.com/singerla/pptx-automizer/6466d43abc6a9410b10b801d3aa1b510cc128446/__tests__/pptx-templates/SVGImages.pptx",
       "sha256": "bd75d46992a2939e7b2bd9ef26249038dd07ff530eb1df7e0fbad50700894932",
-      "json_sha256": "bf9427347a45e21e7ec272f47a1acd6c4bcb4073890b3731a330ba8a6c9cab5d",
+      "json_sha256": "1d518a3169a58e29e97ef795357f1a274f18a66c6acfb9306d41a059bfdd3834",
       "markdown_sha256": "c5deaaa0f76c1277832d40145698966bf1f5a32c22f007990447f36248ec33d9",
       "coverage": [
         "SVG fallback images",
@@ -180,7 +180,7 @@
       "repository_path": "__tests__/pptx-templates/TextReplaceBullets.pptx",
       "source_url": "https://raw.githubusercontent.com/singerla/pptx-automizer/6466d43abc6a9410b10b801d3aa1b510cc128446/__tests__/pptx-templates/TextReplaceBullets.pptx",
       "sha256": "27c8e646619ea967dcb228ba957a448d22aafbfb8bd7f2109c5a2e8233c70b32",
-      "json_sha256": "b13e0f6c6fcefb412ab872ba6f8b4ccc15be764bc542c46c1170eb8e962172f2",
+      "json_sha256": "c0bcfcd0a430d8910a91b4d661c92efad1fbb5e5e1db7efd718ecdee73a77c54",
       "markdown_sha256": "a2aaa55f14f08607012166372e8f97191a67b8a64632c5410396102d93573d15",
       "coverage": [
         "plain paragraphs",
@@ -195,7 +195,7 @@
       "repository_path": "features/steps/test_files/shp-access-ole-object.pptx",
       "source_url": "https://raw.githubusercontent.com/scanny/python-pptx/278b47b1dedd5b46ee84c286e77cdfb0bf4594be/features/steps/test_files/shp-access-ole-object.pptx",
       "sha256": "a448dc27c4d1212ad23f680c040f8a918ef7cbb6c41c9ad57f33d1d59a8f9bb4",
-      "json_sha256": "8c8314637e124bbc237667cbb5ba6d194f53ef4f793b16935c2448c5131c2334",
+      "json_sha256": "116198e1a0e6bb71907cc1d6724bf2aa97033adbd691e733bf25008b91eac00f",
       "markdown_sha256": "ad7378560618eb64b11f633af5ccfc78d5cd4e12873afa76ef03b72f8d5b6434",
       "coverage": [
         "OLE package",
@@ -211,7 +211,7 @@
       "repository_path": "features/steps/test_files/ph-populated-placeholders.pptx",
       "source_url": "https://raw.githubusercontent.com/scanny/python-pptx/278b47b1dedd5b46ee84c286e77cdfb0bf4594be/features/steps/test_files/ph-populated-placeholders.pptx",
       "sha256": "b08599276b4d708757951f2d45ac74cb4e81e94463d575e4d857690d0d231a60",
-      "json_sha256": "2404ea01b2d6d91691f1d1a47f7008882b005dbfe604b90671ff8371cf80a280",
+      "json_sha256": "6eec6f6117f86ef55c670513fd44eccb13c6170e9d520c9ef4ed45ccd5d61fc9",
       "markdown_sha256": "480ccea5c04c6603c663c2cbbe14317659cf364493f40ac9adbbd9f480fb7b8e",
       "coverage": [
         "placeholder object types",
@@ -230,7 +230,7 @@
       "repository_path": "features/steps/test_files/txt-text.pptx",
       "source_url": "https://raw.githubusercontent.com/scanny/python-pptx/278b47b1dedd5b46ee84c286e77cdfb0bf4594be/features/steps/test_files/txt-text.pptx",
       "sha256": "cef8bba88769e3799cab29299860bffdf598bab178d3efb8666ac83686614c68",
-      "json_sha256": "6f3f23591df7b716f0a0194e38acf3a8ace46cea5caaf5d5db30dbe81e9cb0a0",
+      "json_sha256": "c7907d48bcd0c5f844e2a6053a4051441ae77d38fbeb3f82fae9bb06291f1b0f",
       "markdown_sha256": "ee2f42b5f583f7b5f610b5ebb61f84a139b86484fa8d8147e88e2316eab44eac",
       "coverage": [
         "text runs",
@@ -246,7 +246,7 @@
       "repository_path": "tests/ShapeCrawler.DevTests/Assets/008.pptx",
       "source_url": "https://raw.githubusercontent.com/ShapeCrawler/ShapeCrawler/58fe5d187e5c68e3d91fb58e4217b5000c5a6cb7/tests/ShapeCrawler.DevTests/Assets/008.pptx",
       "sha256": "e3b0d245ed825d882855faacdcc738a4d63d3b4da7cb563b5671a507c68777d0",
-      "json_sha256": "0f48296e4c8b8070f4f542d9f4265a3800fb757b73f6b71c257849feb90d48fc",
+      "json_sha256": "943a4f8ec08c38ad014bd142d7f09b01e041852e5c6496cddceaa75b998e5802",
       "markdown_sha256": "cc9c25ae016a6940ff7f0204243202f45c46838a005589637e06f3aa8dcf8f20",
       "coverage": [
         "date footer filtering",
@@ -261,7 +261,7 @@
       "repository_path": "tests/ShapeCrawler.DevTests/Assets/autoshapes/autoshape-grouping.pptx",
       "source_url": "https://raw.githubusercontent.com/ShapeCrawler/ShapeCrawler/58fe5d187e5c68e3d91fb58e4217b5000c5a6cb7/tests/ShapeCrawler.DevTests/Assets/autoshapes/autoshape-grouping.pptx",
       "sha256": "7c84322eded5e556c94a9f4b01323cea3a684e26a73575f7c41458ea0a2a759b",
-      "json_sha256": "386d9bc98eab6c455259a341f16d3fc601ceea825c6160bf858f6a6783f0667f",
+      "json_sha256": "2bdc1599a796ab1ddef8c88f4305a23f847580909a34666a7962de41f814ea5e",
       "markdown_sha256": "fff8f29ab937fa59a8cf037ded42ad1088186114612770d4be978236e27a21d3",
       "coverage": [
         "nested groups",
@@ -276,7 +276,7 @@
       "repository_path": "tests/ShapeCrawler.DevTests/Assets/tables/009_table.pptx",
       "source_url": "https://raw.githubusercontent.com/ShapeCrawler/ShapeCrawler/58fe5d187e5c68e3d91fb58e4217b5000c5a6cb7/tests/ShapeCrawler.DevTests/Assets/tables/009_table.pptx",
       "sha256": "dcc65bfb7ceb71e54769cd3f62fa827ae2f87c8f1393036fcaa45d2c37f859de",
-      "json_sha256": "9ad581f8a4e5b49e00b8b243af85c7010bcc11a667dbe516a9c7b9f0c2412c8f",
+      "json_sha256": "bebff81c0ce0059110d43b50ed19f0b8845619081560dd7183cab8f6a70da89e",
       "markdown_sha256": "8dbf3cf5cd179022c3550f7993be65d29ecb38b64cfa83e7c07770eb906f1e3b",
       "coverage": [
         "image-filled shape",
@@ -298,7 +298,7 @@
       "repository_path": "tests/ShapeCrawler.DevTests/Assets/video/video-case001.pptx",
       "source_url": "https://raw.githubusercontent.com/ShapeCrawler/ShapeCrawler/58fe5d187e5c68e3d91fb58e4217b5000c5a6cb7/tests/ShapeCrawler.DevTests/Assets/video/video-case001.pptx",
       "sha256": "7062761c2e07ba0c81b34f50e4ab3f9192b49ac3d252d4ec594c1f5cafbd3c56",
-      "json_sha256": "d745a7c10403dc1f7766a79c83900db885cc20ed8b0625617048cbfde721b3f8",
+      "json_sha256": "562868fc6cd282611b7304099b24286860aa4ad3b7ada1f512154ce55ff67781",
       "markdown_sha256": "adaab42e10e9c7b550ff7b1020834d0507e30ee5eab300609fb531361da1fdaa",
       "coverage": [
         "video poster",
@@ -315,7 +315,7 @@
       "repository_path": "tests/fixtures/golden/synthetic_reading_order.pptx",
       "source_url": null,
       "sha256": "e484e4b271006f468d17343f06875eebfd0f33eb294185da27bf656214404517",
-      "json_sha256": "d2c2615bc674b7e7f00d8e76286247c095859672fccae4496fc17cabd36dfcd7",
+      "json_sha256": "9dad9cf147ba42f151394416b79305b49baeecbb44abf7c2101140734917440c",
       "markdown_sha256": "4cd4f22cf47fa84e5542d7fe6cbacabc140979b88b17657612341655d90ad5fc",
       "coverage": [
         "1–3px row jitter",
@@ -335,7 +335,7 @@
       "repository_path": "tests/fixtures/golden/synthetic_text_objects.pptx",
       "source_url": null,
       "sha256": "1a50a0e87af9fcfddd4c1c092b9ffd3fcf5751130f16b1976ef327724a69006b",
-      "json_sha256": "85367ca659621a7996beb1aca455d6e4972355ca7386a8ebc75ce45bb2056d33",
+      "json_sha256": "808774d3812c12c621f5914d3adb5adb2bdf0cde174f0d0bfaff478baebc18b3",
       "markdown_sha256": "5acce032d6049db63fbc472c6cd2c86b30003fac6635bb9e72ae16ae54db3683",
       "coverage": [
         "rich text",

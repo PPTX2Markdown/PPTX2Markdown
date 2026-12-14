@@ -10,6 +10,11 @@ Text is compared as letters and digits only, so escaping, emphasis, list markers
 spacing and table line breaks never count as loss. Footer, date and slide-number
 placeholders are left out on purpose and not audited, and neither are charts,
 SmartArt or equations, which are converted from other parts or into LaTeX.
+
+Text that an automatic rule took out of the reading order on purpose (a typed
+page number, a title joined to its number badge, a repeated heading, a picture
+written into a table cell) is not loss: the document keeps it in the slide's
+``set_aside``, and the report lists it so it can be checked and put back.
 """
 
 from __future__ import annotations
@@ -44,6 +49,17 @@ class TextLoss:
 
 
 @dataclass(frozen=True)
+class SetAside:
+    """A block an automatic rule took out of the reading order (see SetAsideBlock)."""
+
+    slide: int
+    block_id: str
+    reason: str
+    text: str
+    into: str | None = None
+
+
+@dataclass(frozen=True)
 class AuditReport:
     """What the document covers of the text typed on the package's slides."""
 
@@ -54,6 +70,8 @@ class AuditReport:
     losses: tuple[TextLoss, ...]
     # Pages of slides the package has but the document does not (hidden ones excepted).
     missing_slides: tuple[int, ...] = ()
+    # Blocks set aside by automatic rules; a rule with exclude: false puts one back.
+    set_aside: tuple[SetAside, ...] = ()
 
     @property
     def coverage(self) -> float:
@@ -75,6 +93,16 @@ class AuditReport:
             "losses": [
                 {"slide": loss.slide, "shape_id": loss.shape_id, "text": loss.text}
                 for loss in self.losses
+            ],
+            "set_aside": [
+                {
+                    "slide": item.slide,
+                    "block_id": item.block_id,
+                    "reason": item.reason,
+                    "text": item.text,
+                    "into": item.into,
+                }
+                for item in self.set_aside
             ],
         }
 
@@ -183,7 +211,19 @@ def audit(source: str | Path | bytes, document: PresentationDocument) -> AuditRe
                         covered += 1
                     else:
                         losses.append(TextLoss(entry.page, shape.shape_id, chunk))
+    set_aside = tuple(
+        SetAside(
+            slide=slide.page,
+            block_id=aside.block.id or "",
+            reason=aside.reason,
+            text=" ".join(_strings(aside.block.model_dump())),
+            into=aside.into,
+        )
+        for slide in document.slides
+        for aside in slide.set_aside
+    )
     return AuditReport(
+        set_aside=set_aside,
         slides_in_package=len(entries),
         slides_audited=audited,
         chunks=chunks,

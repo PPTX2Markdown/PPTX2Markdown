@@ -32,6 +32,7 @@ schema = PresentationDocument.model_json_schema()
 | `blocks` | 읽기 순서대로 놓인 콘텐츠 블록 |
 | `notes` | 발표자 노트 |
 | `reading_order` | 여러 방식으로 읽힐 수 있는 배치일 때 그 사유와 후보 순서 |
+| `set_aside` | 자동 규칙이 읽기 순서에서 빼서 보관한 블록(손으로 친 쪽번호, 배지에 붙인 제목, 반복 제목, 표 셀에 넣은 그림). 각각 `reason`, `block`, `after`/`into`/`joined`가 있고 레시피로 되돌릴 수 있습니다(agent_contract.ko.md 참고) |
 
 모든 블록에는 `id`(`s<page>.b<n>`)와 `kind`가 있고, 도형이 있으면 EMU 단위 `bbox`와
 `shape_id`도 있습니다. 종류: `heading`(`level`, `source`), `text`, `list`(수준과

@@ -205,9 +205,17 @@ class ReviewTests(unittest.TestCase):
                 ("s1.b6", "table-header-rows"),
                 ("s1.b7", "table-header-rows"),
                 ("s1.b8", "table-caption"),
+                ("s1.b8", "table-header-rows"),
                 ("s1.b9", "image-description"),
             ],
         )
+
+    def test_every_table_is_asked_its_header_rows(self) -> None:
+        item = self.items[("s1.b8", "table-header-rows")]
+        self.assertEqual(
+            (item.reasons, item.suggested, item.impact), (("default-one-row",), "keep", "low")
+        )
+        self.assertEqual([option.id for option in item.options], ["keep", "no-header"])
 
     def test_grouped_header_suggests_two_header_rows(self) -> None:
         item = self.items[("s1.b6", "table-header-rows")]
@@ -272,11 +280,11 @@ class ReviewTests(unittest.TestCase):
         json.dumps(data)
         first = next(entry for entry in data if entry["topic"] == "table-header-rows")
         self.assertEqual(
-            first["options"][1],
+            first["options"][2],
             {
                 "id": "two-rows",
                 "label": "Two header rows",
-                "rule": {"target": "s1.b6", "header_rows": 2, "reason": "grouped two-row header"},
+                "rule": {"target": "s1.b6", "header_rows": 2, "reason": "two header rows"},
             },
         )
 

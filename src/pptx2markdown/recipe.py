@@ -15,10 +15,19 @@ Selectors
 ``table[0]``              the first table on each slide (``[-1]`` is the last)
 ``slide[3]/table[0]``     the first table on slide 3
 ``asset[asset-…]``        every image showing that picture, on any slide
+``template[KEY]``         every block of text drawn from the slide layout or master
+                          with that key (see ``template_key``), on any slide
+
+A block an automatic rule set aside (a typed page number, a title joined to its
+number badge, a repeated heading, a picture written into a table cell; see
+``SlideDocument.set_aside``) is not among a slide's blocks. A rule with
+``exclude: false`` on its id puts it back; ``cell_images: false`` on a table puts
+back every picture written into its cells.
 """
 
 from __future__ import annotations
 
+import hashlib
 import re
 from dataclasses import dataclass
 from typing import Literal
@@ -33,6 +42,7 @@ from .model import (
     ListBlock,
     MergedCells,
     PresentationDocument,
+    SetAsideBlock,
     SlideDocument,
     TableBlock,
     TextBlock,
@@ -58,12 +68,14 @@ SELECTOR_HELP = (
     "or hidden, KIND is a block kind or *, and INDEX counts that kind on each slide from 0 "
     "(-1 is the last); or 'slide[RANGE]' alone for whole slides. 'section[NAME]' in place "
     "of 'slide[RANGE]' picks the slides of a PowerPoint section (case-insensitive). "
-    "'asset[ID]' picks every image block showing that asset."
+    "'asset[ID]' picks every image block showing that asset; 'template[KEY]' every block "
+    "of layout or master text with that key. A set-aside block is picked by its id only."
 )
 
 _ID = re.compile(BLOCK_ID_PATTERN)
 _ASSET = re.compile(r"^asset\[(?P<id>asset-[0-9a-f]{16}(?:-[0-9a-f]{8})?)\]$")
 _SLIDE = re.compile(r"^slide\[(?P<range>[^\]]+)\]$")
+_TEMPLATE = re.compile(r"^template\[(?P<key>[0-9a-f]{12})\]$")
 _SECTION = re.compile(r"^section\[(?P<name>[^\]]+)\]$")
 _BLOCK = re.compile(r"^(?P<kind>[a-z]+|\*)(?:\[(?P<index>-?\d+)\])?$")
 _WHOLE_EMPHASIS = re.compile(r"^(?P<mark>\*{1,3})(?P<text>[^*]+)(?P=mark)$")
@@ -83,6 +95,7 @@ class Selector:
     slides_only: bool = False
     section: str | None = None
     asset_id: str | None = None
+    template: str | None = None
 
     @classmethod
     def parse(cls, text: str) -> "Selector":
@@ -91,6 +104,8 @@ class Selector:
             return cls(block_id=value)
         if (asset := _ASSET.match(value)) is not None:
             return cls(asset_id=asset.group("id"), kind="image")
+        if (template := _TEMPLATE.match(value)) is not None:
+            return cls(template=template.group("key"))
         slide_part, _, block_part = value.partition("/")
         section_match = _SECTION.match(slide_part)
         if section_match is not None:
@@ -168,6 +183,8 @@ class Selector:
                 for block in slide.blocks
                 if isinstance(block, ImageBlock) and block.asset_id == self.asset_id
             ]
+        if self.template is not None:
+            return [block for block in slide.blocks if template_key(block) == self.template]
         candidates = [
             block for block in slide.blocks if self.kind is None or block.kind == self.kind
         ]
@@ -177,6 +194,17 @@ class Selector:
             return [candidates[self.index]]
         except IndexError:
             return []
+
+
+def template_key(block: ContentBlock) -> str | None:
+    """The key ``template[KEY]`` selects a layout or master text block by: the same
+    shape with the same text gets the same key on every slide."""
+
+    text = _text_lines(block)
+    if block.source_part == "slide" or text is None:
+        return None
+    value = f"{block.source_part}\0{block.shape_id}\0{text}".encode()
+    return hashlib.sha256(value).hexdigest()[:12]
 
 
 class Rule(BaseModel):
@@ -189,7 +217,9 @@ class Rule(BaseModel):
 
     target: str = Field(min_length=1, description=SELECTOR_HELP)
     exclude: bool | None = Field(
-        default=None, description="Drop the selected blocks, or whole slides for a slide selector."
+        default=None,
+        description="Drop the selected blocks, or whole slides for a slide selector; "
+        "false on a set-aside block's id puts it back.",
     )
     merged_cells: MergedCells | None = Field(
         default=None,
@@ -197,6 +227,11 @@ class Rule(BaseModel):
     )
     header_rows: int | None = Field(
         default=None, ge=0, le=10, description="Tables: how many rows form the header."
+    )
+    cell_images: bool | None = Field(
+        default=None,
+        description="Tables: false takes the pictures that lay on the table out of its "
+        "cells and puts them after it.",
     )
     caption_rows: int | None = Field(
         default=None,
@@ -285,6 +320,11 @@ def explain_recipe(document: PresentationDocument, recipe: Recipe) -> tuple[Rule
             if selector.slides_only and selector.matches_slide(slide):
                 pages.append(slide.page)
             block_ids.extend(block.id or "" for block in selector.blocks(slide))
+            block_ids.extend(
+                aside.block.id or ""
+                for aside in slide.set_aside
+                if selector.block_id is not None and aside.block.id == selector.block_id
+            )
         matches.append(RuleMatch(index, rule.target, tuple(block_ids), tuple(pages)))
     return tuple(matches)
 
@@ -405,15 +445,121 @@ def apply_recipe(document: PresentationDocument, recipe: Recipe) -> Presentation
                 block = _apply_block(block, rule, None)
             if kept:
                 blocks.append(block)
+        blocks, set_aside = _restore(slide, blocks, recipe.rules, selectors, chosen)
         if order is not None:
             rank = {block_id: index for index, block_id in enumerate(order)}
             blocks.sort(key=lambda block: rank.get(block.id or "", len(rank)))
         slides.append(
             slide.model_copy(
-                update={"blocks": tuple(blocks), "notes": slide.notes if keep_notes else None}
+                update={
+                    "blocks": tuple(blocks),
+                    "notes": slide.notes if keep_notes else None,
+                    "set_aside": set_aside,
+                }
             )
         )
     return document.model_copy(update={"slides": tuple(slides)})
+
+
+def _restored(
+    aside: SetAsideBlock,
+    slide: SlideDocument,
+    rules: tuple[Rule, ...],
+    selectors: list[Selector],
+    chosen: list[set[int]],
+) -> bool:
+    restore = False
+    owner = next((block for block in slide.blocks if block.id == aside.into), None)
+    for rule, selector, picked in zip(rules, selectors, chosen):
+        if selector.block_id == aside.block.id and rule.exclude is not None:
+            restore = not rule.exclude
+        elif (
+            aside.reason == "table-cell-image"
+            and rule.cell_images is not None
+            and owner is not None
+            and id(owner) in picked
+        ):
+            restore = not rule.cell_images
+    return restore
+
+
+def _without_line(block: TableBlock, line: str) -> TableBlock:
+    """The table with one picture line taken out of the cell that holds it."""
+
+    rows = [list(row) for row in block.rows]
+    for row in rows:
+        for column, cell in enumerate(row):
+            lines = cell.text.split("\n")
+            if line in lines:
+                lines.remove(line)
+                row[column] = cell.model_copy(update={"text": "\n".join(lines)})
+                table_rows = tuple(tuple(cells) for cells in rows)
+                return block.model_copy(
+                    update={
+                        "rows": table_rows,
+                        "asset_ids": tuple(
+                            asset_id
+                            for asset_id in block.asset_ids
+                            if any(
+                                f"(asset://{asset_id})" in cell.text
+                                for cells in table_rows
+                                for cell in cells
+                            )
+                        ),
+                        "markdown": rows_markdown(
+                            table_rows,
+                            header_rows=block.header_rows,
+                            merged_cells=block.merged_cells,
+                            caption_rows=block.caption_rows,
+                        ),
+                    }
+                )
+    return block
+
+
+def _restore(
+    slide: SlideDocument,
+    blocks: list[ContentBlock],
+    rules: tuple[Rule, ...],
+    selectors: list[Selector],
+    chosen: list[set[int]],
+) -> tuple[list[ContentBlock], tuple[SetAsideBlock, ...]]:
+    """Put back the set-aside blocks the rules ask for; return the blocks and the rest."""
+
+    remaining: list[SetAsideBlock] = []
+    # Where the last block put back after an anchor went, so several keep their order.
+    last: dict[str | None, str] = {}
+    for aside in slide.set_aside:
+        if not _restored(aside, slide, rules, selectors, chosen):
+            remaining.append(aside)
+            continue
+        ids = [block.id for block in blocks]
+        if aside.into is not None and aside.into in ids:
+            index = ids.index(aside.into)
+            owner = blocks[index]
+            if aside.reason == "badge-title" and isinstance(owner, HeadingBlock) and aside.joined:
+                suffix = f" {aside.joined}"
+                if owner.text.endswith(suffix) and len(owner.text) > len(suffix):
+                    blocks[index] = owner.model_copy(update={"text": owner.text[: -len(suffix)]})
+            elif (
+                aside.reason == "table-cell-image"
+                and isinstance(owner, TableBlock)
+                and aside.joined
+            ):
+                blocks[index] = _without_line(owner, aside.joined)
+            anchor: str | None = aside.into
+        else:
+            anchor = aside.after
+        follow = last.get(anchor, anchor)
+        if follow is None:
+            position = 0
+        elif follow in ids:
+            position = ids.index(follow) + 1
+        else:
+            position = len(blocks)
+        blocks.insert(position, aside.block)
+        last[anchor] = aside.block.id or ""
+    return blocks, tuple(remaining)
 
 
 def recipe_json_schema() -> dict:

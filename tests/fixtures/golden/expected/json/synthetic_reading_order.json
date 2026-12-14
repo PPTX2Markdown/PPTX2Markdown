@@ -67,7 +67,8 @@
       "notes": null,
       "page": 1,
       "reading_order": null,
-      "section": null
+      "section": null,
+      "set_aside": []
     },
     {
       "blocks": [
@@ -134,7 +135,8 @@
       "notes": null,
       "page": 2,
       "reading_order": null,
-      "section": null
+      "section": null,
+      "set_aside": []
     },
     {
       "blocks": [
@@ -231,7 +233,8 @@
           "fragile gap"
         ]
       },
-      "section": null
+      "section": null,
+      "set_aside": []
     },
     {
       "blocks": [
@@ -328,7 +331,8 @@
           "overlapping boxes"
         ]
       },
-      "section": null
+      "section": null,
+      "set_aside": []
     },
     {
       "blocks": [
@@ -425,7 +429,8 @@
           "fragile gap"
         ]
       },
-      "section": null
+      "section": null,
+      "set_aside": []
     },
     {
       "blocks": [
@@ -492,7 +497,8 @@
       "notes": null,
       "page": 6,
       "reading_order": null,
-      "section": null
+      "section": null,
+      "set_aside": []
     },
     {
       "blocks": [
@@ -601,7 +607,8 @@
       "notes": null,
       "page": 7,
       "reading_order": null,
-      "section": null
+      "section": null,
+      "set_aside": []
     },
     {
       "blocks": [
@@ -640,7 +647,8 @@
       "notes": null,
       "page": 8,
       "reading_order": null,
-      "section": null
+      "section": null,
+      "set_aside": []
     }
   ],
   "source": {
