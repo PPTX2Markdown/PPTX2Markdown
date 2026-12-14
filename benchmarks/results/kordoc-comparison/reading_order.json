@@ -1,0 +1,825 @@
+{
+  "versions": {
+    "pptx2markdown": "0.2.0",
+    "markitdown": "0.1.10",
+    "anydoc": "0.2.5",
+    "kordoc": "4.25.52",
+    "kordoc-rag": "4.25.52"
+  },
+  "options": {
+    "pptx2markdown": "pptx2markdown.parse(path).render_markdown(asset_url=...): defaults",
+    "markitdown": "MarkItDown().convert(path).text_content: defaults",
+    "anydoc": "anydoc.to_markdown(path): defaults",
+    "kordoc": "kordoc parse(bytes, {}): defaults (benchmarks/kordoc/worker.mjs)",
+    "kordoc-rag": "kordoc parse(bytes, {'charts': True, 'tableFormat': 'gfm'}): kordoc's documented options for retrieval (chart values as tables, every table as GFM pipe rows)"
+  },
+  "environment": {
+    "os": "macOS-26.5.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu": "Apple M4",
+    "cpu_count": 10,
+    "memory_gb": 24.0,
+    "python": "3.12.13",
+    "python_executable": "/private/tmp/claude-501/s/045221793453/scratchpad/bench-venv/bin/python",
+    "node": "v24.13.1",
+    "pptx2markdown_commit": "7643042ecc569cd0f966f66ca48848231b77ed6d",
+    "packages": {
+      "pptx2markdown": "0.2.0",
+      "markitdown": "0.1.10",
+      "firecrawl-anydoc": "0.2.5",
+      "python-pptx": "1.0.2",
+      "lxml": "6.2.1"
+    },
+    "kordoc": {
+      "version": "4.25.52",
+      "install": "npm ci --omit=optional --omit=peer in benchmarks/kordoc (package.json pins kordoc; optional and peer dependencies omitted: OCR, image codecs, PDF rendering)",
+      "lockfile": "benchmarks/kordoc/package-lock.json"
+    }
+  },
+  "cases": {
+    "background-picture": "Card grid on a picture that covers the slide",
+    "background-textbox": "Two columns on a full-slide text box holding a watermark",
+    "diagram-tracks": "Two diagram tracks read left to right, a narrow gap between columns",
+    "grouped-cards": "Grouped cards in staggered rows",
+    "overlapping-columns": "Columns whose boxes overlap by 0.3 inch",
+    "big-numbers": "KPI cards with a unit box overlapping the number",
+    "timeline": "Events alternating above and below a time axis",
+    "callouts": "Callouts on a picture, caption below",
+    "nested-groups": "A sidebar group holding a group, next to a main group",
+    "containers": "Labelled shapes holding text boxes",
+    "swiss-columns": "Control: three cleanly separated columns"
+  },
+  "constraints": {
+    "background-picture": {
+      "order": [
+        "Agent layers overview",
+        "Card 1A heading"
+      ],
+      "together": [
+        [
+          "Card 1A heading",
+          "Card 1A first line",
+          "Card 1A second line"
+        ],
+        [
+          "Card 1B heading",
+          "Card 1B first line",
+          "Card 1B second line"
+        ],
+        [
+          "Card 1C heading",
+          "Card 1C first line",
+          "Card 1C second line"
+        ],
+        [
+          "Card 2A heading",
+          "Card 2A first line",
+          "Card 2A second line"
+        ],
+        [
+          "Card 2B heading",
+          "Card 2B first line",
+          "Card 2B second line"
+        ],
+        [
+          "Card 2C heading",
+          "Card 2C first line",
+          "Card 2C second line"
+        ]
+      ]
+    },
+    "background-textbox": {
+      "order": [
+        "Quarterly plan",
+        "Left column line 1",
+        "Right column line 1"
+      ],
+      "together": [
+        [
+          "Left column line 1",
+          "Left column line 2",
+          "Left column line 3"
+        ],
+        [
+          "Right column line 1",
+          "Right column line 2",
+          "Right column line 3"
+        ]
+      ]
+    },
+    "diagram-tracks": {
+      "order": [
+        "Phase track",
+        "Phase step 1",
+        "Phase step 2",
+        "Phase step 3",
+        "Container track",
+        "Container step 1",
+        "Container step 2",
+        "Container step 3"
+      ],
+      "together": [
+        [
+          "Phase step 1",
+          "Phase step 1 detail"
+        ],
+        [
+          "Phase step 2",
+          "Phase step 2 detail"
+        ],
+        [
+          "Phase step 3",
+          "Phase step 3 detail"
+        ],
+        [
+          "Container step 1",
+          "Container step 1 detail"
+        ],
+        [
+          "Container step 2",
+          "Container step 2 detail"
+        ],
+        [
+          "Container step 3",
+          "Container step 3 detail"
+        ]
+      ]
+    },
+    "grouped-cards": {
+      "order": [
+        "Grouped cards",
+        "Group A heading",
+        "Group B heading",
+        "Group C heading",
+        "Group D heading"
+      ],
+      "together": [
+        [
+          "Group A heading",
+          "Group A first line",
+          "Group A second line"
+        ],
+        [
+          "Group B heading",
+          "Group B first line",
+          "Group B second line"
+        ],
+        [
+          "Group C heading",
+          "Group C first line",
+          "Group C second line"
+        ],
+        [
+          "Group D heading",
+          "Group D first line",
+          "Group D second line"
+        ]
+      ]
+    },
+    "overlapping-columns": {
+      "order": [
+        "West text 1",
+        "East text 1"
+      ],
+      "together": [
+        [
+          "West text 1",
+          "West text 2",
+          "West text 3",
+          "West text 4"
+        ],
+        [
+          "East text 1",
+          "East text 2",
+          "East text 3",
+          "East text 4"
+        ]
+      ]
+    },
+    "big-numbers": {
+      "order": [
+        "Metric 1 label",
+        "Metric 2 label",
+        "Metric 3 label"
+      ],
+      "together": [
+        [
+          "Metric 1 label",
+          "Metric 1 value 2.02",
+          "Metric 1 unit T",
+          "Metric 1 note one",
+          "Metric 1 note two"
+        ],
+        [
+          "Metric 2 label",
+          "Metric 2 value 3.8",
+          "Metric 2 unit B",
+          "Metric 2 note one",
+          "Metric 2 note two"
+        ],
+        [
+          "Metric 3 label",
+          "Metric 3 value 20.7",
+          "Metric 3 unit B",
+          "Metric 3 note one",
+          "Metric 3 note two"
+        ]
+      ]
+    },
+    "timeline": {
+      "order": [
+        "Year 2019",
+        "Year 2020",
+        "Year 2021",
+        "Year 2022"
+      ],
+      "together": [
+        [
+          "Year 2019",
+          "Event of 2019"
+        ],
+        [
+          "Year 2020",
+          "Event of 2020"
+        ],
+        [
+          "Year 2021",
+          "Event of 2021"
+        ],
+        [
+          "Year 2022",
+          "Event of 2022"
+        ]
+      ]
+    },
+    "callouts": {
+      "order": [
+        "Architecture diagram",
+        "Callout gateway",
+        "Callout workers",
+        "Callout storage",
+        "Figure caption below"
+      ],
+      "together": []
+    },
+    "nested-groups": {
+      "order": [
+        "Sidebar title",
+        "Main paragraph 1"
+      ],
+      "together": [
+        [
+          "Sidebar title",
+          "Sidebar subtitle",
+          "Sidebar item 1",
+          "Sidebar item 2",
+          "Sidebar item 3"
+        ],
+        [
+          "Main paragraph 1",
+          "Main paragraph 2",
+          "Main paragraph 3",
+          "Main paragraph 4"
+        ]
+      ]
+    },
+    "containers": {
+      "order": [
+        "Two-step process",
+        "Step 1 label",
+        "Step 2 label"
+      ],
+      "together": [
+        [
+          "Step 1 label",
+          "Step 1 inner 1",
+          "Step 1 inner 2"
+        ],
+        [
+          "Step 2 label",
+          "Step 2 inner 1",
+          "Step 2 inner 2"
+        ]
+      ]
+    },
+    "swiss-columns": {
+      "order": [
+        "Akzidenz line 1",
+        "Helvetica line 1",
+        "Univers line 1"
+      ],
+      "together": [
+        [
+          "Akzidenz line 1",
+          "Akzidenz line 2",
+          "Akzidenz line 3",
+          "Akzidenz line 4"
+        ],
+        [
+          "Helvetica line 1",
+          "Helvetica line 2",
+          "Helvetica line 3",
+          "Helvetica line 4"
+        ],
+        [
+          "Univers line 1",
+          "Univers line 2",
+          "Univers line 3",
+          "Univers line 4"
+        ]
+      ]
+    }
+  },
+  "results": {
+    "background-picture": {
+      "pptx2markdown": {
+        "result": "pass",
+        "problems": []
+      },
+      "markitdown": {
+        "result": "fail",
+        "problems": [
+          "'Card 1B heading' inside 'Card 1A'",
+          "'Card 1C heading' inside 'Card 1B'",
+          "'Card 1A first line' inside 'Card 1C'",
+          "'Card 2B heading' inside 'Card 2A'",
+          "'Card 2C heading' inside 'Card 2B'",
+          "'Card 2A first line' inside 'Card 2C'"
+        ]
+      },
+      "anydoc": {
+        "result": "fail",
+        "problems": [
+          "'Card 1A heading' before 'Agent layers overview'",
+          "'Card 2C first line' inside 'Card 1A'",
+          "'Card 1B first line' before 'Card 1B heading'",
+          "'Card 1B second line' before 'Card 1B first line'",
+          "'Card 2B heading' inside 'Card 1B'",
+          "'Agent layers overview' inside 'Card 1C'",
+          "'Card 2A second line' before 'Card 2A first line'",
+          "'Card 2B second line' inside 'Card 2A'",
+          "'Card 2B second line' before 'Card 2B first line'",
+          "'Card 1A first line' inside 'Card 2B'",
+          "'Card 2C first line' before 'Card 2C heading'",
+          "'Card 1B second line' inside 'Card 2C'"
+        ]
+      },
+      "kordoc": {
+        "result": "fail",
+        "problems": [
+          "'Card 1A heading' before 'Agent layers overview'",
+          "'Card 2C first line' inside 'Card 1A'",
+          "'Card 1B first line' before 'Card 1B heading'",
+          "'Card 1B second line' before 'Card 1B first line'",
+          "'Card 2B heading' inside 'Card 1B'",
+          "'Agent layers overview' inside 'Card 1C'",
+          "'Card 2A second line' before 'Card 2A first line'",
+          "'Card 2B second line' inside 'Card 2A'",
+          "'Card 2B second line' before 'Card 2B first line'",
+          "'Card 1A first line' inside 'Card 2B'",
+          "'Card 2C first line' before 'Card 2C heading'",
+          "'Card 1B second line' inside 'Card 2C'"
+        ]
+      },
+      "kordoc-rag": {
+        "result": "fail",
+        "problems": [
+          "'Card 1A heading' before 'Agent layers overview'",
+          "'Card 2C first line' inside 'Card 1A'",
+          "'Card 1B first line' before 'Card 1B heading'",
+          "'Card 1B second line' before 'Card 1B first line'",
+          "'Card 2B heading' inside 'Card 1B'",
+          "'Agent layers overview' inside 'Card 1C'",
+          "'Card 2A second line' before 'Card 2A first line'",
+          "'Card 2B second line' inside 'Card 2A'",
+          "'Card 2B second line' before 'Card 2B first line'",
+          "'Card 1A first line' inside 'Card 2B'",
+          "'Card 2C first line' before 'Card 2C heading'",
+          "'Card 1B second line' inside 'Card 2C'"
+        ]
+      }
+    },
+    "background-textbox": {
+      "pptx2markdown": {
+        "result": "pass",
+        "problems": []
+      },
+      "markitdown": {
+        "result": "fail",
+        "problems": [
+          "'Right column line 1' inside 'Left column line'",
+          "'Left column line 2' inside 'Right column line'"
+        ]
+      },
+      "anydoc": {
+        "result": "fail",
+        "problems": [
+          "'Left column line 2' before 'Left column line 1'",
+          "'Right column line 2' before 'Right column line 1'",
+          "'Quarterly plan' inside 'Right column line'"
+        ]
+      },
+      "kordoc": {
+        "result": "fail",
+        "problems": [
+          "'Left column line 2' before 'Left column line 1'",
+          "'Right column line 2' before 'Right column line 1'",
+          "'Quarterly plan' inside 'Right column line'"
+        ]
+      },
+      "kordoc-rag": {
+        "result": "fail",
+        "problems": [
+          "'Left column line 2' before 'Left column line 1'",
+          "'Right column line 2' before 'Right column line 1'",
+          "'Quarterly plan' inside 'Right column line'"
+        ]
+      }
+    },
+    "diagram-tracks": {
+      "pptx2markdown": {
+        "result": "fail",
+        "problems": [
+          "'Container track' before 'Phase step 3'"
+        ]
+      },
+      "markitdown": {
+        "result": "fail",
+        "problems": [
+          "'Phase step 2' inside 'Phase step'",
+          "'Phase step 3' inside 'Phase step'",
+          "'Phase step 1 detail' inside 'Phase step'",
+          "'Container step 2' inside 'Container step'",
+          "'Container step 3' inside 'Container step'",
+          "'Container step 1 detail' inside 'Container step'"
+        ]
+      },
+      "anydoc": {
+        "result": "fail",
+        "problems": [
+          "'Phase step 1' before 'Phase track'",
+          "'Container track' before 'Phase step 3'",
+          "'Container step 3' before 'Container step 2'",
+          "'Container step 3' inside 'Phase step'",
+          "'Phase track' inside 'Phase step'",
+          "'Container track' inside 'Container step'"
+        ]
+      },
+      "kordoc": {
+        "result": "fail",
+        "problems": [
+          "'Phase step 1' before 'Phase track'",
+          "'Container track' before 'Phase step 3'",
+          "'Container step 3' before 'Container step 2'",
+          "'Container step 3' inside 'Phase step'",
+          "'Phase track' inside 'Phase step'",
+          "'Container track' inside 'Container step'"
+        ]
+      },
+      "kordoc-rag": {
+        "result": "fail",
+        "problems": [
+          "'Phase step 1' before 'Phase track'",
+          "'Container track' before 'Phase step 3'",
+          "'Container step 3' before 'Container step 2'",
+          "'Container step 3' inside 'Phase step'",
+          "'Phase track' inside 'Phase step'",
+          "'Container track' inside 'Container step'"
+        ]
+      }
+    },
+    "grouped-cards": {
+      "pptx2markdown": {
+        "result": "pass",
+        "problems": []
+      },
+      "markitdown": {
+        "result": "pass",
+        "problems": []
+      },
+      "anydoc": {
+        "result": "fail",
+        "problems": [
+          "'Group A heading' before 'Grouped cards'",
+          "'Group C heading' before 'Group B heading'"
+        ]
+      },
+      "kordoc": {
+        "result": "fail",
+        "problems": [
+          "'Group A heading' before 'Grouped cards'",
+          "'Group C heading' before 'Group B heading'"
+        ]
+      },
+      "kordoc-rag": {
+        "result": "fail",
+        "problems": [
+          "'Group A heading' before 'Grouped cards'",
+          "'Group C heading' before 'Group B heading'"
+        ]
+      }
+    },
+    "overlapping-columns": {
+      "pptx2markdown": {
+        "result": "fail",
+        "problems": [
+          "'East text 1' inside 'West text'",
+          "'West text 2' inside 'East text'"
+        ]
+      },
+      "markitdown": {
+        "result": "fail",
+        "problems": [
+          "'East text 1' inside 'West text'",
+          "'West text 2' inside 'East text'"
+        ]
+      },
+      "anydoc": {
+        "result": "fail",
+        "problems": [
+          "'East text 1' before 'West text 1'",
+          "'West text 2' before 'West text 1'",
+          "'West text 4' before 'West text 3'",
+          "'East text 4' inside 'West text'",
+          "'East text 3' before 'East text 2'",
+          "'West text 4' inside 'East text'"
+        ]
+      },
+      "kordoc": {
+        "result": "fail",
+        "problems": [
+          "'East text 1' before 'West text 1'",
+          "'West text 2' before 'West text 1'",
+          "'West text 4' before 'West text 3'",
+          "'East text 4' inside 'West text'",
+          "'East text 3' before 'East text 2'",
+          "'West text 4' inside 'East text'"
+        ]
+      },
+      "kordoc-rag": {
+        "result": "fail",
+        "problems": [
+          "'East text 1' before 'West text 1'",
+          "'West text 2' before 'West text 1'",
+          "'West text 4' before 'West text 3'",
+          "'East text 4' inside 'West text'",
+          "'East text 3' before 'East text 2'",
+          "'West text 4' inside 'East text'"
+        ]
+      }
+    },
+    "big-numbers": {
+      "pptx2markdown": {
+        "result": "pass",
+        "problems": []
+      },
+      "markitdown": {
+        "result": "fail",
+        "problems": [
+          "'Metric 2 label' inside 'Metric 1'",
+          "'Metric 3 label' inside 'Metric 2'",
+          "'Metric 1 value 2.02' inside 'Metric 3'"
+        ]
+      },
+      "anydoc": {
+        "result": "fail",
+        "problems": [
+          "'Metric 1 unit T' before 'Metric 1 value 2.02'",
+          "'Metric 1 note one' before 'Metric 1 unit T'",
+          "'Metric 1 note two' before 'Metric 1 note one'",
+          "'Metric 2 note one' inside 'Metric 1'",
+          "'Metric 2 note one' before 'Metric 2 unit B'",
+          "'Metric 3 value 20.7' inside 'Metric 2'",
+          "'Metric 3 value 20.7' before 'Metric 3 label'",
+          "'Metric 1 unit T' inside 'Metric 3'"
+        ]
+      },
+      "kordoc": {
+        "result": "fail",
+        "problems": [
+          "'Metric 1 unit T' before 'Metric 1 value 2.02'",
+          "'Metric 1 note one' before 'Metric 1 unit T'",
+          "'Metric 1 note two' before 'Metric 1 note one'",
+          "'Metric 2 note one' inside 'Metric 1'",
+          "'Metric 2 note one' before 'Metric 2 unit B'",
+          "'Metric 3 value 20.7' inside 'Metric 2'",
+          "'Metric 3 value 20.7' before 'Metric 3 label'",
+          "'Metric 1 unit T' inside 'Metric 3'"
+        ]
+      },
+      "kordoc-rag": {
+        "result": "fail",
+        "problems": [
+          "'Metric 1 unit T' before 'Metric 1 value 2.02'",
+          "'Metric 1 note one' before 'Metric 1 unit T'",
+          "'Metric 1 note two' before 'Metric 1 note one'",
+          "'Metric 2 note one' inside 'Metric 1'",
+          "'Metric 2 note one' before 'Metric 2 unit B'",
+          "'Metric 3 value 20.7' inside 'Metric 2'",
+          "'Metric 3 value 20.7' before 'Metric 3 label'",
+          "'Metric 1 unit T' inside 'Metric 3'"
+        ]
+      }
+    },
+    "timeline": {
+      "pptx2markdown": {
+        "result": "pass",
+        "problems": []
+      },
+      "markitdown": {
+        "result": "fail",
+        "problems": [
+          "'Year 2021' before 'Year 2020'",
+          "'Year 2021' inside 'Year'",
+          "'Year 2022' inside 'Year'",
+          "'Event of 2019' inside 'Year'",
+          "'Event of 2020' inside 'Year'"
+        ]
+      },
+      "anydoc": {
+        "result": "fail",
+        "problems": [
+          "'Year 2022' before 'Year 2021'",
+          "'Year 2022' inside 'Year'",
+          "'Event of 2020' before 'Year 2020'",
+          "'Year 2019' inside 'Year'",
+          "'Event of 2021' before 'Year 2021'",
+          "'Event of 2019' inside 'Year'"
+        ]
+      },
+      "kordoc": {
+        "result": "fail",
+        "problems": [
+          "'Year 2022' before 'Year 2021'",
+          "'Year 2022' inside 'Year'",
+          "'Event of 2020' before 'Year 2020'",
+          "'Year 2019' inside 'Year'",
+          "'Event of 2021' before 'Year 2021'",
+          "'Event of 2019' inside 'Year'"
+        ]
+      },
+      "kordoc-rag": {
+        "result": "fail",
+        "problems": [
+          "'Year 2022' before 'Year 2021'",
+          "'Year 2022' inside 'Year'",
+          "'Event of 2020' before 'Year 2020'",
+          "'Year 2019' inside 'Year'",
+          "'Event of 2021' before 'Year 2021'",
+          "'Event of 2019' inside 'Year'"
+        ]
+      }
+    },
+    "callouts": {
+      "pptx2markdown": {
+        "result": "pass",
+        "problems": []
+      },
+      "markitdown": {
+        "result": "pass",
+        "problems": []
+      },
+      "anydoc": {
+        "result": "fail",
+        "problems": [
+          "'Callout gateway' before 'Architecture diagram'",
+          "'Callout storage' before 'Callout workers'"
+        ]
+      },
+      "kordoc": {
+        "result": "fail",
+        "problems": [
+          "'Callout gateway' before 'Architecture diagram'",
+          "'Callout storage' before 'Callout workers'"
+        ]
+      },
+      "kordoc-rag": {
+        "result": "fail",
+        "problems": [
+          "'Callout gateway' before 'Architecture diagram'",
+          "'Callout storage' before 'Callout workers'"
+        ]
+      }
+    },
+    "nested-groups": {
+      "pptx2markdown": {
+        "result": "pass",
+        "problems": []
+      },
+      "markitdown": {
+        "result": "pass",
+        "problems": []
+      },
+      "anydoc": {
+        "result": "pass",
+        "problems": []
+      },
+      "kordoc": {
+        "result": "pass",
+        "problems": []
+      },
+      "kordoc-rag": {
+        "result": "pass",
+        "problems": []
+      }
+    },
+    "containers": {
+      "pptx2markdown": {
+        "result": "pass",
+        "problems": []
+      },
+      "markitdown": {
+        "result": "fail",
+        "problems": [
+          "'Step 2 label' inside 'Step 1'",
+          "'Step 1 inner 1' inside 'Step 2'"
+        ]
+      },
+      "anydoc": {
+        "result": "fail",
+        "problems": [
+          "'Step 1 label' before 'Two-step process'",
+          "'Step 1 inner 2' before 'Step 1 inner 1'",
+          "'Step 2 inner 2' inside 'Step 1'",
+          "'Step 2 inner 1' before 'Step 2 label'",
+          "'Step 1 inner 2' inside 'Step 2'"
+        ]
+      },
+      "kordoc": {
+        "result": "fail",
+        "problems": [
+          "'Step 1 label' before 'Two-step process'",
+          "'Step 1 inner 2' before 'Step 1 inner 1'",
+          "'Step 2 inner 2' inside 'Step 1'",
+          "'Step 2 inner 1' before 'Step 2 label'",
+          "'Step 1 inner 2' inside 'Step 2'"
+        ]
+      },
+      "kordoc-rag": {
+        "result": "fail",
+        "problems": [
+          "'Step 1 label' before 'Two-step process'",
+          "'Step 1 inner 2' before 'Step 1 inner 1'",
+          "'Step 2 inner 2' inside 'Step 1'",
+          "'Step 2 inner 1' before 'Step 2 label'",
+          "'Step 1 inner 2' inside 'Step 2'"
+        ]
+      }
+    },
+    "swiss-columns": {
+      "pptx2markdown": {
+        "result": "pass",
+        "problems": []
+      },
+      "markitdown": {
+        "result": "fail",
+        "problems": [
+          "'Helvetica line 1' inside 'Akzidenz line'",
+          "'Univers line 1' inside 'Helvetica line'",
+          "'Akzidenz line 2' inside 'Univers line'"
+        ]
+      },
+      "anydoc": {
+        "result": "fail",
+        "problems": [
+          "'Univers line 2' inside 'Akzidenz line'",
+          "'Helvetica line 4' before 'Helvetica line 3'",
+          "'Akzidenz line 2' inside 'Helvetica line'",
+          "'Univers line 2' before 'Univers line 1'",
+          "'Univers line 4' before 'Univers line 3'",
+          "'Helvetica line 1' inside 'Univers line'"
+        ]
+      },
+      "kordoc": {
+        "result": "fail",
+        "problems": [
+          "'Univers line 2' inside 'Akzidenz line'",
+          "'Helvetica line 4' before 'Helvetica line 3'",
+          "'Akzidenz line 2' inside 'Helvetica line'",
+          "'Univers line 2' before 'Univers line 1'",
+          "'Univers line 4' before 'Univers line 3'",
+          "'Helvetica line 1' inside 'Univers line'"
+        ]
+      },
+      "kordoc-rag": {
+        "result": "fail",
+        "problems": [
+          "'Univers line 2' inside 'Akzidenz line'",
+          "'Helvetica line 4' before 'Helvetica line 3'",
+          "'Akzidenz line 2' inside 'Helvetica line'",
+          "'Univers line 2' before 'Univers line 1'",
+          "'Univers line 4' before 'Univers line 3'",
+          "'Helvetica line 1' inside 'Univers line'"
+        ]
+      }
+    }
+  },
+  "passed": {
+    "pptx2markdown": 9,
+    "markitdown": 3,
+    "anydoc": 1,
+    "kordoc": 1,
+    "kordoc-rag": 1
+  },
+  "total": 11
+}

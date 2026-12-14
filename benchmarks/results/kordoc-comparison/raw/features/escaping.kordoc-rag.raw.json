@@ -1,0 +1,31 @@
+{
+  "success": true,
+  "fileType": "pptx",
+  "markdown": "\\# not a heading\n\n\\<script>alert(1)\\</script>",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "# not a heading",
+      "pageNumber": 1
+    },
+    {
+      "type": "paragraph",
+      "text": "<script>alert(1)</script>",
+      "pageNumber": 1
+    }
+  ],
+  "metadata": {
+    "pageCount": 1,
+    "pageMode": "layout",
+    "description": "generated using python-pptx",
+    "createdAt": "2013-01-27T09:14:16Z",
+    "modifiedAt": "2013-01-27T09:15:58Z"
+  },
+  "pageCount": 1,
+  "pages": [
+    {
+      "pageNumber": 1,
+      "markdown": "\\# not a heading\n\n\\<script>alert(1)\\</script>"
+    }
+  ]
+}

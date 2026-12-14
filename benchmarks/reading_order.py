@@ -21,12 +21,14 @@ and container shapes.
 
     python benchmarks/reading_order.py                 # every installed converter
     python benchmarks/reading_order.py --keep out/     # keep decks and Markdown
+    python benchmarks/reading_order.py --out results/  # also write JSON and Markdown
 """
 
 from __future__ import annotations
 
 import argparse
 import io
+import json
 import random
 import sys
 import tempfile
@@ -42,7 +44,8 @@ from pptx.util import Inches, Pt
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from decks import _png  # noqa: E402
-from run import CONVERTERS  # noqa: E402
+from environment import environment  # noqa: E402
+from run import CONVERTERS, OPTIONS, _version, _write_raw  # noqa: E402
 
 WIDE = Inches(13.333)
 HIGH = Inches(7.5)
@@ -475,6 +478,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--keep", type=Path, help="Directory for decks and outputs")
     parser.add_argument("--verbose", action="store_true", help="List every problem")
+    parser.add_argument(
+        "--out", type=Path, help="Also write reading_order.json and reading_order.md here"
+    )
     args = parser.parse_args(argv)
 
     converters = {}
@@ -490,11 +496,14 @@ def main(argv: list[str] | None = None) -> int:
     print("| --- | " + " | ".join(":---:" for _ in converters) + " |")
     totals = dict.fromkeys(converters, 0)
     details: list[str] = []
+    table: list[str] = []
+    outcomes: dict[str, dict[str, dict[str, object]]] = {}
     for case in CASES:
         deck = work / f"{case.name}.pptx"
         case.build(deck)
         _shuffle(deck, case.name)
         cells = []
+        outcomes[case.name] = {}
         for name, convert in converters.items():
             try:
                 markdown = convert(deck)
@@ -503,22 +512,70 @@ def main(argv: list[str] | None = None) -> int:
                     "".join(traceback.format_exception(exc)), encoding="utf-8"
                 )
                 cells.append("💥")
+                outcomes[case.name][name] = {"result": "error", "problems": [repr(exc)]}
                 continue
             (work / f"{case.name}.{name}.md").write_text(markdown, encoding="utf-8")
+            _write_raw(convert, work / f"{case.name}.{name}.raw.json")
             problems = check(case, markdown)
             totals[name] += not problems
             cells.append("✅" if not problems else "❌")
             details.extend(f"- {case.name} / {name}: {problem}" for problem in problems[:3])
-        print(f"| {case.description} | " + " | ".join(cells) + " |")
-    print(
+            outcomes[case.name][name] = {
+                "result": "fail" if problems else "pass",
+                "problems": problems,
+            }
+        table.append(f"| {case.description} | " + " | ".join(cells) + " |")
+        print(table[-1])
+    table.append(
         "| **Passed** | "
         + " | ".join(f"**{totals[name]}/{len(CASES)}**" for name in converters)
         + " |"
     )
+    print(table[-1])
     if args.verbose and details:
         print("\n" + "\n".join(details))
+    if args.out:
+        _write_report(args.out, converters, outcomes, totals, table, details)
     print(f"\nDecks and outputs: {work}", file=sys.stderr)
     return 0
+
+
+def _write_report(
+    out: Path,
+    converters: dict,
+    outcomes: dict[str, dict[str, dict[str, object]]],
+    totals: dict[str, int],
+    table: list[str],
+    details: list[str],
+) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    versions = {name: _version(CONVERTERS[name][0]) for name in converters}
+    report = {
+        "versions": versions,
+        "options": {name: OPTIONS[name] for name in converters},
+        "environment": environment(),
+        "cases": {case.name: case.description for case in CASES},
+        "constraints": {
+            case.name: {"order": list(case.order), "together": [list(g) for g in case.together]}
+            for case in CASES
+        },
+        "results": outcomes,
+        "passed": {name: totals[name] for name in converters},
+        "total": len(CASES),
+    }
+    (out / "reading_order.json").write_text(
+        json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    header = [
+        "| Case | " + " | ".join(f"{name} {versions[name]}" for name in converters) + " |",
+        "| --- | " + " | ".join(":---:" for _ in converters) + " |",
+    ]
+    body = "\n".join(header + table)
+    problems = "\n".join(details)
+    (out / "reading_order.md").write_text(
+        body + ("\n\nProblems (first three per case):\n\n" + problems if problems else "") + "\n",
+        encoding="utf-8",
+    )
 
 
 if __name__ == "__main__":

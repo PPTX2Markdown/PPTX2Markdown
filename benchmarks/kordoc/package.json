@@ -1,0 +1,9 @@
+{
+  "name": "pptx2markdown-bench-kordoc",
+  "private": true,
+  "description": "Pinned kordoc install for benchmarks/run.py and benchmarks/reading_order.py",
+  "type": "module",
+  "dependencies": {
+    "kordoc": "4.25.52"
+  }
+}

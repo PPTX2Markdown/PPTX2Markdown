@@ -11,7 +11,7 @@ converter on every deck and writes `results/results.md` and `results/results.jso
 
 ```bash
 python3.12 -m venv .bench && . .bench/bin/activate
-pip install -r benchmarks/requirements.txt
+pip install -r benchmarks/requirements.txt   # run from the repository root
 python benchmarks/run.py --large 300 --keep /tmp/bench   # keep decks and outputs
 ```
 
@@ -23,7 +23,32 @@ python benchmarks/reading_order.py --keep /tmp/reading-order --verbose
 ```
 
 See [the reading-order design](../docs/reading_order_design.md) for the cases and
-what they found.
+what they found. With `--out DIR` it also writes `reading_order.json` and
+`reading_order.md`.
+
+### kordoc
+
+[kordoc](https://github.com/chrisryugj/kordoc) is a Node.js library, installed
+apart (Node.js 20 or later); `benchmarks/kordoc/package.json` pins its version.
+
+```bash
+(cd benchmarks/kordoc && npm ci --omit=optional --omit=peer)
+```
+
+When it is installed, both scripts also run `kordoc` (defaults) and `kordoc-rag`
+(`charts`, `tableFormat: "gfm"`). A long-lived Node worker (`kordoc/worker.mjs`)
+calls `parse()`, so Node's start-up is not timed, and kordoc's whole result is kept
+as `CASE.kordoc.raw.json` in the `--keep` directory.
+
+Besides the score, `run.py` records (the checks and score are unchanged):
+
+- `tolerant_results`: the same checks on Markdown whose HTML tables are rewritten as
+  pipe rows with spans expanded (`normalize.py`), a supplementary score
+- `repeated_timings`: with `--repeat N`, median, min and max of N more runs
+- `options`, `environment`: how each converter was called and on what machine
+
+The kordoc comparison and its failure analysis are in
+[results/kordoc-comparison](results/kordoc-comparison/README.md) (Korean).
 
 ## Results
 
