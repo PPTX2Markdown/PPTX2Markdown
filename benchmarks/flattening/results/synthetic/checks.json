@@ -1,0 +1,1072 @@
+[
+ {
+  "table": "F01",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "F02",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "F03",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "F04",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "F05",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 2,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "F06",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 3,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "F07",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "F08",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "F09",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "F10",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 1,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 1,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "F11",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L5-S2-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L5-S2-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L5-S2-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L5-S2-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L5-S2-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L5-S2-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L5-S4-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L5-S4-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L5-S4-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L5-S4-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L5-S4-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L5-S4-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L5-S8-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L5-S8-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L5-S8-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L5-S8-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L5-S8-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L5-S8-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L5-S16-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L5-S16-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L5-S16-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L5-S16-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L5-S16-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L5-S16-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L20-S2-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L20-S2-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L20-S2-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L20-S2-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L20-S2-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L20-S2-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L20-S4-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L20-S4-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L20-S4-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L20-S4-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L20-S4-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L20-S4-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L20-S8-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L20-S8-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L20-S8-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L20-S8-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L20-S8-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L20-S8-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L20-S16-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L20-S16-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L20-S16-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L20-S16-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L20-S16-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L20-S16-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L50-S2-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L50-S2-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L50-S2-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L50-S2-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L50-S2-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L50-S2-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L50-S4-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L50-S4-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L50-S4-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L50-S4-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L50-S4-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L50-S4-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L50-S8-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L50-S8-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L50-S8-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L50-S8-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L50-S8-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L50-S8-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L50-S16-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L50-S16-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L50-S16-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L50-S16-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L50-S16-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L50-S16-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L100-S2-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L100-S2-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L100-S2-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L100-S2-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L100-S2-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L100-S2-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L100-S4-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L100-S4-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L100-S4-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L100-S4-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L100-S4-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L100-S4-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L100-S8-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L100-S8-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L100-S8-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L100-S8-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L100-S8-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L100-S8-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L100-S16-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L100-S16-s0",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L100-S16-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L100-S16-s1",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SV-L100-S16-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ },
+ {
+  "table": "SH-L100-S16-s2",
+  "parsed_equals_ground_truth": true,
+  "parser_header_rows": 1,
+  "parser_caption_rows": 0,
+  "gt_header_rows": 1,
+  "gt_caption_rows": 0,
+  "recipe_after_parse": null,
+  "recipe_path_matches_renderer": true
+ }
+]

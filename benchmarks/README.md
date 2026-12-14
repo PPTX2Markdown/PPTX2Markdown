@@ -50,6 +50,12 @@ Besides the score, `run.py` records (the checks and score are unchanged):
 The kordoc comparison and its failure analysis are in
 [results/kordoc-comparison](results/kordoc-comparison/README.md) (Korean).
 
+## Merged-cell flattening experiment
+
+`flattening/` is a separate experiment comparing the merged-cell policies
+(`blank`, `header`, `fill`) with experimental Scoped Context and HTML renderings.
+[README](flattening/README.md) · [Report (Korean)](flattening/REPORT.ko.md)
+
 ## Results
 
 See [results/results.md](results/results.md) for the latest run (versions,

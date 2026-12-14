@@ -1,0 +1,3122 @@
+[
+ {
+  "table": "SR-common-a-V2-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": false,
+  "source": "default"
+ },
+ {
+  "table": "SR-common-b-V2-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-category-a-V2-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": false,
+  "source": "default"
+ },
+ {
+  "table": "SR-category-b-V2-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-a-V2-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-b-V2-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-a-V2-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-b-V2-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-c-V2-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-a-V2-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-b-V2-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-a-V2-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-b-V2-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-a-V2-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-b-V2-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-common-a-V2-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": false,
+  "source": "default"
+ },
+ {
+  "table": "SR-common-b-V2-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-category-a-V2-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": false,
+  "source": "default"
+ },
+ {
+  "table": "SR-category-b-V2-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-a-V2-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-b-V2-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-a-V2-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-b-V2-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-c-V2-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-a-V2-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-b-V2-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-a-V2-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-b-V2-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-a-V2-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-b-V2-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 2,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-common-a-V3-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": false,
+  "source": "default"
+ },
+ {
+  "table": "SR-common-b-V3-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-category-a-V3-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": false,
+  "source": "default"
+ },
+ {
+  "table": "SR-category-b-V3-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-a-V3-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-b-V3-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-a-V3-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-b-V3-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-c-V3-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-a-V3-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-b-V3-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-a-V3-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-b-V3-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-a-V3-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-b-V3-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-common-a-V3-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": false,
+  "source": "default"
+ },
+ {
+  "table": "SR-common-b-V3-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-category-a-V3-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": false,
+  "source": "default"
+ },
+ {
+  "table": "SR-category-b-V3-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-a-V3-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-b-V3-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-a-V3-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-b-V3-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-c-V3-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-a-V3-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-b-V3-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-a-V3-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-b-V3-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-a-V3-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-b-V3-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 3,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-common-a-V4-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-common-b-V4-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-category-a-V4-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": false,
+  "source": "default"
+ },
+ {
+  "table": "SR-category-b-V4-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-a-V4-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-b-V4-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-a-V4-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-b-V4-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-c-V4-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-a-V4-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-b-V4-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-a-V4-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-b-V4-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-a-V4-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-b-V4-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-common-a-V4-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-common-b-V4-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-category-a-V4-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": false,
+  "source": "default"
+ },
+ {
+  "table": "SR-category-b-V4-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-a-V4-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-b-V4-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-a-V4-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-b-V4-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-c-V4-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-a-V4-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-b-V4-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-a-V4-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-b-V4-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-a-V4-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-b-V4-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 4,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-common-a-V6-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-common-b-V6-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-category-a-V6-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": false,
+  "source": "default"
+ },
+ {
+  "table": "SR-category-b-V6-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-a-V6-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-b-V6-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-a-V6-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-b-V6-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-c-V6-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-a-V6-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-b-V6-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-a-V6-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-b-V6-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-a-V6-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-b-V6-s0",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-common-a-V6-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-common-b-V6-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-category-a-V6-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": false,
+  "source": "default"
+ },
+ {
+  "table": "SR-category-b-V6-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-a-V6-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-b-V6-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-a-V6-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-b-V6-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-c-V6-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-a-V6-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-b-V6-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-a-V6-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-b-V6-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-a-V6-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-b-V6-s1",
+  "origin": [
+   1,
+   3
+  ],
+  "row_span": 6,
+  "col_span": 1,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-common-a-H2-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": false,
+  "source": "default"
+ },
+ {
+  "table": "SR-common-b-H2-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-category-a-H2-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": false,
+  "source": "default"
+ },
+ {
+  "table": "SR-category-b-H2-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-a-H2-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-b-H2-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-a-H2-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-b-H2-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-c-H2-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-a-H2-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-b-H2-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-a-H2-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-b-H2-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-a-H2-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-b-H2-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-common-a-H2-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": false,
+  "source": "default"
+ },
+ {
+  "table": "SR-common-b-H2-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-category-a-H2-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": false,
+  "source": "default"
+ },
+ {
+  "table": "SR-category-b-H2-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-a-H2-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-b-H2-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-a-H2-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-b-H2-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-c-H2-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-a-H2-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-b-H2-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-a-H2-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-b-H2-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-a-H2-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-b-H2-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 2,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-common-a-H3-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": false,
+  "source": "default"
+ },
+ {
+  "table": "SR-common-b-H3-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-category-a-H3-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": false,
+  "source": "default"
+ },
+ {
+  "table": "SR-category-b-H3-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-a-H3-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-b-H3-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-a-H3-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-b-H3-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-c-H3-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-a-H3-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-b-H3-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-a-H3-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-b-H3-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-a-H3-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-b-H3-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-common-a-H3-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": false,
+  "source": "default"
+ },
+ {
+  "table": "SR-common-b-H3-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-category-a-H3-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": false,
+  "source": "default"
+ },
+ {
+  "table": "SR-category-b-H3-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-a-H3-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-b-H3-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-a-H3-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-b-H3-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-c-H3-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-a-H3-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-b-H3-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-a-H3-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-b-H3-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-a-H3-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-b-H3-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 3,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-common-a-H4-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": false,
+  "source": "default"
+ },
+ {
+  "table": "SR-common-b-H4-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-category-a-H4-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": false,
+  "source": "default"
+ },
+ {
+  "table": "SR-category-b-H4-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-a-H4-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-b-H4-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-a-H4-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-b-H4-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-c-H4-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-a-H4-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-b-H4-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-a-H4-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-b-H4-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-a-H4-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-b-H4-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-common-a-H4-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": false,
+  "source": "default"
+ },
+ {
+  "table": "SR-common-b-H4-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-category-a-H4-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": false,
+  "source": "default"
+ },
+ {
+  "table": "SR-category-b-H4-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-a-H4-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-b-H4-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-a-H4-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-b-H4-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-c-H4-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-a-H4-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-b-H4-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-a-H4-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-b-H4-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-a-H4-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-b-H4-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 4,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-common-a-H6-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": false,
+  "source": "default"
+ },
+ {
+  "table": "SR-common-b-H6-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-category-a-H6-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": false,
+  "source": "default"
+ },
+ {
+  "table": "SR-category-b-H6-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-a-H6-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-b-H6-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-a-H6-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-b-H6-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-c-H6-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-a-H6-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-b-H6-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-a-H6-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-b-H6-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-a-H6-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-b-H6-s0",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-common-a-H6-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": false,
+  "source": "default"
+ },
+ {
+  "table": "SR-common-b-H6-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-category-a-H6-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": false,
+  "source": "default"
+ },
+ {
+  "table": "SR-category-b-H6-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-a-H6-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-description-b-H6-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-a-H6-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-b-H6-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-total-c-H6-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-a-H6-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-average-b-H6-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-a-H6-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "fill",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-equal-b-H6-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-a-H6-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "each",
+  "relation": "each",
+  "flagged": true,
+  "source": "review_suggested"
+ },
+ {
+  "table": "SR-summary-b-H6-s1",
+  "origin": [
+   3,
+   1
+  ],
+  "row_span": 1,
+  "col_span": 6,
+  "strategy": "whole",
+  "relation": "whole",
+  "flagged": true,
+  "source": "review_suggested"
+ }
+]

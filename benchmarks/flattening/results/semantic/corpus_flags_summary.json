@@ -1,0 +1,94 @@
+{
+ "corpus": {
+  "merges": 42,
+  "flagged": 7,
+  "keyword": 4,
+  "numeric_span": 2,
+  "arith": 0,
+  "cost": 1,
+  "combined_whole": 1,
+  "empty_text": 2,
+  "tables_with_flag": 6,
+  "flagged_tables": [
+   "D06-S033-T17",
+   "D08-S009-T8",
+   "D13-S003-T2",
+   "D13-S004-T3",
+   "D13-S013-T13",
+   "D13-S015-T16"
+  ],
+  "manual_labels": {
+   "each": {
+    "merges": 35,
+    "review_flagged": 3,
+    "combined_whole": 0,
+    "keyword": 2,
+    "numeric_span": 0,
+    "arith": 0,
+    "tables": [
+     "D06-S005-T1",
+     "D06-S033-T17",
+     "D06-S053-T23",
+     "D06-S060-T27",
+     "D06-S062-T28",
+     "D07-S004-T1",
+     "D08-S009-T8",
+     "D13-S002-T1",
+     "D13-S004-T3",
+     "D13-S007-T4",
+     "D13-S015-T16"
+    ]
+   },
+   "whole": {
+    "merges": 4,
+    "review_flagged": 3,
+    "combined_whole": 0,
+    "keyword": 1,
+    "numeric_span": 2,
+    "arith": 0,
+    "tables": [
+     "D13-S003-T2",
+     "D13-S013-T13"
+    ]
+   },
+   "ambiguous": {
+    "merges": 1,
+    "review_flagged": 1,
+    "combined_whole": 1,
+    "keyword": 1,
+    "numeric_span": 0,
+    "arith": 0,
+    "tables": [
+     "D08-S009-T8"
+    ]
+   },
+   "layout": {
+    "merges": 2,
+    "review_flagged": 0,
+    "combined_whole": 0,
+    "keyword": 0,
+    "numeric_span": 0,
+    "arith": 0,
+    "tables": [
+     "D01-S002-T1"
+    ]
+   }
+  }
+ },
+ "corpus_oss": {
+  "merges": 46,
+  "flagged": 4,
+  "keyword": 1,
+  "numeric_span": 0,
+  "arith": 0,
+  "cost": 3,
+  "combined_whole": 0,
+  "empty_text": 15,
+  "tables_with_flag": 3,
+  "flagged_tables": [
+   "D22-S001-T1",
+   "D76-S003-T3",
+   "D76-S004-T4"
+  ]
+ }
+}

@@ -1,0 +1,494 @@
+{
+ "blank": {
+  "merges": 240,
+  "correct": 0,
+  "unresolved": 0,
+  "wrong": 240,
+  "by_relation": {
+   "each": {
+    "wrong": 128
+   },
+   "whole": {
+    "wrong": 112
+   }
+  },
+  "misattributed_positions": 112,
+  "missing_positions": 352,
+  "tokens_o200k_base": 23110,
+  "tokens_cl100k_base": 27346,
+  "tokens_tekken": 24457,
+  "text_preserved": [
+   3900,
+   3900
+  ],
+  "table_value": [
+   2850,
+   3510
+  ],
+  "merge_origin": [
+   0,
+   660
+  ],
+  "review_items": 0
+ },
+ "cost_rule": {
+  "merges": 240,
+  "correct": 92,
+  "unresolved": 68,
+  "wrong": 80,
+  "by_relation": {
+   "each": {
+    "correct": 92,
+    "unresolved": 36
+   },
+   "whole": {
+    "wrong": 80,
+    "unresolved": 32
+   }
+  },
+  "misattributed_positions": 300,
+  "missing_positions": 0,
+  "tokens_o200k_base": 26138,
+  "tokens_cl100k_base": 30722,
+  "tokens_tekken": 28197,
+  "text_preserved": [
+   3900,
+   3900
+  ],
+  "table_value": [
+   3510,
+   3510
+  ],
+  "merge_origin": [
+   192,
+   660
+  ],
+  "review_items": 0
+ },
+ "fill": {
+  "merges": 240,
+  "correct": 128,
+  "unresolved": 0,
+  "wrong": 112,
+  "by_relation": {
+   "each": {
+    "correct": 128
+   },
+   "whole": {
+    "wrong": 112
+   }
+  },
+  "misattributed_positions": 420,
+  "missing_positions": 0,
+  "tokens_o200k_base": 32176,
+  "tokens_cl100k_base": 42781,
+  "tokens_tekken": 33743,
+  "text_preserved": [
+   3900,
+   3900
+  ],
+  "table_value": [
+   3510,
+   3510
+  ],
+  "merge_origin": [
+   0,
+   660
+  ],
+  "review_items": 0
+ },
+ "header": {
+  "merges": 240,
+  "correct": 0,
+  "unresolved": 0,
+  "wrong": 240,
+  "by_relation": {
+   "each": {
+    "wrong": 128
+   },
+   "whole": {
+    "wrong": 112
+   }
+  },
+  "misattributed_positions": 112,
+  "missing_positions": 352,
+  "tokens_o200k_base": 23110,
+  "tokens_cl100k_base": 27346,
+  "tokens_tekken": 24457,
+  "text_preserved": [
+   3900,
+   3900
+  ],
+  "table_value": [
+   2850,
+   3510
+  ],
+  "merge_origin": [
+   0,
+   660
+  ],
+  "review_items": 0
+ },
+ "html": {
+  "merges": 240,
+  "correct": 0,
+  "unresolved": 240,
+  "wrong": 0,
+  "by_relation": {
+   "each": {
+    "unresolved": 128
+   },
+   "whole": {
+    "unresolved": 112
+   }
+  },
+  "misattributed_positions": 0,
+  "missing_positions": 0,
+  "tokens_o200k_base": 39733,
+  "tokens_cl100k_base": 43929,
+  "tokens_tekken": 42556,
+  "text_preserved": [
+   3900,
+   3900
+  ],
+  "table_value": [
+   3510,
+   3510
+  ],
+  "merge_origin": [
+   660,
+   660
+  ],
+  "review_items": 0
+ },
+ "oracle_all": {
+  "merges": 240,
+  "correct": 240,
+  "unresolved": 0,
+  "wrong": 0,
+  "by_relation": {
+   "each": {
+    "correct": 128
+   },
+   "whole": {
+    "correct": 112
+   }
+  },
+  "misattributed_positions": 0,
+  "missing_positions": 0,
+  "tokens_o200k_base": 29712,
+  "tokens_cl100k_base": 34770,
+  "tokens_tekken": 31333,
+  "text_preserved": [
+   3900,
+   3900
+  ],
+  "table_value": [
+   3510,
+   3510
+  ],
+  "merge_origin": [
+   406,
+   660
+  ],
+  "review_items": 0
+ },
+ "review_keep": {
+  "merges": 240,
+  "correct": 128,
+  "unresolved": 0,
+  "wrong": 112,
+  "by_relation": {
+   "each": {
+    "correct": 128
+   },
+   "whole": {
+    "wrong": 112
+   }
+  },
+  "misattributed_positions": 420,
+  "missing_positions": 0,
+  "tokens_o200k_base": 32176,
+  "tokens_cl100k_base": 42781,
+  "tokens_tekken": 33743,
+  "text_preserved": [
+   3900,
+   3900
+  ],
+  "table_value": [
+   3510,
+   3510
+  ],
+  "merge_origin": [
+   0,
+   660
+  ],
+  "review_items": 212
+ },
+ "review_oracle": {
+  "merges": 240,
+  "correct": 240,
+  "unresolved": 0,
+  "wrong": 0,
+  "by_relation": {
+   "each": {
+    "correct": 128
+   },
+   "whole": {
+    "correct": 112
+   }
+  },
+  "misattributed_positions": 0,
+  "missing_positions": 0,
+  "tokens_o200k_base": 29712,
+  "tokens_cl100k_base": 34770,
+  "tokens_tekken": 31333,
+  "text_preserved": [
+   3900,
+   3900
+  ],
+  "table_value": [
+   3510,
+   3510
+  ],
+  "merge_origin": [
+   406,
+   660
+  ],
+  "review_items": 212
+ },
+ "review_suggested": {
+  "merges": 240,
+  "correct": 192,
+  "unresolved": 0,
+  "wrong": 48,
+  "by_relation": {
+   "each": {
+    "correct": 112,
+    "wrong": 16
+   },
+   "whole": {
+    "correct": 80,
+    "wrong": 32
+   }
+  },
+  "misattributed_positions": 120,
+  "missing_positions": 0,
+  "tokens_o200k_base": 29672,
+  "tokens_cl100k_base": 34746,
+  "tokens_tekken": 31285,
+  "text_preserved": [
+   3900,
+   3900
+  ],
+  "table_value": [
+   3510,
+   3510
+  ],
+  "merge_origin": [
+   406,
+   660
+  ],
+  "review_items": 212
+ },
+ "rule_arith": {
+  "merges": 240,
+  "correct": 176,
+  "unresolved": 0,
+  "wrong": 64,
+  "by_relation": {
+   "each": {
+    "correct": 112,
+    "wrong": 16
+   },
+   "whole": {
+    "correct": 64,
+    "wrong": 48
+   }
+  },
+  "misattributed_positions": 180,
+  "missing_positions": 0,
+  "tokens_o200k_base": 29640,
+  "tokens_cl100k_base": 34730,
+  "tokens_tekken": 31237,
+  "text_preserved": [
+   3900,
+   3900
+  ],
+  "table_value": [
+   3510,
+   3510
+  ],
+  "merge_origin": [
+   406,
+   660
+  ],
+  "review_items": 0
+ },
+ "rule_combined": {
+  "merges": 240,
+  "correct": 192,
+  "unresolved": 0,
+  "wrong": 48,
+  "by_relation": {
+   "each": {
+    "correct": 112,
+    "wrong": 16
+   },
+   "whole": {
+    "correct": 80,
+    "wrong": 32
+   }
+  },
+  "misattributed_positions": 120,
+  "missing_positions": 0,
+  "tokens_o200k_base": 29672,
+  "tokens_cl100k_base": 34746,
+  "tokens_tekken": 31285,
+  "text_preserved": [
+   3900,
+   3900
+  ],
+  "table_value": [
+   3510,
+   3510
+  ],
+  "merge_origin": [
+   406,
+   660
+  ],
+  "review_items": 0
+ },
+ "rule_keyword": {
+  "merges": 240,
+  "correct": 144,
+  "unresolved": 0,
+  "wrong": 96,
+  "by_relation": {
+   "each": {
+    "correct": 96,
+    "wrong": 32
+   },
+   "whole": {
+    "correct": 48,
+    "wrong": 64
+   }
+  },
+  "misattributed_positions": 240,
+  "missing_positions": 0,
+  "tokens_o200k_base": 28490,
+  "tokens_cl100k_base": 33260,
+  "tokens_tekken": 30355,
+  "text_preserved": [
+   3900,
+   3900
+  ],
+  "table_value": [
+   3510,
+   3510
+  ],
+  "merge_origin": [
+   318,
+   660
+  ],
+  "review_items": 0
+ },
+ "rule_numeric_span": {
+  "merges": 240,
+  "correct": 160,
+  "unresolved": 0,
+  "wrong": 80,
+  "by_relation": {
+   "each": {
+    "correct": 80,
+    "wrong": 48
+   },
+   "whole": {
+    "correct": 80,
+    "wrong": 32
+   }
+  },
+  "misattributed_positions": 120,
+  "missing_positions": 0,
+  "tokens_o200k_base": 31576,
+  "tokens_cl100k_base": 36842,
+  "tokens_tekken": 32917,
+  "text_preserved": [
+   3900,
+   3900
+  ],
+  "table_value": [
+   3510,
+   3510
+  ],
+  "merge_origin": [
+   538,
+   660
+  ],
+  "review_items": 0
+ },
+ "scoped_ref": {
+  "merges": 240,
+  "correct": 0,
+  "unresolved": 240,
+  "wrong": 0,
+  "by_relation": {
+   "each": {
+    "unresolved": 128
+   },
+   "whole": {
+    "unresolved": 112
+   }
+  },
+  "misattributed_positions": 0,
+  "missing_positions": 0,
+  "tokens_o200k_base": 31138,
+  "tokens_cl100k_base": 35790,
+  "tokens_tekken": 32525,
+  "text_preserved": [
+   3900,
+   3900
+  ],
+  "table_value": [
+   3510,
+   3510
+  ],
+  "merge_origin": [
+   660,
+   660
+  ],
+  "review_items": 0
+ },
+ "structure_best": {
+  "merges": 240,
+  "correct": 128,
+  "unresolved": 0,
+  "wrong": 112,
+  "by_relation": {
+   "each": {
+    "correct": 128
+   },
+   "whole": {
+    "wrong": 112
+   }
+  },
+  "misattributed_positions": 420,
+  "missing_positions": 0,
+  "tokens_o200k_base": 26604,
+  "tokens_cl100k_base": 31382,
+  "tokens_tekken": 28601,
+  "text_preserved": [
+   3900,
+   3900
+  ],
+  "table_value": [
+   3510,
+   3510
+  ],
+  "merge_origin": [
+   186,
+   660
+  ],
+  "review_items": 0
+ }
+}

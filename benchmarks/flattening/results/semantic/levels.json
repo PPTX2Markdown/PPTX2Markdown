@@ -1,0 +1,1045 @@
+{
+ "L0 구조(방향·범위·길이 비용)": {
+  "features": [
+   "orientation",
+   "span",
+   "cost_favours_scoped"
+  ],
+  "signatures": 16,
+  "best_accuracy": 0.5333,
+  "best_correct": 128,
+  "merges": 240,
+  "mixed_signatures": 16,
+  "tables_in_mixed_signatures": 240,
+  "mixed_examples": [
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 2,
+     "cost_favours_scoped": false
+    },
+    "each": [
+     "category-a",
+     "category-b",
+     "common-a",
+     "common-b",
+     "equal-a",
+     "equal-b"
+    ],
+    "whole": [
+     "average-a",
+     "average-b",
+     "total-a",
+     "total-b",
+     "total-c"
+    ],
+    "tables": 22
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 2,
+     "cost_favours_scoped": true
+    },
+    "each": [
+     "description-a",
+     "description-b"
+    ],
+    "whole": [
+     "summary-a",
+     "summary-b"
+    ],
+    "tables": 8
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 3,
+     "cost_favours_scoped": false
+    },
+    "each": [
+     "category-a",
+     "category-b",
+     "common-a",
+     "common-b",
+     "equal-a",
+     "equal-b"
+    ],
+    "whole": [
+     "average-a",
+     "average-b",
+     "total-a",
+     "total-b",
+     "total-c"
+    ],
+    "tables": 22
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 3,
+     "cost_favours_scoped": true
+    },
+    "each": [
+     "description-a",
+     "description-b"
+    ],
+    "whole": [
+     "summary-a",
+     "summary-b"
+    ],
+    "tables": 8
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 4,
+     "cost_favours_scoped": true
+    },
+    "each": [
+     "common-a",
+     "description-a",
+     "description-b"
+    ],
+    "whole": [
+     "summary-a",
+     "summary-b"
+    ],
+    "tables": 10
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 4,
+     "cost_favours_scoped": false
+    },
+    "each": [
+     "category-a",
+     "category-b",
+     "common-b",
+     "equal-a",
+     "equal-b"
+    ],
+    "whole": [
+     "average-a",
+     "average-b",
+     "total-a",
+     "total-b",
+     "total-c"
+    ],
+    "tables": 20
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 6,
+     "cost_favours_scoped": true
+    },
+    "each": [
+     "common-a",
+     "description-a",
+     "description-b"
+    ],
+    "whole": [
+     "summary-a",
+     "summary-b"
+    ],
+    "tables": 10
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 6,
+     "cost_favours_scoped": false
+    },
+    "each": [
+     "category-a",
+     "category-b",
+     "common-b",
+     "equal-a",
+     "equal-b"
+    ],
+    "whole": [
+     "average-a",
+     "average-b",
+     "total-a",
+     "total-b",
+     "total-c"
+    ],
+    "tables": 20
+   },
+   {
+    "signature": {
+     "orientation": "horizontal",
+     "span": 2,
+     "cost_favours_scoped": false
+    },
+    "each": [
+     "category-a",
+     "category-b",
+     "common-a",
+     "common-b",
+     "equal-a",
+     "equal-b"
+    ],
+    "whole": [
+     "average-a",
+     "average-b",
+     "total-a",
+     "total-b",
+     "total-c"
+    ],
+    "tables": 22
+   },
+   {
+    "signature": {
+     "orientation": "horizontal",
+     "span": 2,
+     "cost_favours_scoped": true
+    },
+    "each": [
+     "description-a",
+     "description-b"
+    ],
+    "whole": [
+     "summary-a",
+     "summary-b"
+    ],
+    "tables": 8
+   },
+   {
+    "signature": {
+     "orientation": "horizontal",
+     "span": 3,
+     "cost_favours_scoped": false
+    },
+    "each": [
+     "category-a",
+     "category-b",
+     "common-a",
+     "common-b",
+     "equal-a",
+     "equal-b"
+    ],
+    "whole": [
+     "average-a",
+     "average-b",
+     "total-a",
+     "total-b",
+     "total-c"
+    ],
+    "tables": 22
+   },
+   {
+    "signature": {
+     "orientation": "horizontal",
+     "span": 3,
+     "cost_favours_scoped": true
+    },
+    "each": [
+     "description-a",
+     "description-b"
+    ],
+    "whole": [
+     "summary-a",
+     "summary-b"
+    ],
+    "tables": 8
+   }
+  ]
+ },
+ "L1 + 값 유형(순수 숫자·숫자 포함·인접 숫자)": {
+  "features": [
+   "orientation",
+   "span",
+   "cost_favours_scoped",
+   "numeric",
+   "has_digit",
+   "numeric_neighbours"
+  ],
+  "signatures": 38,
+  "best_accuracy": 0.7167,
+  "best_correct": 172,
+  "merges": 240,
+  "mixed_signatures": 18,
+  "tables_in_mixed_signatures": 184,
+  "mixed_examples": [
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 2,
+     "cost_favours_scoped": false,
+     "numeric": true,
+     "has_digit": true,
+     "numeric_neighbours": true
+    },
+    "each": [
+     "common-b",
+     "equal-a",
+     "equal-b"
+    ],
+    "whole": [
+     "average-a",
+     "average-b",
+     "total-a",
+     "total-b",
+     "total-c"
+    ],
+    "tables": 16
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 2,
+     "cost_favours_scoped": true,
+     "numeric": false,
+     "has_digit": false,
+     "numeric_neighbours": true
+    },
+    "each": [
+     "description-a",
+     "description-b"
+    ],
+    "whole": [
+     "summary-a"
+    ],
+    "tables": 6
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 3,
+     "cost_favours_scoped": false,
+     "numeric": true,
+     "has_digit": true,
+     "numeric_neighbours": true
+    },
+    "each": [
+     "common-b",
+     "equal-a",
+     "equal-b"
+    ],
+    "whole": [
+     "average-a",
+     "average-b",
+     "total-a",
+     "total-b",
+     "total-c"
+    ],
+    "tables": 16
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 3,
+     "cost_favours_scoped": true,
+     "numeric": false,
+     "has_digit": false,
+     "numeric_neighbours": true
+    },
+    "each": [
+     "description-a",
+     "description-b"
+    ],
+    "whole": [
+     "summary-a"
+    ],
+    "tables": 6
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 4,
+     "cost_favours_scoped": true,
+     "numeric": false,
+     "has_digit": true,
+     "numeric_neighbours": true
+    },
+    "each": [
+     "common-a"
+    ],
+    "whole": [
+     "summary-b"
+    ],
+    "tables": 4
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 4,
+     "cost_favours_scoped": false,
+     "numeric": true,
+     "has_digit": true,
+     "numeric_neighbours": true
+    },
+    "each": [
+     "common-b",
+     "equal-a",
+     "equal-b"
+    ],
+    "whole": [
+     "average-a",
+     "average-b",
+     "total-a",
+     "total-b",
+     "total-c"
+    ],
+    "tables": 16
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 4,
+     "cost_favours_scoped": true,
+     "numeric": false,
+     "has_digit": false,
+     "numeric_neighbours": true
+    },
+    "each": [
+     "description-a",
+     "description-b"
+    ],
+    "whole": [
+     "summary-a"
+    ],
+    "tables": 6
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 6,
+     "cost_favours_scoped": true,
+     "numeric": false,
+     "has_digit": true,
+     "numeric_neighbours": true
+    },
+    "each": [
+     "common-a"
+    ],
+    "whole": [
+     "summary-b"
+    ],
+    "tables": 4
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 6,
+     "cost_favours_scoped": false,
+     "numeric": true,
+     "has_digit": true,
+     "numeric_neighbours": true
+    },
+    "each": [
+     "common-b",
+     "equal-a",
+     "equal-b"
+    ],
+    "whole": [
+     "average-a",
+     "average-b",
+     "total-a",
+     "total-b",
+     "total-c"
+    ],
+    "tables": 16
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 6,
+     "cost_favours_scoped": true,
+     "numeric": false,
+     "has_digit": false,
+     "numeric_neighbours": true
+    },
+    "each": [
+     "description-a",
+     "description-b"
+    ],
+    "whole": [
+     "summary-a"
+    ],
+    "tables": 6
+   },
+   {
+    "signature": {
+     "orientation": "horizontal",
+     "span": 2,
+     "cost_favours_scoped": false,
+     "numeric": true,
+     "has_digit": true,
+     "numeric_neighbours": true
+    },
+    "each": [
+     "common-b",
+     "equal-a",
+     "equal-b"
+    ],
+    "whole": [
+     "average-a",
+     "average-b",
+     "total-a",
+     "total-b",
+     "total-c"
+    ],
+    "tables": 16
+   },
+   {
+    "signature": {
+     "orientation": "horizontal",
+     "span": 2,
+     "cost_favours_scoped": true,
+     "numeric": false,
+     "has_digit": false,
+     "numeric_neighbours": true
+    },
+    "each": [
+     "description-a",
+     "description-b"
+    ],
+    "whole": [
+     "summary-a"
+    ],
+    "tables": 6
+   }
+  ]
+ },
+ "L2 + 집계 키워드(셀·라벨)": {
+  "features": [
+   "orientation",
+   "span",
+   "cost_favours_scoped",
+   "numeric",
+   "has_digit",
+   "numeric_neighbours",
+   "keyword_text",
+   "keyword_label"
+  ],
+  "signatures": 64,
+  "best_accuracy": 0.7333,
+  "best_correct": 176,
+  "merges": 240,
+  "mixed_signatures": 16,
+  "tables_in_mixed_signatures": 128,
+  "mixed_examples": [
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 2,
+     "cost_favours_scoped": false,
+     "numeric": true,
+     "has_digit": true,
+     "numeric_neighbours": true,
+     "keyword_text": false,
+     "keyword_label": false
+    },
+    "each": [
+     "common-b",
+     "equal-a",
+     "equal-b"
+    ],
+    "whole": [
+     "average-b",
+     "total-b",
+     "total-c"
+    ],
+    "tables": 12
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 2,
+     "cost_favours_scoped": true,
+     "numeric": false,
+     "has_digit": false,
+     "numeric_neighbours": true,
+     "keyword_text": false,
+     "keyword_label": false
+    },
+    "each": [
+     "description-a"
+    ],
+    "whole": [
+     "summary-a"
+    ],
+    "tables": 4
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 3,
+     "cost_favours_scoped": false,
+     "numeric": true,
+     "has_digit": true,
+     "numeric_neighbours": true,
+     "keyword_text": false,
+     "keyword_label": false
+    },
+    "each": [
+     "common-b",
+     "equal-a",
+     "equal-b"
+    ],
+    "whole": [
+     "average-b",
+     "total-b",
+     "total-c"
+    ],
+    "tables": 12
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 3,
+     "cost_favours_scoped": true,
+     "numeric": false,
+     "has_digit": false,
+     "numeric_neighbours": true,
+     "keyword_text": false,
+     "keyword_label": false
+    },
+    "each": [
+     "description-a"
+    ],
+    "whole": [
+     "summary-a"
+    ],
+    "tables": 4
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 4,
+     "cost_favours_scoped": false,
+     "numeric": true,
+     "has_digit": true,
+     "numeric_neighbours": true,
+     "keyword_text": false,
+     "keyword_label": false
+    },
+    "each": [
+     "common-b",
+     "equal-a",
+     "equal-b"
+    ],
+    "whole": [
+     "average-b",
+     "total-b",
+     "total-c"
+    ],
+    "tables": 12
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 4,
+     "cost_favours_scoped": true,
+     "numeric": false,
+     "has_digit": false,
+     "numeric_neighbours": true,
+     "keyword_text": false,
+     "keyword_label": false
+    },
+    "each": [
+     "description-a"
+    ],
+    "whole": [
+     "summary-a"
+    ],
+    "tables": 4
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 6,
+     "cost_favours_scoped": false,
+     "numeric": true,
+     "has_digit": true,
+     "numeric_neighbours": true,
+     "keyword_text": false,
+     "keyword_label": false
+    },
+    "each": [
+     "common-b",
+     "equal-a",
+     "equal-b"
+    ],
+    "whole": [
+     "average-b",
+     "total-b",
+     "total-c"
+    ],
+    "tables": 12
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 6,
+     "cost_favours_scoped": true,
+     "numeric": false,
+     "has_digit": false,
+     "numeric_neighbours": true,
+     "keyword_text": false,
+     "keyword_label": false
+    },
+    "each": [
+     "description-a"
+    ],
+    "whole": [
+     "summary-a"
+    ],
+    "tables": 4
+   },
+   {
+    "signature": {
+     "orientation": "horizontal",
+     "span": 2,
+     "cost_favours_scoped": false,
+     "numeric": true,
+     "has_digit": true,
+     "numeric_neighbours": true,
+     "keyword_text": false,
+     "keyword_label": false
+    },
+    "each": [
+     "common-b",
+     "equal-a",
+     "equal-b"
+    ],
+    "whole": [
+     "average-b",
+     "total-b",
+     "total-c"
+    ],
+    "tables": 12
+   },
+   {
+    "signature": {
+     "orientation": "horizontal",
+     "span": 2,
+     "cost_favours_scoped": true,
+     "numeric": false,
+     "has_digit": false,
+     "numeric_neighbours": true,
+     "keyword_text": false,
+     "keyword_label": false
+    },
+    "each": [
+     "description-a"
+    ],
+    "whole": [
+     "summary-a"
+    ],
+    "tables": 4
+   },
+   {
+    "signature": {
+     "orientation": "horizontal",
+     "span": 3,
+     "cost_favours_scoped": false,
+     "numeric": true,
+     "has_digit": true,
+     "numeric_neighbours": true,
+     "keyword_text": false,
+     "keyword_label": false
+    },
+    "each": [
+     "common-b",
+     "equal-a",
+     "equal-b"
+    ],
+    "whole": [
+     "average-b",
+     "total-b",
+     "total-c"
+    ],
+    "tables": 12
+   },
+   {
+    "signature": {
+     "orientation": "horizontal",
+     "span": 3,
+     "cost_favours_scoped": true,
+     "numeric": false,
+     "has_digit": false,
+     "numeric_neighbours": true,
+     "keyword_text": false,
+     "keyword_label": false
+    },
+    "each": [
+     "description-a"
+    ],
+    "whole": [
+     "summary-a"
+    ],
+    "tables": 4
+   }
+  ]
+ },
+ "L3 + 산술 일치(합·평균)": {
+  "features": [
+   "orientation",
+   "span",
+   "cost_favours_scoped",
+   "numeric",
+   "has_digit",
+   "numeric_neighbours",
+   "keyword_text",
+   "keyword_label",
+   "arith"
+  ],
+  "signatures": 88,
+  "best_accuracy": 0.8,
+  "best_correct": 192,
+  "merges": 240,
+  "mixed_signatures": 24,
+  "tables_in_mixed_signatures": 112,
+  "mixed_examples": [
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 2,
+     "cost_favours_scoped": false,
+     "numeric": true,
+     "has_digit": true,
+     "numeric_neighbours": true,
+     "keyword_text": false,
+     "keyword_label": false,
+     "arith": ""
+    },
+    "each": [
+     "common-b",
+     "equal-a"
+    ],
+    "whole": [
+     "total-c"
+    ],
+    "tables": 6
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 2,
+     "cost_favours_scoped": true,
+     "numeric": false,
+     "has_digit": false,
+     "numeric_neighbours": true,
+     "keyword_text": false,
+     "keyword_label": false,
+     "arith": ""
+    },
+    "each": [
+     "description-a"
+    ],
+    "whole": [
+     "summary-a"
+    ],
+    "tables": 4
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 2,
+     "cost_favours_scoped": false,
+     "numeric": true,
+     "has_digit": true,
+     "numeric_neighbours": true,
+     "keyword_text": false,
+     "keyword_label": false,
+     "arith": "mean"
+    },
+    "each": [
+     "equal-b"
+    ],
+    "whole": [
+     "average-b"
+    ],
+    "tables": 4
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 3,
+     "cost_favours_scoped": false,
+     "numeric": true,
+     "has_digit": true,
+     "numeric_neighbours": true,
+     "keyword_text": false,
+     "keyword_label": false,
+     "arith": ""
+    },
+    "each": [
+     "common-b",
+     "equal-a"
+    ],
+    "whole": [
+     "total-c"
+    ],
+    "tables": 6
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 3,
+     "cost_favours_scoped": true,
+     "numeric": false,
+     "has_digit": false,
+     "numeric_neighbours": true,
+     "keyword_text": false,
+     "keyword_label": false,
+     "arith": ""
+    },
+    "each": [
+     "description-a"
+    ],
+    "whole": [
+     "summary-a"
+    ],
+    "tables": 4
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 3,
+     "cost_favours_scoped": false,
+     "numeric": true,
+     "has_digit": true,
+     "numeric_neighbours": true,
+     "keyword_text": false,
+     "keyword_label": false,
+     "arith": "mean"
+    },
+    "each": [
+     "equal-b"
+    ],
+    "whole": [
+     "average-b"
+    ],
+    "tables": 4
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 4,
+     "cost_favours_scoped": false,
+     "numeric": true,
+     "has_digit": true,
+     "numeric_neighbours": true,
+     "keyword_text": false,
+     "keyword_label": false,
+     "arith": ""
+    },
+    "each": [
+     "common-b",
+     "equal-a"
+    ],
+    "whole": [
+     "total-c"
+    ],
+    "tables": 6
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 4,
+     "cost_favours_scoped": true,
+     "numeric": false,
+     "has_digit": false,
+     "numeric_neighbours": true,
+     "keyword_text": false,
+     "keyword_label": false,
+     "arith": ""
+    },
+    "each": [
+     "description-a"
+    ],
+    "whole": [
+     "summary-a"
+    ],
+    "tables": 4
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 4,
+     "cost_favours_scoped": false,
+     "numeric": true,
+     "has_digit": true,
+     "numeric_neighbours": true,
+     "keyword_text": false,
+     "keyword_label": false,
+     "arith": "mean"
+    },
+    "each": [
+     "equal-b"
+    ],
+    "whole": [
+     "average-b"
+    ],
+    "tables": 4
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 6,
+     "cost_favours_scoped": false,
+     "numeric": true,
+     "has_digit": true,
+     "numeric_neighbours": true,
+     "keyword_text": false,
+     "keyword_label": false,
+     "arith": ""
+    },
+    "each": [
+     "common-b",
+     "equal-a"
+    ],
+    "whole": [
+     "total-c"
+    ],
+    "tables": 6
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 6,
+     "cost_favours_scoped": true,
+     "numeric": false,
+     "has_digit": false,
+     "numeric_neighbours": true,
+     "keyword_text": false,
+     "keyword_label": false,
+     "arith": ""
+    },
+    "each": [
+     "description-a"
+    ],
+    "whole": [
+     "summary-a"
+    ],
+    "tables": 4
+   },
+   {
+    "signature": {
+     "orientation": "vertical",
+     "span": 6,
+     "cost_favours_scoped": false,
+     "numeric": true,
+     "has_digit": true,
+     "numeric_neighbours": true,
+     "keyword_text": false,
+     "keyword_label": false,
+     "arith": "mean"
+    },
+    "each": [
+     "equal-b"
+    ],
+    "whole": [
+     "average-b"
+    ],
+    "tables": 4
+   }
+  ]
+ }
+}
