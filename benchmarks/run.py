@@ -4,6 +4,7 @@
     python benchmarks/run.py --large 300      # also time a 300-slide deck
     python benchmarks/run.py --keep out/      # keep decks and outputs for inspection
     python benchmarks/run.py --large 300 --repeat 5   # also time it 5 more times
+    python benchmarks/run.py --images         # also render each deck for results/cases/
 
 See benchmarks/README.md for setup.
 """
@@ -28,6 +29,7 @@ from decks import CASES, build_large  # noqa: E402
 from environment import environment  # noqa: E402
 from kordoc_adapter import RAG_OPTIONS, KordocConverter, installed_version  # noqa: E402
 from normalize import tolerant_markdown  # noqa: E402
+from report import write_case_pages  # noqa: E402
 
 Converter = Callable[[Path], str]
 
@@ -97,6 +99,11 @@ def main(argv: list[str] | None = None) -> int:
         help="With --large, time the deck this many more times (reported separately)",
     )
     parser.add_argument(
+        "--images",
+        action="store_true",
+        help="Render each deck to PNG for the case pages (needs LibreOffice and pdftoppm)",
+    )
+    parser.add_argument(
         "--out",
         type=Path,
         default=Path(__file__).resolve().parent / "results",
@@ -117,11 +124,13 @@ def main(argv: list[str] | None = None) -> int:
     work = args.keep or Path(tempfile.mkdtemp(prefix="pptx-bench-"))
     work.mkdir(parents=True, exist_ok=True)
     results: dict[str, dict[str, str]] = {}
+    reasons: dict[str, dict[str, str]] = {}
     tolerant: dict[str, dict[str, str]] = {}
     for case in CASES:
         deck = work / f"{case.name}.pptx"
         case.build(deck)
         results[case.name] = {}
+        reasons[case.name] = {}
         tolerant[case.name] = {}
         for name, convert in converters.items():
             try:
@@ -134,9 +143,12 @@ def main(argv: list[str] | None = None) -> int:
                 continue
             (work / f"{case.name}.{name}.md").write_text(markdown, encoding="utf-8")
             _write_raw(convert, work / f"{case.name}.{name}.raw.json")
-            results[case.name][name] = "pass" if case.check(markdown) else "fail"
+            reason = case.check(markdown)
+            results[case.name][name] = "pass" if reason is None else "fail"
+            if reason is not None:
+                reasons[case.name][name] = reason
             tolerant[case.name][name] = (
-                "pass" if case.check(tolerant_markdown(markdown)) else "fail"
+                "pass" if case.check(tolerant_markdown(markdown)) is None else "fail"
             )
 
     timings: dict[str, float | str] = {}
@@ -179,6 +191,8 @@ def main(argv: list[str] | None = None) -> int:
         "versions": versions,
         "cases": {case.name: case.feature for case in CASES},
         "results": results,
+        # Why each failing output fails, in the check's words (see the case pages).
+        "reasons": reasons,
         "timings": {"slides": args.large, "seconds": timings} if args.large else None,
         # Supplementary: the same checks on Markdown whose HTML tables are rewritten as
         # pipe rows (benchmarks/normalize.py), applied to every converter alike.
@@ -195,6 +209,7 @@ def main(argv: list[str] | None = None) -> int:
         json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     (args.out / "results.md").write_text(render(report), encoding="utf-8")
+    write_case_pages(report, work, args.out, images=args.images)
     print(render(report))
     print(f"decks and outputs: {work}", file=sys.stderr)
     return 0
@@ -205,6 +220,9 @@ def render(report: dict) -> str:
     symbol = {"pass": "✅", "fail": "❌", "error": "💥"}
     header = " | ".join(f"{name} {report['versions'][name]}" for name in names)
     lines = [
+        "Each feature links to a page with the deck, what passes, and every converter's "
+        "Markdown ([all cases](cases/README.md)).",
+        "",
         "| Feature | " + header + " |",
         "| --- |" + " :---: |" * len(names),
     ]
@@ -213,6 +231,7 @@ def render(report: dict) -> str:
         row = report["results"][case]
         for name in names:
             totals[name] += row[name] == "pass"
+        feature = f"[{feature}](cases/{case}.md)"
         lines.append(f"| {feature} | " + " | ".join(symbol[row[name]] for name in names) + " |")
     count = len(report["cases"])
     lines.append("| **Passed** | " + " | ".join(f"**{totals[n]}/{count}**" for n in names) + " |")
