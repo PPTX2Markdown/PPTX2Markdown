@@ -61,6 +61,12 @@ The kordoc comparison and its failure analysis are in
 See [results/results.md](results/results.md) for the latest run (versions,
 Python and platform are recorded in `results.json`).
 
+Each feature in that table links to a page under [results/cases](results/cases/README.md):
+what the case checks and why, a picture of the slide and what the file holds, what
+passes, and every converter's Markdown with the reason it failed. `run.py` rewrites
+these pages on every run; `--images` also renders the slides again (LibreOffice
+`soffice`, `pdftoppm` and Pillow).
+
 ## Reading the results
 
 - The features were chosen for what presentation-aware retrieval needs: slide

@@ -60,6 +60,12 @@ kordoc 비교 실험과 실패 원인 분석은
 최신 실행 결과는 [results/results.md](results/results.md)에 있습니다(버전, Python,
 플랫폼은 `results.json`에 기록됨).
 
+표의 각 항목은 [results/cases](results/cases/README.md) 아래 상세 페이지로 연결됩니다.
+페이지마다 무엇을 왜 검사하는지, 슬라이드 그림과 파일 안의 도형 구성, 통과 조건,
+그리고 변환기별 실제 Markdown 출력과 실패 이유가 있습니다. `run.py`가 실행할 때마다
+이 페이지를 다시 쓰고, `--images`를 주면 슬라이드 그림도 다시 렌더링합니다
+(LibreOffice `soffice`, `pdftoppm`, Pillow 필요).
+
 ## 결과를 읽는 법
 
 - 기능 항목은 발표 자료를 이해하는 검색(RAG)에 필요한 것으로 골랐습니다. 인용을
